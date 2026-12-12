@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz-ruma.com — Путь Дракона</title>
+  <style>
+    :root { --bg-deep: #04211b; --card-bg: rgba(5, 36, 30, 0.92); --gold-champagne: #f5e1a4; --gold-main: #d8b86a; --gold-dark: #9c7c32; --text-light: #f6f4ee; --text-muted: #9ebcb5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text-light); background: radial-gradient(circle at 50% 0%, #0d4b3e 0%, var(--bg-deep) 85%); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px; position: relative; overflow-x: hidden; }
+    @keyframes spinSlow { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+    @keyframes spinReverse { from { transform: translateY(-50%) scaleX(-1) rotate(0deg); } to { transform: translateY(-50%) scaleX(-1) rotate(-360deg); } }
+    @keyframes floatSpark { 0% { transform: translateY(105vh) scale(0.5); opacity: 0; } 20% { opacity: 0.9; } 80% { opacity: 0.7; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; } }
+    .sparks-layer { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+    .spark { position: absolute; bottom: -10px; border-radius: 50%; background: radial-gradient(circle, #fff8dc 0%, #d8b86a 60%, transparent 100%); box-shadow: 0 0 10px #f5e1a4, 0 0 20px #d8b86a; animation: floatSpark linear infinite; }
+    .center-aura { position: fixed; top: 50%; left: 50%; width: 600px; height: 600px; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(216, 184, 106, 0.16) 0%, rgba(13, 75, 62, 0.05) 50%, transparent 72%); pointer-events: none; z-index: 0; }
+    .bg-dragon-ornament { position: fixed; top: 50%; width: 640px; height: 640px; opacity: 0.45; pointer-events: none; z-index: 0; filter: drop-shadow(0 0 28px rgba(216, 184, 106, 0.3)); }
+    .bg-dragon-left { left: -170px; animation: spinSlow 95s linear infinite; }
+    .bg-dragon-right { right: -170px; animation: spinReverse 95s linear infinite; }
+    @media (max-width: 1200px) { .bg-dragon-ornament { display: none; } }
+    .container { position: relative; z-index: 1; width: 100%; max-width: 480px; background: var(--card-bg); border: 1px solid rgba(216, 184, 106, 0.65); border-radius: 24px; padding: 32px 24px; box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(216, 184, 106, 0.1); backdrop-filter: blur(12px); }
+    #hallScreen { width: 92vw; max-width: 960px; min-height: 94vh; display: flex; flex-direction: column; justify-content: space-between; padding: 36px 32px 24px; }
+    #adminScreen { max-width: 520px; }
+    .corner-frame { position: absolute; width: 24px; height: 24px; border-color: var(--gold-champagne); border-style: solid; pointer-events: none; }
+    .corner-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+    .corner-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+    .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+    .corner-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }    .brand-header { text-align: center; margin-bottom: 12px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .custom-logo { max-height: 92px; margin: 0 auto 10px; display: block; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(216,184,106,0.28)); }
+    .ruma-wordmark { font-weight: 600; font-size: 28px; letter-spacing: 8px; text-transform: lowercase; background: linear-gradient(135deg, var(--gold-champagne), var(--gold-main)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+    .ruma-rest { font-size: 9px; letter-spacing: 4px; color: var(--gold-main); text-transform: uppercase; margin-top: 4px; }
+    .domain-badge { display: inline-block; margin-top: 10px; padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(216, 184, 106, 0.5); background: rgba(216, 184, 106, 0.1); color: var(--gold-champagne); font-size: 13px; font-weight: 600; }
+    .event-title { font-family: 'Georgia', serif; font-size: 22px; letter-spacing: 2.5px; color: var(--gold-champagne); margin-top: 12px; text-transform: uppercase; }
+    .gold-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(216, 184, 106, 0.55), transparent); margin: 18px 0; }
+    .field-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--gold-champagne); margin-bottom: 7px; letter-spacing: 0.4px; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(216, 184, 106, 0.65); background: rgba(2, 18, 14, 0.95); color: var(--text-light); font-size: 16px; outline: none; transition: 0.25s; }
+    input:focus { border-color: var(--gold-champagne); box-shadow: 0 0 14px rgba(216, 184, 106, 0.35); }
+    input.invalid { border-color: #ff6b6b !important; box-shadow: 0 0 12px rgba(255, 107, 107, 0.35); }
+    .vip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .vip-card { background: rgba(3, 24, 19, 0.92); border: 1.5px solid rgba(216, 184, 106, 0.45); border-radius: 16px; padding: 10px; text-align: center; cursor: pointer; transition: all 0.22s ease; position: relative; }
+    .vip-card.active { border-color: var(--gold-champagne); box-shadow: 0 0 22px rgba(245, 225, 164, 0.45), inset 0 0 15px rgba(216, 184, 106, 0.15); transform: translateY(-2px); }
+    .vip-card.matched { border-color: #7dffb3; }
+    .vip-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; object-position: top center; border: 1px solid rgba(216, 184, 106, 0.5); margin-bottom: 8px; display: block; filter: contrast(1.06) saturate(1.08); }
+    .vip-name { font-family: 'Georgia', serif; font-size: 15px; color: var(--gold-champagne); letter-spacing: 0.5px; margin-bottom: 6px; }
+    .vip-slot { min-height: 36px; border-radius: 10px; padding: 6px 8px; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; line-height: 1.25; background: rgba(2, 15, 12, 0.8); border: 1px dashed rgba(216, 184, 106, 0.4); color: var(--text-muted); }
+    .vip-card.matched .vip-slot { background: linear-gradient(135deg, rgba(216, 184, 106, 0.25), rgba(125, 255, 179, 0.12)); border: 1px solid var(--gold-champagne); color: var(--gold-champagne); }
+    .zoom-badge { position: absolute; top: 14px; right: 14px; background: rgba(3, 20, 15, 0.85); border: 1px solid var(--gold-main); color: var(--gold-champagne); font-size: 10px; padding: 3px 7px; border-radius: 8px; cursor: zoom-in; }
+    .talents-pool { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .talent-pill { padding: 12px 10px; border-radius: 12px; border: 1px solid var(--gold-main); background: rgba(6, 40, 32, 0.95); color: var(--gold-champagne); font-size: 12px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.2s; line-height: 1.3; }
+    .talent-pill:hover { background: rgba(216, 184, 106, 0.2); }
+    .talent-pill.used { opacity: 0.32; pointer-events: none; border-style: dashed; }
+    .btn-gold { width: 100%; padding: 16px; margin-top: 8px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--gold-champagne) 0%, var(--gold-main) 55%, var(--gold-dark) 100%); color: #031a14; font-weight: 700; font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 22px rgba(216, 184, 106, 0.35); transition: transform 0.2s; }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--gold-main); color: var(--gold-champagne); box-shadow: none; }
+    .admin-big-btn { padding: 26px 16px; font-size: 20px; letter-spacing: 3px; margin-bottom: 14px; }
+    .hall-top-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(3, 24, 19, 0.85); border: 1px solid rgba(216, 184, 106, 0.45); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .qr-box { background: #ffffff; padding: 14px; border-radius: 16px; border: 2.5px solid var(--gold-main); flex-shrink: 0; }
+    .hall-counter { text-align: center; flex: 1; }
+    .counter-num { font-family: 'Georgia', serif; font-size: 76px; font-weight: 700; color: var(--gold-champagne); line-height: 1; }
+    .players-grid { display: flex; flex-wrap: wrap; gap: 10px; max-height: 42vh; overflow-y: auto; padding: 16px; background: rgba(2, 18, 14, 0.65); border-radius: 14px; border: 1px solid rgba(216, 184, 106, 0.25); }
+    .player-chip { background: rgba(216, 184, 106, 0.14); border: 1px solid var(--gold-main); color: var(--gold-champagne); padding: 10px 16px; border-radius: 20px; font-size: 18px; }
+    .winner-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: rgba(216, 184, 106, 0.14); border: 1px solid var(--gold-main); border-radius: 12px; margin-bottom: 12px; font-size: 20px; }
+    .winner-row.rank-1 { background: linear-gradient(90deg, rgba(216, 184, 106, 0.38), rgba(5, 36, 30, 0.95)); border-width: 2px; }
+    #hallScreen .ruma-wordmark { font-size: 46px; }
+    #hallScreen .event-title { font-size: 34px; }
+    #hallScreen .domain-badge { font-size: 20px; }
+    #hallScreen .vip-card img { height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; }
+    #hallScreen .vip-name { font-size: 22px; margin-bottom: 0; }
+    #hallScreen .host-footer { font-size: 18px; }
+    .host-footer { text-align: center; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-main); margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(216, 184, 106, 0.25); }
+    .nav-bar { text-align: center; margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-btn { text-decoration: none; border: 1px dashed rgba(216, 184, 106, 0.45); color: var(--gold-champagne); font-size: 11px; padding: 6px 12px; border-radius: 8px; background: none; cursor: pointer; }
+    .img-modal { position: fixed; inset: 0; background: rgba(2, 14, 11, 0.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; padding: 20px; cursor: zoom-out; }
+    .img-modal img { max-width: 92vw; max-height: 76vh; border-radius: 20px; border: 2px solid var(--gold-champagne); box-shadow: 0 20px 60px rgba(0,0,0,0.9); }
+    .img-modal-title { font-family: 'Georgia', serif; color: var(--gold-champagne); font-size: 22px; margin-top: 14px; letter-spacing: 2px; text-transform: uppercase; }
+    .error-msg { color: #ff7b7b; font-size: 13px; margin-bottom: 10px; text-align: center; }
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .vip-card { overflow: hidden; }
+  .vip-card img[src*="char1"] { object-position: 50% 34% !important; transform: scale(1.38); transform-origin: 50% 34%; }
+  .vip-card img[src*="char3"] { object-position: 42% 16% !important; transform: scale(1.26); transform-origin: 42% 16%; }
+  .vip-img-wrap { overflow: hidden; border-radius: 12px; margin-bottom: 8px; border: 1px solid rgba(216, 184, 106, 0.5); aspect-ratio: 4 / 3; }
+  .vip-img-wrap img { border: none !important; margin-bottom: 0 !important; border-radius: 0 !important; width: 100%; height: 100%; object-fit: cover; }
+  .vip-card img, .vip-img-wrap img { pointer-events: none !important; user-select: none; -webkit-user-drag: none; }
+  #hallScreen .custom-logo { max-height: 145px !important; margin-bottom: 14px !important; }
+  /* Умное плавное масштабирование всех элементов */
+  body { padding: clamp(10px, 2vw, 32px); }
+  .container { width: min(94vw, clamp(340px, 44vw, 720px)) !important; max-width: none !important; padding: clamp(20px, 3.2vw, 48px) clamp(16px, 3vw, 42px) !important; border-radius: clamp(16px, 2vw, 28px); }
+  #adminScreen { width: min(94vw, clamp(340px, 42vw, 680px)) !important; }
+  #hallScreen { width: min(95vw, 1080px) !important; min-height: 94vh !important; padding: clamp(20px, 3vh, 44px) clamp(18px, 3vw, 40px) !important; }
+  .custom-logo { max-height: clamp(64px, 8.5vw, 125px) !important; margin-bottom: clamp(6px, 1.2vh, 14px) !important; }
+  #hallScreen .custom-logo { max-height: clamp(95px, 11vh, 165px) !important; }
+  .event-title { font-size: clamp(18px, 2.2vw, 32px) !important; letter-spacing: clamp(1.5px, 0.25vw, 3.5px) !important; }
+  #hallScreen .event-title { font-size: clamp(24px, 3.2vw, 42px) !important; }
+  .domain-badge { font-size: clamp(12px, 1.4vw, 22px) !important; padding: clamp(4px, 0.6vh, 8px) clamp(12px, 1.8vw, 22px) !important; }
+  label { font-size: clamp(12px, 1.2vw, 16px) !important; margin-bottom: clamp(5px, 0.8vh, 10px) !important; }
+  input[type="text"], input[type="password"] { padding: clamp(12px, 1.5vh, 18px) clamp(14px, 1.6vw, 20px) !important; font-size: clamp(15px, 1.4vw, 19px) !important; border-radius: clamp(10px, 1.2vw, 16px) !important; }
+  .btn-gold { padding: clamp(14px, 1.8vh, 22px) !important; font-size: clamp(13px, 1.3vw, 18px) !important; border-radius: clamp(10px, 1.2vw, 16px) !important; }
+  .admin-big-btn { padding: clamp(20px, 2.8vh, 34px) 16px !important; font-size: clamp(17px, 1.8vw, 24px) !important; }
+  .vip-grid { gap: clamp(8px, 1.4vw, 18px) !important; }
+  .vip-card { padding: clamp(8px, 1.2vw, 16px) !important; border-radius: clamp(12px, 1.5vw, 20px) !important; }
+  .vip-name { font-size: clamp(13px, 1.4vw, 22px) !important; }
+  .vip-slot { font-size: clamp(11px, 1.1vw, 15px) !important; min-height: clamp(32px, 4vh, 46px) !important; }
+  .talents-pool { gap: clamp(6px, 1.1vw, 14px) !important; }
+  .talent-pill { padding: clamp(10px, 1.4vh, 18px) clamp(8px, 1.2vw, 16px) !important; font-size: clamp(11px, 1.2vw, 16px) !important; }
+  .qr-box { padding: clamp(10px, 1.4vw, 18px) !important; }
+  .qr-box img { width: clamp(150px, 20vw, 260px) !important; height: clamp(150px, 20vw, 260px) !important; }
+  .counter-num { font-size: clamp(48px, 7vw, 92px) !important; }
+  .host-footer { font-size: clamp(11px, 1.2vw, 18px) !important; margin-top: clamp(12px, 2vh, 24px) !important; }
+  .talent-pill { font-size: clamp(14px, 1.8vw, 20px) !important; font-weight: 700 !important; padding: clamp(14px, 2vh, 22px) 12px !important; letter-spacing: 0.3px; }
+  .vip-slot { font-size: clamp(13px, 1.5vw, 18px) !important; font-weight: 600 !important; min-height: clamp(38px, 4.8vh, 52px) !important; padding: 8px 10px !important; }
+  .quiz-guide-text { font-size: clamp(14px, 1.5vw, 19px); color: var(--gold-champagne); margin-bottom: 16px; text-align: center; line-height: 1.45; }
+  @media (min-width: 850px) { #playerScreen { width: min(92vw, 1060px) !important; } .quiz-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; } .quiz-layout .vip-grid { margin-bottom: 0; } #quizSideCol { display: flex; flex-direction: column; justify-content: center; } .talents-pool { grid-template-columns: 1fr; gap: 12px; } }
+  #playerWaitStep, #playerDoneStep { padding: clamp(24px, 4vh, 52px) 12px !important; }
+  #playerBadge, #spentTimeLabel { font-size: clamp(16px, 1.8vw, 24px) !important; margin-bottom: 14px !important; }
+  #playerWaitStep h3, #playerDoneStep h2 { font-size: clamp(26px, 3vw, 40px) !important; margin-bottom: 16px !important; letter-spacing: 1px; }
+  #playerWaitStep p:last-child, #playerDoneStep p:last-child { font-size: clamp(16px, 1.7vw, 22px) !important; max-width: 640px; margin: 0 auto; line-height: 1.55 !important; }
+  #playerDoneStep svg { width: clamp(64px, 7vw, 96px) !important; height: clamp(64px, 7vw, 96px) !important; margin-bottom: 18px !important; }
+  #hallScreen .domain-badge { background: rgba(216, 184, 106, 0.15) !important; border: 1.5px solid var(--gold-main) !important; color: var(--gold-champagne) !important; }
+  #hallQuestionView > div:last-child { margin-top: 24px !important; }
+  #hallQuestionView label { font-size: 22px !important; margin-bottom: 14px !important; letter-spacing: 1px; }
+  #hallRolesPreview { gap: 14px !important; }
+  #hallRolesPreview .player-chip { font-size: 22px !important; padding: 16px 20px !important; font-weight: 700 !important; }
+  #hallScreen .host-footer { margin-top: auto !important; padding-top: 18px !important; font-size: 20px !important; }
+</style>
+</head><body>
+  <div class="center-aura"></div>
+  <div class="sparks-layer" id="sparksLayer"></div>
+  <svg class="bg-dragon-ornament bg-dragon-left" viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="185" stroke="#d8b86a" stroke-width="1.5" stroke-dasharray="12 8"/><circle cx="200" cy="200" r="155" stroke="#f5e1a4" stroke-width="1"/><circle cx="200" cy="200" r="120" stroke="#d8b86a" stroke-width="2" stroke-dasharray="4 8"/><path d="M200 15V385M15 200H385M69 69L331 331M331 69L69 331" stroke="#d8b86a" stroke-width="0.7" opacity="0.5"/><rect x="115" y="115" width="170" height="170" rx="20" stroke="#f5e1a4" stroke-width="1.5" transform="rotate(45 200 200)"/></svg>
+  <svg class="bg-dragon-ornament bg-dragon-right" viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="185" stroke="#d8b86a" stroke-width="1.5" stroke-dasharray="12 8"/><circle cx="200" cy="200" r="155" stroke="#f5e1a4" stroke-width="1"/><circle cx="200" cy="200" r="120" stroke="#d8b86a" stroke-width="2" stroke-dasharray="4 8"/><path d="M200 15V385M15 200H385M69 69L331 331M331 69L69 331" stroke="#d8b86a" stroke-width="0.7" opacity="0.5"/><rect x="115" y="115" width="170" height="170" rx="20" stroke="#f5e1a4" stroke-width="1.5" transform="rotate(45 200 200)"/></svg>
+
+  <div id="playerScreen" class="container">
+    <div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div>
+    <div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div>
+    <div class="brand-header">
+      <img src="logo.svg" class="custom-logo"  alt="RUMA" />
+      
+      <div class="event-title">Путь Дракона</div>
+    </div>
+    <div class="gold-line"></div>
+
+    <div id="playerRegStep">
+      <div class="field-group">
+        <label for="capName">Имя капитана</label>
+        <input type="text" id="capName" placeholder="Ваше имя" maxlength="24" autocomplete="off" oninput="maskLetters(this)" />
+      </div>
+      <div class="field-group">
+        <label for="teamName">Название команды</label>
+        <input type="text" id="teamName" placeholder="Например: Драконы" maxlength="28" autocomplete="off" oninput="maskTeam(this)" />
+      </div>
+      <div id="regError" class="error-msg hidden"></div>
+      <button class="btn-gold" id="joinBtn" onclick="joinGame()">Войти в игру</button>
+    </div>
+
+    <div id="playerWaitStep" class="hidden text-center" style="padding: 18px 0;">
+      <div style="font-size: 13px; color: var(--gold-main); font-weight: 600; margin-bottom: 8px;" id="playerBadge"></div>
+      <h3 style="font-family: 'Georgia', serif; color: var(--gold-champagne); margin-bottom: 10px;">Вы в игре!</h3>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">Смотрите на главный экран в зале.<br/>Вопрос появится автоматически после команды старта.</p>
+    </div>
+
+    <div id="playerQuizStep" class="hidden quiz-layout">
+      
+      <div id="playerCardsContainer" class="vip-grid"></div><div id="quizSideCol"><p class="quiz-guide-text">Совместите каждого героя с его тайной способностью: нажмите на карточку героя, затем выберите талант</p>
+      <div id="talentsPool" class="talents-pool"></div>
+      <div id="quizError" class="error-msg hidden"></div>
+      <button class="btn-gold" id="sendAnswerBtn" onclick="submitQuiz()" disabled>Отправить ответ</button></div>
+    </div>
+
+    <div id="playerDoneStep" class="hidden text-center" style="padding: 16px 0;">
+      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" style="margin: 0 auto 12px;"><circle cx="32" cy="32" r="28" stroke="#d8b86a" stroke-width="2" stroke-dasharray="6 4"/><path d="M22 32L29 39L43 25" stroke="#f5e1a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 style="font-family: 'Georgia', serif; color: var(--gold-champagne); margin-bottom: 8px;">Ответ принят!</h2>
+      <p id="spentTimeLabel" style="color: var(--gold-main); font-size: 13px; font-weight: 600; margin-bottom: 8px;"></p>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Спасибо за участие!<br/>Смотрите на экран в зале — скоро узнаем победителей.</p>
+    </div>
+
+    
+    <div class="host-footer">Ведущий Дияр Ырысбаев</div>
+  </div>  <div id="hallScreen" class="container hidden">
+    <div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div>
+    <div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div>
+    <div>
+      <div class="brand-header">
+        <img src="logo.svg" class="custom-logo"  alt="RUMA" />
+        
+        <div class="domain-badge">Quiz-ruma.com</div>
+        <div class="event-title">Путь Дракона</div>
+      </div>
+      <div class="gold-line"></div>
+      <div id="hallLobbyView">
+        <div class="hall-top-row">
+          <div class="qr-box"><div id="hallQr" class="qr-box"><canvas id="qrCanvas" width="240" height="240"></canvas></div></div>
+          <div class="hall-counter">
+            <div style="font-size: 15px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Сканируйте QR-код<br/>для входа в игру</div>
+            <div class="counter-num" id="hallPlayerCount">0</div>
+            <div style="font-size: 16px; color: var(--gold-main); margin-top: 6px;">команд в игре</div>
+          </div>
+        </div>
+        <label style="font-size: 16px;">Подключились:</label>
+        <div id="hallPlayersGrid" class="players-grid"><span style="color: var(--text-muted); font-size: 16px;">Ожидаем команды...</span></div>
+      </div>
+      <div id="hallQuestionView" class="hidden">
+        <div style="text-align: center; margin-bottom: 14px;">
+          <span style="background: rgba(216,184,106,0.14); border: 1px solid var(--gold-main); color: var(--gold-champagne); letter-spacing: 1.5px; padding: 8px 18px; border-radius: 20px; font-size: 15px; font-weight: 700;">
+            ИДЕТ ПРИЕМ ОТВЕТОВ (<span id="hallAnsweredCount">0</span> / <span id="hallTotalPlayers">0</span>)
+          </span>
+        </div>
+        <h3 style="font-family: 'Georgia', serif; text-align: center; color: var(--gold-champagne); margin-bottom: 16px; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase;">
+          Раскройте тайну каждого героя
+        </h3>
+        <div id="hallCharactersPreview" class="vip-grid"></div>
+        <div style="margin-top:14px;"><label style="text-align:center; font-size: 16px;">Способности героев:</label><div id="hallRolesPreview" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;"></div></div>
+      </div>
+      <div id="hallWinnersView" class="hidden">
+        <h2 style="font-family: 'Georgia', serif; text-align: center; color: var(--gold-champagne); margin-bottom: 16px; font-size: 28px; text-transform: uppercase; letter-spacing: 2px;">Победители игры</h2>
+        <div id="hallWinnersList" style="max-height: 55vh; overflow-y: auto;"></div>
+      </div>
+    </div>
+    <div class="host-footer">Ведущий Дияр Ырысбаев</div>
+  </div>
+
+  <div id="adminScreen" class="container hidden"><div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div><div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div><div class="brand-header"><img src="logo.svg" class="custom-logo" alt="RUMA" /><div class="event-title" style="font-size:18px;">Пульт управления</div></div><div class="gold-line"></div><div id="adminLockBox" style="text-align:center;padding:10px 0;"><label for="adminPinInput" style="text-align:center;">Введите PIN-код доступа</label><input type="password" id="adminPinInput" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'');this.classList.remove('invalid');document.getElementById('adminPinErr').classList.add('hidden')" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:22px;margin-bottom:12px;" onkeydown="if(event.key==='Enter')unlockAdmin()" /><div id="adminPinErr" class="error-msg hidden">Неверный PIN-код</div><button class="btn-gold" onclick="unlockAdmin()">Войти в пульт</button></div><div id="adminControlsBox" class="hidden"><div style="text-align:center;margin-bottom:18px;font-size:14px;color:var(--text-muted);">Этап: <strong id="adminStateLabel" style="color:var(--gold-champagne);">Ожидание</strong> • В игре: <strong id="adminPlayersNum">0</strong> • Ответили: <strong id="adminAnswersNum">0</strong></div><button class="btn-gold btn-outline admin-big-btn" id="btnStateQuestion" onclick="setGameState('question')">ЗАПУСК</button><button class="btn-gold btn-outline admin-big-btn" id="btnStateWinners" onclick="setGameState('winners')">РЕЙТИНГ</button><button class="btn-gold btn-outline admin-big-btn" id="btnStateLobby" onclick="resetFullGame()">СБРОС</button></div></div><div id="imgModal" class="img-modal hidden" onclick="this.classList.add('hidden')">
+    <img id="imgModalSrc" src="" alt="" />
+    <div id="imgModalTitle" class="img-modal-title"></div>
+    <div style="color:var(--text-muted); font-size:12px; margin-top:6px;">Нажмите в любое место, чтобы закрыть</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
