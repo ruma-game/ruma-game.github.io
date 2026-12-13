@@ -149,3 +149,36 @@ setInterval(() => {
   if (lastScreenMode === 'hall') syncHallLoop();
   if (lastScreenMode === 'admin') syncAdminLoop();
 }, 1500);
+(function() {
+  let c = document.getElementById('goldParticles');
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'goldParticles';
+    c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99;';
+    document.body.appendChild(c);
+  }
+  const ctx = c.getContext('2d');
+  let w, h;
+  const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+  window.addEventListener('resize', resize);
+  resize();
+  const sparks = Array.from({ length: 65 }, () => ({
+    x: Math.random() * 1920, y: Math.random() * 1080,
+    r: Math.random() * 3 + 1.2, vy: Math.random() * 1.8 + 0.8, vx: (Math.random() - 0.5) * 0.9
+  }));
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    const wv = document.getElementById('hallWinnersView');
+    const hasWin = wv && !wv.classList.contains('hidden') && document.querySelectorAll('#hallWinnersList .winner-row').length > 0;
+    if (hasWin) {
+      sparks.forEach(s => {
+        s.y += s.vy * 2; s.x += s.vx;
+        if (s.y > h) { s.y = -10; s.x = Math.random() * w; }
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(245, 224, 163, 0.9)'; ctx.fill();
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
