@@ -42,7 +42,7 @@ async function joinGame() {
 }
 function renderPlayerQuiz() {
   const grid = document.getElementById("playerCardsContainer"), pool = document.getElementById("talentsPool"); if (!grid || !pool) return;
-  grid.innerHTML = QUIZ_DATA.map(h => { const m = userMatches[h.id], s = selectedHeroId === h.id; return "<div class=\"vip-card " + (s?"selected ":"") + (m?"matched":"") + "\" onclick=\"selectHero(\x27" + h.id + "\x27)\"><div class=\"vip-photo-wrap\"><img src=\"" + h.img + "\"/><button type=\"button\" class=\"zoom-btn\" onclick=\"event.stopPropagation();openZoom(\x27" + h.img + "\x27)\">🔍</button></div><div class=\"vip-name\">" + escapeHtml(h.name) + "</div><div class=\"vip-slot\">" + (m?escapeHtml(m):"Нажмите и выберите") + "</div></div>"; }).join("");
+  grid.innerHTML = QUIZ_DATA.map(h => { const m = userMatches[h.id], s = selectedHeroId === h.id; return "<div class=\"vip-card " + (s?"selected ":"") + (m?"matched":"") + "\" onclick=\"selectHero(\x27" + h.id + "\x27)\"><div class=\"vip-photo-wrap\"><img src=\"" + h.img + "\"/><button type=\"button\" class=\"zoom-btn\" onclick=\"event.stopPropagation();openZoom(\x27" + h.img + "\x27)\">🔍</button><button type=\"button\" class=\"zoom-btn\" onclick=\"event.stopPropagation();openZoom(\x27" + h.img + "\x27)\">🔍</button></div><div class=\"vip-name\">" + escapeHtml(h.name) + "</div><div class=\"vip-slot\">" + (m?escapeHtml(m):"Нажмите и выберите") + "</div></div>"; }).join("");
   const used = Object.values(userMatches);
   pool.innerHTML = QUIZ_DATA.map(h => "<button type=\"button\" class=\"talent-pill " + (used.includes(h.correctRole)?"used":"") + "\" onclick=\"pickTalent(\x27" + escapeHtml(h.correctRole) + "\x27)\">" + escapeHtml(h.correctRole) + "</button>").join("");
   const b = document.getElementById("sendAnswerBtn"); if (b) b.disabled = Object.keys(userMatches).length < QUIZ_DATA.length;
@@ -78,7 +78,7 @@ async function syncPlayerLoop() {
 }
 function initHall() {
   const hg = document.getElementById("hallCardsGrid"), rp = document.getElementById("hallRolesPreview");
-  if (hg) hg.innerHTML = QUIZ_DATA.map(h => "<div class=\"vip-card\"><div class=\"vip-photo-wrap\"><img src=\"" + h.img + "\"/></div><div class=\"vip-name\">" + escapeHtml(h.name) + "</div></div>").join("");
+  if (hg) hg.innerHTML = QUIZ_DATA.map(h => "<div class=\"vip-card\"><div class=\"vip-photo-wrap\"><img src=\"" + h.img + "\"/><button type=\"button\" class=\"zoom-btn\" onclick=\"event.stopPropagation();openZoom(\x27" + h.img + "\x27)\">🔍</button></div><div class=\"vip-name\">" + escapeHtml(h.name) + "</div></div>").join("");
   if (rp) rp.innerHTML = QUIZ_DATA.map(h => "<div class=\"player-chip\">" + escapeHtml(h.correctRole) + "</div>").join("");
   syncHallLoop();
 }
