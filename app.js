@@ -106,35 +106,7 @@ async function syncPlayerLoop() {
   } catch (e) {}
 }
 function initHall() {
-  const c = document.getElementById("qrCanvas");
-  if (c) { const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => c.getContext("2d").drawImage(img, 0, 0, 240, 240); img.src = "https://" + "api.qrserver" + ".com/v1/create-qr-code/?size=240x240&color=04211b&data=" + encodeURIComponent(SITE_URL); }
-  const hg = document.getElementById("hallCardsGrid"), rp = document.getElementById("hallRolesPreview");
-  if (hg) hg.innerHTML = QUIZ_DATA.map(h => `<div class="vip-card"><div class="vip-photo-wrap"><img src="${h.img}"/></div><div class="vip-name">${escapeHtml(h.name)}</div></div>`).join("");
-  if (rp) rp.innerHTML = QUIZ_DATA.map(h => `<div class="player-chip">${escapeHtml(h.correctRole)}</div>`).join("");
-  syncHallLoop();
-}
-async function syncHallLoop() {
-  if (lastScreenMode !== "hall") return;
-  try {
-    const st = (await dbGet("gameState")) || { state: "lobby", sessionId: "session_1" };
-    const players = Object.values((await dbGet("sessions/" + st.sessionId + "/players")) || {});
-    const answers = Object.values((await dbGet("sessions/" + st.sessionId + "/answers")) || {});
-    document.getElementById("hallLobbyView").classList.toggle("hidden", st.state !== "lobby");
-    document.getElementById("hallQuestionView").classList.toggle("hidden", st.state !== "question");
-    document.getElementById("hallWinnersView").classList.toggle("hidden", st.state !== "winners");
-    if (st.state === "lobby") {
-      document.getElementById("hallPlayerCount").textContent = players.length;
-      const g = document.getElementById("hallPlayersGrid"); g.classList.toggle("crowded", players.length > 60);
-      g.innerHTML = players.map(p => `<div class="player-chip">${escapeHtml(p.name)}</div>`).join("");
-    } else if (st.state === "question") {
-      const b = document.getElementById("hallStatusBadgeText");
-      if (b) b.textContent = players.length > 0 ? ("ПРИНЯТО ОТВЕТОВ: " + answers.length + " ИЗ " + players.length) : "ИДЕТ ПРИЕМ ОТВЕТОВ";
-    } else if (st.state === "winners") {
-      const win = answers.filter(a => a.score === QUIZ_DATA.length).sort((a, b) => a.timeSec - b.timeSec);
-      const list = document.getElementById("hallWinnersList");
-      list.innerHTML = !win.length ? `<div style="text-align:center;padding:30px 16px;background:rgba(4,33,27,0.75);border:1px solid rgba(216,184,106,0.3);border-radius:18px;"><div class="gold-line" style="width:60%;margin:0 auto 18px;"></div><div style="font-size:24px;color:var(--gold-champagne);font-weight:700;margin-bottom:8px;">Тайна Дракона осталась неразгаданной</div><div style="font-size:18px;color:var(--text-muted);">Ни одна команда не дала 4 правильных ответа</div></div>` : (win.slice(0, 3).map((w, i) => `<div class="winner-row rank-${i+1}"><strong>${i+1}. ${escapeHtml(w.name)}</strong><span style="color:#7dffb3;font-weight:700;">${w.timeSec} сек.</span></div>`).join("") + (win.length > 3 ? `<div class="winners-rest-grid" id="autoScrollWinners">` + win.slice(3).map((w, i) => `<div class="winner-row"><strong>${i+4}. ${escapeHtml(w.name)}</strong><span style="color:#7dffb3;font-weight:700;">${w.timeSec} сек.</span></div>`).join("") + `</div>` : ""));
-    }
-  } catch (e) {}
+   catch (e) {}
 }
 function initAdmin() {
   document.getElementById("adminLockBox").classList.remove("hidden"); document.getElementById("adminControlsBox").classList.add("hidden");
