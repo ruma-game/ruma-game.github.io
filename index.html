@@ -138,6 +138,10 @@
   .vip-card { transition: all 0.2s ease !important; border: 2px solid rgba(216, 184, 106, 0.28) !important; }
   .vip-card.selected { border: 2.5px solid #f5e0a3 !important; box-shadow: 0 0 18px rgba(245, 224, 163, 0.65), inset 0 0 12px rgba(216, 184, 106, 0.35) !important; transform: translateY(-2px) !important; background: rgba(12, 62, 50, 0.95) !important; }
   .vip-card.matched { border: 2px solid #7dffb3 !important; }
+  #playerCardsContainer .vip-photo-wrap, #hallCardsGrid .vip-photo-wrap { aspect-ratio: 1 / 1 !important; height: auto !important; border-radius: 14px !important; overflow: hidden !important; }
+  #playerCardsContainer .vip-photo-wrap img, #hallCardsGrid .vip-photo-wrap img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top center !important; }
+  #hallCardsGrid .vip-card { background: rgba(4,33,27,0.85) !important; border: 1.5px solid rgba(216,184,106,0.45) !important; border-radius: 16px !important; padding: 8px !important; text-align: center !important; }
+  #hallCardsGrid .vip-name { font-size: 16px !important; font-weight: 700 !important; color: var(--gold-champagne) !important; margin-top: 6px !important; }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 </head><body>
@@ -188,7 +192,7 @@
       <h2 style="font-family: 'Georgia', serif; color: var(--gold-champagne); margin-bottom: 8px;">Ответ принят!</h2>
       <p id="spentTimeLabel" style="color: var(--gold-main); font-size: 13px; font-weight: 600; margin-bottom: 8px;"></p>
       <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Спасибо за участие!<br/>Смотрите на экран в зале — скоро узнаем победителей.</p>
-    </div>
+    <div id="doneHostFooter" style="margin-top:22px;padding-top:14px;border-top:1px solid rgba(216,184,106,0.25);font-size:12px;letter-spacing:1.6px;color:var(--gold-champagne);text-transform:uppercase;text-align:center;">ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ</div></div>
 
     
     <div class="host-footer">Ведущий Дияр Ырысбаев</div>
@@ -216,12 +220,12 @@
         <div id="hallPlayersGrid" class="players-grid"><span style="color: var(--text-muted); font-size: 16px;">Ожидаем команды...</span></div>
       </div>
       <div id="hallQuestionView" class="hidden">
-  <div style="text-align:center;margin:10px 0 14px;">
-    <div id="hallStatusBadgeText" style="display:inline-block;padding:8px 20px;border-radius:999px;background:rgba(216,184,106,0.16);border:1px solid var(--gold-main);color:var(--gold-champagne);font-size:15px;font-weight:700;letter-spacing:1.2px;">ИДЕТ ПРИЕМ ОТВЕТОВ</div>
-    <div style="font-size:20px;font-weight:700;color:#fff;margin-top:10px;letter-spacing:0.8px;">РАСКРОЙТЕ ТАЙНУ КАЖДОГО ГЕРОЯ</div>
+  <div style="text-align:center;margin:8px 0 14px;">
+    <div id="hallStatusBadgeText" style="display:inline-block;padding:10px 24px;border-radius:999px;background:rgba(216,184,106,0.2);border:1.5px solid var(--gold-main);color:var(--gold-champagne);font-size:17px;font-weight:700;letter-spacing:1.2px;">ИДЕТ ПРИЕМ ОТВЕТОВ</div>
+    <div style="font-size:21px;font-weight:700;color:#fff;margin-top:10px;letter-spacing:0.8px;">РАСКРОЙТЕ ТАЙНУ КАЖДОГО ГЕРОЯ</div>
   </div>
   <div id="hallCardsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;"></div>
-  <div style="text-align:center;font-size:13px;color:var(--gold-champagne);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Варианты талантов</div>
+  <div style="text-align:center;font-size:13px;color:var(--gold-champagne);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Варианты способностей</div>
   <div id="hallRolesPreview" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
 </div>
 <div id="hallWinnersView" class="hidden">
