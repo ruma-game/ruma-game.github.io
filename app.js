@@ -1,3 +1,4 @@
+function maskLetters(el) { el.value = el.value.replace(/[^а-яА-ЯёЁa-zA-Z0-9\s\-]/g, ''); }
 const FIREBASE_DB_URL = "https://" + "ruma-quiz-default-rtdb" + ".firebaseio.com";
 const SITE_URL = "https://github.io";
 const QUIZ_DATA = [
@@ -119,3 +120,32 @@ setInterval(() => { ["autoScrollWinners","hallPlayersGrid"].forEach(id => { cons
 (function() { const c = document.getElementById("goldParticles"); if (!c) return; const ctx = c.getContext("2d"); let w, h, sparks = Array.from({ length: 45 }, () => ({ x: Math.random()*1920, y: Math.random()*1080, r: Math.random()*2.5+1, vy: Math.random()*1.4+0.5, vx: (Math.random()-0.5)*0.6 })); const rz = () => { w = c.width = innerWidth; h = c.height = innerHeight; }; addEventListener("resize", rz); rz(); (function tk() { ctx.clearRect(0,0,w,h); const wv = document.getElementById("hallWinnersView"); if (wv && !wv.classList.contains("hidden") && document.querySelectorAll("#hallWinnersList .winner-row").length > 0) sparks.forEach(s => { s.y += s.vy*2.2; s.x += s.vx; if (s.y > h) { s.y = -10; s.x = Math.random()*w; } ctx.beginPath(); ctx.arc(s.x, s.y, s.r*1.4, 0, Math.PI*2); ctx.fillStyle = "rgba(245,224,163,0.85)"; ctx.fill(); }); requestAnimationFrame(tk); })(); })();
 switchScreen(getScreenMode());
 setInterval(() => { if (lastScreenMode === "player") syncPlayerLoop(); if (lastScreenMode === "hall") syncHallLoop(); if (lastScreenMode === "admin") syncAdminLoop(); }, 1500);
+
+window.resetFullGame = async () => {
+  if (isAdminBusy) return;
+  const btn = document.getElementById('btnStateLobby');
+  if (btn && !btn.dataset.armed) {
+    btn.dataset.armed = '1';
+    btn.textContent = 'ПОДТВЕРДИТЬ СБРОС?';
+    setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = 'СБРОС'; } }, 3500);
+    return;
+  }
+  if (btn) { delete btn.dataset.armed; btn.textContent = 'СБРОС'; }
+  isAdminBusy = true;
+  try { await dbSet('gameState', { state: 'lobby', sessionId: 'session_' + Date.now() }); await syncAdminLoop(); }
+  finally { setTimeout(() => isAdminBusy = false, 600); }
+};
+
+setInterval(() => {
+  ['autoScrollWinners', 'hallPlayersGrid'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b && b.scrollHeight > b.clientHeight) b.scrollTop = (b.scrollTop + b.clientHeight >= b.scrollHeight - 2) ? 0 : b.scrollTop + 1;
+  });
+}, 50);
+
+switchScreen(getScreenMode());
+setInterval(() => {
+  if (lastScreenMode === 'player') syncPlayerLoop();
+  if (lastScreenMode === 'hall') syncHallLoop();
+  if (lastScreenMode === 'admin') syncAdminLoop();
+}, 1500);
