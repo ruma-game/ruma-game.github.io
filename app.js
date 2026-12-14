@@ -131,7 +131,7 @@ async function syncHallLoop() {
             const chip = document.createElement("div");
             chip.className = "player-chip answered-chip pop-in-chip";
             chip.textContent = a.name;
-            ag.appendChild(chip);
+            ag.appendChild(chip); showAnswerToast(a.name, a.timeSec);
             showAnswerToast(a.name);
           }
         });
