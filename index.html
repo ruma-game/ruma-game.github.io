@@ -173,29 +173,73 @@
   #rotateHallBtn { position: fixed; top: 12px; right: 12px; z-index: 9998; width: 36px; height: 36px; border-radius: 50%; background: rgba(4,33,27,0.75); border: 1px solid rgba(216,184,106,0.45); color: var(--gold-champagne); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0.45; transition: opacity 0.2s; }
   #rotateHallBtn:hover { opacity: 1; }
 img[src='char1.jpg'] { object-position: center 78% !important; }
-  @media (min-width: 900px) and (orientation: landscape) {
+    @media (min-width: 900px) and (orientation: landscape) {
     body:not(.rotated-90) #adminScreen {
-      transform: scale(1.32) !important;
+      transform: scale(1.25) !important;
       transform-origin: center center !important;
     }
     body:not(.rotated-90) #hallScreen {
-      max-width: 1180px !important;
-      margin: 0 auto !important;
-      padding: 3.5vh 3vw !important;
-      justify-content: center !important;
-      gap: 2vh !important;
+      width: 94vw !important;
+      max-width: 1720px !important;
+      min-height: 94vh !important;
+      margin: 3vh auto !important;
+      padding: 3vh 4vw !important;
+      justify-content: space-between !important;
     }
-    body:not(.rotated-90) #hallLobbyView,
-    body:not(.rotated-90) #hallQuestionView,
-    body:not(.rotated-90) #hallWinnersView {
-      background: rgba(4, 33, 27, 0.55) !important;
-      border: 1.5px solid rgba(216, 184, 106, 0.35) !important;
-      border-radius: 24px !important;
-      padding: 2.5vh 2.5vw !important;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55) !important;
+    body:not(.rotated-90) #hallLobbyView {
+      display: grid !important;
+      grid-template-columns: 420px 1fr !important;
+      gap: 3vw !important;
+      align-items: center !important;
+      width: 100% !important;
+    }
+    body:not(.rotated-90) #hallLobbyView.hidden {
+      display: none !important;
+    }
+    body:not(.rotated-90) #hallPlayersGrid {
+      max-height: 52vh !important;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
     }
     body:not(.rotated-90) #hallWinnersList {
-      max-width: 860px !important;
+      max-width: 960px !important;
+      width: 100% !important;
+      margin: 2vh auto !important;
+    }
+  }
+  @media (min-width: 900px) and (orientation: landscape) {
+    body:not(.rotated-90) .app-shell,
+    body:not(.rotated-90) #hallScreen {
+      width: 94vw !important;
+      max-width: 1680px !important;
+      min-height: 92vh !important;
+      margin: 4vh auto !important;
+    }
+    body:not(.rotated-90) #hallLobbyView {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: stretch !important;
+      gap: 3vw !important;
+      width: 100% !important;
+    }
+    body:not(.rotated-90) #hallLobbyView.hidden {
+      display: none !important;
+    }
+    body:not(.rotated-90) #hallLobbyView > div:first-child {
+      flex: 0 0 400px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+    body:not(.rotated-90) #hallLobbyView > div:last-child {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body:not(.rotated-90) #hallPlayersGrid {
+      flex: 1 1 auto !important;
+      max-height: 54vh !important;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+      align-content: start !important;
     }
   }
 </style>
