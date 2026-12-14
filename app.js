@@ -106,7 +106,18 @@ async function syncHallLoop() {
     document.getElementById("hallLobbyView").classList.toggle("hidden", st.state !== "lobby");
     document.getElementById("hallQuestionView").classList.toggle("hidden", st.state !== "question");
     document.getElementById("hallWinnersView").classList.toggle("hidden", st.state !== "winners");
-    if (st.state === "lobby") { knownAnswers.clear(); const _ag = document.getElementById("hallAnsweredGrid"); if (_ag) _ag.innerHTML = ""; document.getElementById("hallPlayerCount").textContent = players.length; const g = document.getElementById("hallPlayersGrid"); g.classList.toggle("crowded", players.length > 60); g.innerHTML = players.map(p => "<div class=\"player-chip\">" + escapeHtml(p.name) + "</div>").join(""); }
+    if (st.state === "lobby") {
+      knownAnswers.clear();
+      const _ag = document.getElementById("hallAnsweredGrid"); if (_ag) _ag.innerHTML = "";
+      document.getElementById("hallPlayerCount").textContent = players.length;
+      const g = document.getElementById("hallPlayersGrid");
+      g.classList.toggle("crowded", players.length > 45);
+      const hash = players.map(p => p.name).join("|");
+      if (g.dataset.hash !== hash) {
+        g.dataset.hash = hash;
+        g.innerHTML = players.map(p => "<div class=\"player-chip\">" + escapeHtml(p.name) + "</div>").join("");
+      }
+    }
     else if (st.state === "question") {
       const b = document.getElementById("hallStatusBadgeText");
       if (b) b.textContent = players.length > 0 ? ("ПРИНЯТО ОТВЕТОВ: " + answers.length + " ИЗ " + players.length) : "ИДЕТ ПРИЕМ ОТВЕТОВ";
@@ -157,7 +168,16 @@ async function syncAdminLoop() {
 }
 window.setGameState = async s => { if (isAdminBusy) return; const btn = document.getElementById(s === "question" ? "btnStateQuestion" : "btnStateWinners"), def = s === "question" ? "ЗАПУСК" : "РЕЙТИНГ"; if (btn && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "ПОДТВЕРДИТЬ " + def + "?"; setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = def; } }, 3500); return; } if (btn) { delete btn.dataset.armed; btn.textContent = def; } isAdminBusy = true; try { const st = (await dbGet("gameState")) || { state: "lobby", sessionId: "session_" + Date.now() }; st.state = s; await dbSet("gameState", st); await syncAdminLoop(); } finally { setTimeout(() => isAdminBusy = false, 600); } };
 window.resetFullGame = async () => { if (isAdminBusy) return; const btn = document.getElementById("btnStateLobby"); if (btn && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "ПОДТВЕРДИТЬ СБРОС?"; setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = "СБРОС"; } }, 3500); return; } if (btn) { delete btn.dataset.armed; btn.textContent = "СБРОС"; } isAdminBusy = true; try { await dbSet("gameState", { state: "lobby", sessionId: "session_" + Date.now() }); await syncAdminLoop(); } finally { setTimeout(() => isAdminBusy = false, 600); } };
-setInterval(() => { ["autoScrollWinners","hallPlayersGrid"].forEach(id => { const b = document.getElementById(id); if (b && b.scrollHeight > b.clientHeight) b.scrollTop = (b.scrollTop + b.clientHeight >= b.scrollHeight - 2) ? 0 : b.scrollTop + 1; }); }, 50);
+let scrollDir = { autoScrollWinners: 1, hallPlayersGrid: 1 };
+setInterval(() => {
+  ["autoScrollWinners", "hallPlayersGrid"].forEach(id => {
+    const b = document.getElementById(id);
+    if (!b || b.scrollHeight <= b.clientHeight + 4) return;
+    b.scrollTop += scrollDir[id];
+    if (b.scrollTop + b.clientHeight >= b.scrollHeight - 2) scrollDir[id] = -1;
+    else if (b.scrollTop <= 1) scrollDir[id] = 1;
+  });
+}, 35);
 (function() { const c = document.getElementById("goldParticles"); if (!c) return; const ctx = c.getContext("2d"); let w, h, sparks = Array.from({ length: 45 }, () => ({ x: Math.random()*1920, y: Math.random()*1080, r: Math.random()*2.5+1, vy: Math.random()*1.4+0.5, vx: (Math.random()-0.5)*0.6 })); const rz = () => { w = c.width = innerWidth; h = c.height = innerHeight; }; addEventListener("resize", rz); rz(); (function tk() { ctx.clearRect(0,0,w,h); const wv = document.getElementById("hallWinnersView"); if (wv && !wv.classList.contains("hidden") && document.querySelectorAll("#hallWinnersList .winner-row").length > 0) sparks.forEach(s => { s.y += s.vy*2.2; s.x += s.vx; if (s.y > h) { s.y = -10; s.x = Math.random()*w; } ctx.beginPath(); ctx.arc(s.x, s.y, s.r*1.4, 0, Math.PI*2); ctx.fillStyle = "rgba(245,224,163,0.85)"; ctx.fill(); }); requestAnimationFrame(tk); })(); })();
 switchScreen(getScreenMode());
 setInterval(() => { if (lastScreenMode === "player") syncPlayerLoop(); if (lastScreenMode === "hall") syncHallLoop(); if (lastScreenMode === "admin") syncAdminLoop(); }, 1500);

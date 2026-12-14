@@ -253,6 +253,66 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
   .rank-1 .rank-num { background: #f5e0a3; color: #04211b; }
   .rank-2 .rank-num { background: rgba(226, 232, 240, 0.25); border-color: #e2e8f0; color: #ffffff; }
   .rank-3 .rank-num { background: rgba(217, 119, 6, 0.25); border-color: #f59e0b; color: #fde68a; }
+  .winner-row.rank-1 {
+    background: linear-gradient(135deg, #d8b86a 0%, #f5e0a3 50%, #c9a24b 100%) !important;
+    border: 2px solid #fff3cc !important;
+    color: #04211b !important;
+    box-shadow: 0 8px 28px rgba(245, 224, 163, 0.45) !important;
+    transform: scale(1.02) !important;
+  }
+  .winner-row.rank-2 {
+    background: linear-gradient(135deg, #b8c4d0 0%, #eef2f6 50%, #9aa8b6 100%) !important;
+    border: 2px solid #ffffff !important;
+    color: #04211b !important;
+    box-shadow: 0 6px 22px rgba(226, 232, 240, 0.3) !important;
+  }
+  .winner-row.rank-3 {
+    background: linear-gradient(135deg, #b87a4b 0%, #e4b589 50%, #9c6034 100%) !important;
+    border: 2px solid #f7d5b4 !important;
+    color: #04211b !important;
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3) !important;
+  }
+  .winner-row.rank-1 strong, .winner-row.rank-2 strong, .winner-row.rank-3 strong {
+    color: #04211b !important;
+  }
+  .rank-1 .rank-num, .rank-2 .rank-num, .rank-3 .rank-num {
+    background: #04211b !important;
+    color: #f5e0a3 !important;
+    border-color: #04211b !important;
+  }
+  .rank-1 .win-meta, .rank-2 .win-meta, .rank-3 .win-meta {
+    background: rgba(4, 33, 27, 0.88) !important;
+    color: #f5e0a3 !important;
+    border-color: rgba(4, 33, 27, 0.4) !important;
+  }
+  @media (orientation: portrait) {
+    #hallPlayersGrid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1.1vh 1.8vw !important;
+      max-height: 46vh !important;
+      padding: 1.5vh 0.5vw !important;
+      overflow-y: auto !important;
+      scrollbar-width: none !important;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%) !important;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%) !important;
+    }
+    #hallPlayersGrid::-webkit-scrollbar {
+      display: none !important;
+    }
+    #hallPlayersGrid .player-chip {
+      font-size: clamp(15px, 1.85vh, 24px) !important;
+      padding: 1.2vh 1.6vw !important;
+      border-radius: 14px !important;
+      background: linear-gradient(135deg, rgba(10, 56, 45, 0.9), rgba(4, 33, 27, 0.95)) !important;
+      border: 1px solid rgba(216, 184, 106, 0.45) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+  }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4=">
