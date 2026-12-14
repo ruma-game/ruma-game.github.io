@@ -106,7 +106,7 @@ async function syncHallLoop() {
     document.getElementById("hallLobbyView").classList.toggle("hidden", st.state !== "lobby");
     document.getElementById("hallQuestionView").classList.toggle("hidden", st.state !== "question");
     document.getElementById("hallWinnersView").classList.toggle("hidden", st.state !== "winners");
-    if (st.state === "lobby") {
+    if (st.state === "lobby") { const _wl = document.getElementById("hallWinnersList"); if (_wl) _wl.dataset.hash = "";
       knownAnswers.clear();
       const _ag = document.getElementById("hallAnsweredGrid"); if (_ag) _ag.innerHTML = "";
       document.getElementById("hallPlayerCount").textContent = players.length;
@@ -141,7 +141,7 @@ async function syncHallLoop() {
       const ag = document.getElementById("hallAnsweredGrid");
       if (ag) ag.innerHTML = "";
       const win = [...answers].sort((a, b) => (Number(b.score) - Number(a.score)) || (Number(a.timeSec) - Number(b.timeSec)));
-      const list = document.getElementById("hallWinnersList");
+      const list = document.getElementById("hallWinnersList"); const wHash = win.map(w => w.name + ":" + w.score + ":" + w.timeSec).join("|"); if (list.dataset.hash === wHash) return; list.dataset.hash = wHash;
       if (!win.length) {
         list.innerHTML = `<div style="text-align:center;padding:30px 16px;background:rgba(4,33,27,0.75);border:1px solid rgba(216,184,106,0.3);border-radius:18px;"><div class="gold-line" style="width:60%;margin:0 auto 18px;"></div><div style="font-size:24px;color:var(--gold-champagne);font-weight:700;margin-bottom:8px;">Ответов пока нет</div><div style="font-size:18px;color:var(--text-muted);">Ни одна команда не успела отправить результат</div></div>`;
       } else {

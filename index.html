@@ -62,229 +62,7 @@
     .players-grid { display: flex; flex-wrap: wrap; gap: 10px; max-height: 42vh; overflow-y: auto; padding: 16px; background: rgba(2, 18, 14, 0.65); border-radius: 14px; border: 1px solid rgba(216, 184, 106, 0.25); }
     .player-chip { background: rgba(216, 184, 106, 0.14); border: 1px solid var(--gold-main); color: var(--gold-champagne); padding: 10px 16px; border-radius: 20px; font-size: 18px; }
     .winner-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: rgba(216, 184, 106, 0.14); border: 1px solid var(--gold-main); border-radius: 12px; margin-bottom: 12px; font-size: 20px; }
-    .winner-row.rank-1 { background: linear-gradient(90deg, rgba(216, 184, 106, 0.38), rgba(5, 36, 30, 0.95)); border-width: 2px; }
-    #hallScreen .ruma-wordmark { font-size: 46px; }
-    #hallScreen .event-title { font-size: 34px; }
-    #hallScreen .domain-badge { font-size: 20px; }
-    #hallScreen .vip-card img { height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; }
-    #hallScreen .vip-name { font-size: 22px; margin-bottom: 0; }
-    #hallScreen .host-footer { font-size: 18px; }
-    .host-footer { text-align: center; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-main); margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(216, 184, 106, 0.25); }
-    .nav-bar { text-align: center; margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .nav-btn { text-decoration: none; border: 1px dashed rgba(216, 184, 106, 0.45); color: var(--gold-champagne); font-size: 11px; padding: 6px 12px; border-radius: 8px; background: none; cursor: pointer; }
-    .img-modal { position: fixed; inset: 0; background: rgba(2, 14, 11, 0.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; padding: 20px; cursor: zoom-out; }
-    .img-modal img { max-width: 92vw; max-height: 76vh; border-radius: 20px; border: 2px solid var(--gold-champagne); box-shadow: 0 20px 60px rgba(0,0,0,0.9); }
-    .img-modal-title { font-family: 'Georgia', serif; color: var(--gold-champagne); font-size: 22px; margin-top: 14px; letter-spacing: 2px; text-transform: uppercase; }
-    .error-msg { color: #ff7b7b; font-size: 13px; margin-bottom: 10px; text-align: center; }
-    .hidden { display: none !important; }
-    .text-center { text-align: center; }
-    .vip-card { overflow: hidden; }
-  .vip-card img[src*="char1"] { object-position: 50% 34% !important; transform: scale(1.38); transform-origin: 50% 34%; }
-  .vip-card img[src*="char3"] { object-position: 42% 16% !important; transform: scale(1.26); transform-origin: 42% 16%; }
-  .vip-img-wrap { overflow: hidden; border-radius: 12px; margin-bottom: 8px; border: 1px solid rgba(216, 184, 106, 0.5); aspect-ratio: 4 / 3; }
-  .vip-img-wrap img { border: none !important; margin-bottom: 0 !important; border-radius: 0 !important; width: 100%; height: 100%; object-fit: cover; }
-  .vip-card img, .vip-img-wrap img { pointer-events: none !important; user-select: none; -webkit-user-drag: none; }
-  #hallScreen .custom-logo { max-height: 145px !important; margin-bottom: 14px !important; }
-  /* Умное плавное масштабирование всех элементов */
-  body { padding: clamp(10px, 2vw, 32px); }
-  .container { width: min(94vw, clamp(340px, 44vw, 720px)) !important; max-width: none !important; padding: clamp(20px, 3.2vw, 48px) clamp(16px, 3vw, 42px) !important; border-radius: clamp(16px, 2vw, 28px); }
-  #adminScreen { width: min(94vw, clamp(340px, 42vw, 680px)) !important; }
-  #hallScreen { width: min(95vw, 1080px) !important; min-height: 94vh !important; padding: clamp(20px, 3vh, 44px) clamp(18px, 3vw, 40px) !important; }
-  .custom-logo { max-height: clamp(64px, 8.5vw, 125px) !important; margin-bottom: clamp(6px, 1.2vh, 14px) !important; }
-  #hallScreen .custom-logo { max-height: clamp(95px, 11vh, 165px) !important; }
-  .event-title { font-size: clamp(18px, 2.2vw, 32px) !important; letter-spacing: clamp(1.5px, 0.25vw, 3.5px) !important; }
-  #hallScreen .event-title { font-size: clamp(24px, 3.2vw, 42px) !important; }
-  .domain-badge { font-size: clamp(12px, 1.4vw, 22px) !important; padding: clamp(4px, 0.6vh, 8px) clamp(12px, 1.8vw, 22px) !important; }
-  label { font-size: clamp(12px, 1.2vw, 16px) !important; margin-bottom: clamp(5px, 0.8vh, 10px) !important; }
-  input[type="text"], input[type="password"] { padding: clamp(12px, 1.5vh, 18px) clamp(14px, 1.6vw, 20px) !important; font-size: clamp(15px, 1.4vw, 19px) !important; border-radius: clamp(10px, 1.2vw, 16px) !important; }
-  .btn-gold { padding: clamp(14px, 1.8vh, 22px) !important; font-size: clamp(13px, 1.3vw, 18px) !important; border-radius: clamp(10px, 1.2vw, 16px) !important; }
-  .admin-big-btn { padding: clamp(20px, 2.8vh, 34px) 16px !important; font-size: clamp(17px, 1.8vw, 24px) !important; }
-  .vip-grid { gap: clamp(8px, 1.4vw, 18px) !important; }
-  .vip-card { padding: clamp(8px, 1.2vw, 16px) !important; border-radius: clamp(12px, 1.5vw, 20px) !important; }
-  .vip-name { font-size: clamp(13px, 1.4vw, 22px) !important; }
-  .vip-slot { font-size: clamp(11px, 1.1vw, 15px) !important; min-height: clamp(32px, 4vh, 46px) !important; }
-  .talents-pool { gap: clamp(6px, 1.1vw, 14px) !important; }
-  .talent-pill { padding: clamp(10px, 1.4vh, 18px) clamp(8px, 1.2vw, 16px) !important; font-size: clamp(11px, 1.2vw, 16px) !important; }
-  .qr-box { padding: clamp(10px, 1.4vw, 18px) !important; }
-  .qr-box img { width: clamp(150px, 20vw, 260px) !important; height: clamp(150px, 20vw, 260px) !important; }
-  .counter-num { font-size: clamp(48px, 7vw, 92px) !important; }
-  .host-footer { font-size: clamp(11px, 1.2vw, 18px) !important; margin-top: clamp(12px, 2vh, 24px) !important; }
-  .talent-pill { font-size: clamp(14px, 1.8vw, 20px) !important; font-weight: 700 !important; padding: clamp(14px, 2vh, 22px) 12px !important; letter-spacing: 0.3px; }
-  .vip-slot { font-size: clamp(13px, 1.5vw, 18px) !important; font-weight: 600 !important; min-height: clamp(38px, 4.8vh, 52px) !important; padding: 8px 10px !important; }
-  .quiz-guide-text { font-size: clamp(14px, 1.5vw, 19px); color: var(--gold-champagne); margin-bottom: 16px; text-align: center; line-height: 1.45; }
-  @media (min-width: 850px) { #playerScreen { width: min(92vw, 1060px) !important; } .quiz-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; } .quiz-layout .vip-grid { margin-bottom: 0; } #quizSideCol { display: flex; flex-direction: column; justify-content: center; } .talents-pool { grid-template-columns: 1fr; gap: 12px; } }
-  #playerWaitStep, #playerDoneStep { padding: clamp(24px, 4vh, 52px) 12px !important; }
-  #playerBadge, #spentTimeLabel { font-size: clamp(16px, 1.8vw, 24px) !important; margin-bottom: 14px !important; }
-  #playerWaitStep h3, #playerDoneStep h2 { font-size: clamp(26px, 3vw, 40px) !important; margin-bottom: 16px !important; letter-spacing: 1px; }
-  #playerWaitStep p:last-child, #playerDoneStep p:last-child { font-size: clamp(16px, 1.7vw, 22px) !important; max-width: 640px; margin: 0 auto; line-height: 1.55 !important; }
-  #playerDoneStep svg { width: clamp(64px, 7vw, 96px) !important; height: clamp(64px, 7vw, 96px) !important; margin-bottom: 18px !important; }
-  #hallScreen .domain-badge { background: rgba(216, 184, 106, 0.15) !important; border: 1.5px solid var(--gold-main) !important; color: var(--gold-champagne) !important; }
-  #hallQuestionView > div:last-child { margin-top: 24px !important; }
-  #hallQuestionView label { font-size: 22px !important; margin-bottom: 14px !important; letter-spacing: 1px; }
-  #hallRolesPreview { gap: 14px !important; }
-  #hallRolesPreview .player-chip { font-size: 22px !important; padding: 16px 20px !important; font-weight: 700 !important; }
-  #hallScreen .host-footer { margin-top: auto !important; padding-top: 18px !important; font-size: 20px !important; }
-  .vip-photo-wrap { position: relative !important; overflow: hidden !important; }
-  .vip-photo-wrap img { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
-  .zoom-btn { position: absolute !important; top: 8px !important; right: 8px !important; width: 32px !important; height: 32px !important; border-radius: 50% !important; background: rgba(4, 33, 27, 0.85) !important; border: 1px solid var(--gold-main) !important; color: var(--gold-champagne) !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 14px !important; padding: 0 !important; z-index: 5 !important; cursor: pointer !important; }
-#hallCardsGrid .vip-photo-wrap { height: 240px !important; }
-#hallCardsGrid .vip-photo-wrap { height: 240px !important; }
-#hallCardsGrid .vip-card { background:rgba(4,33,27,0.85); border:1px solid rgba(216,184,106,0.45); border-radius:14px; padding:8px; text-align:center; }
-#hallCardsGrid .vip-photo-wrap { height:165px !important; border-radius:10px; overflow:hidden; margin-bottom:6px; }
-#hallCardsGrid .vip-photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
-#hallCardsGrid .vip-name { font-size:15px; font-weight:700; color:var(--gold-champagne); }
-  #playerCardsContainer .vip-photo-wrap { height: 155px !important; }
-  #playerCardsContainer .vip-photo-wrap img { object-position: top center !important; }
-  .vip-card { transition: all 0.2s ease !important; border: 2px solid rgba(216, 184, 106, 0.28) !important; }
-  .vip-card.selected { border: 2.5px solid #f5e0a3 !important; box-shadow: 0 0 18px rgba(245, 224, 163, 0.65), inset 0 0 12px rgba(216, 184, 106, 0.35) !important; transform: translateY(-2px) !important; background: rgba(12, 62, 50, 0.95) !important; }
-  .vip-card.matched { border: 2px solid #7dffb3 !important; }
-  #playerCardsContainer .vip-photo-wrap, #hallCardsGrid .vip-photo-wrap { aspect-ratio: 1 / 1 !important; height: auto !important; border-radius: 14px !important; overflow: hidden !important; }
-  #playerCardsContainer .vip-photo-wrap img, #hallCardsGrid .vip-photo-wrap img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top center !important; }
-  #hallCardsGrid .vip-card { background: rgba(4,33,27,0.85) !important; border: 1.5px solid rgba(216,184,106,0.45) !important; border-radius: 16px !important; padding: 8px !important; text-align: center !important; }
-  #hallCardsGrid .vip-name { font-size: 16px !important; font-weight: 700 !important; color: var(--gold-champagne) !important; margin-top: 6px !important; }
-.zoom-btn { display: none !important; }
-  #hallScreen { width: 100vw !important; max-width: 100% !important; min-height: 100vh !important; padding: 2vh 3vw !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
-  #hallScreen.hidden { display: none !important; }
-  @media (orientation: portrait) {
-    #hallCardsGrid { grid-template-columns: 1fr 1fr !important; gap: 1.5vh !important; }
-    #hallRolesPreview { grid-template-columns: 1fr 1fr !important; gap: 1vh !important; }
-    #hallCardsGrid .vip-photo-wrap { max-height: 18vh !important; margin: 0 auto !important; }
-  }
-  @media (orientation: landscape) {
-    #hallCardsGrid .vip-photo-wrap { max-height: 24vh !important; margin: 0 auto !important; }
-  }
-  .answered-chip { background: rgba(125, 255, 179, 0.14) !important; border: 1px solid rgba(125, 255, 179, 0.55) !important; color: #eafff3 !important; }
-  body.rotated-90 #hallScreen {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    width: 100vh !important;
-    height: 100vw !important;
-    max-width: none !important;
-    min-height: 0 !important;
-    transform: translate(-50%, -50%) rotate(90deg) !important;
-    transform-origin: center center !important;
-    overflow: hidden !important;
-    padding: 2vw 3vh !important;
-  }
-  body.rotated-90 #hallCardsGrid { grid-template-columns: 1fr 1fr !important; gap: 1.5vw !important; }
-  body.rotated-90 #hallRolesPreview { grid-template-columns: 1fr 1fr !important; gap: 1vw !important; }
-  body.rotated-90 #hallCardsGrid .vip-photo-wrap { max-height: 18vw !important; }
-  #rotateHallBtn { position: fixed; top: 12px; right: 12px; z-index: 9998; width: 36px; height: 36px; border-radius: 50%; background: rgba(4,33,27,0.75); border: 1px solid rgba(216,184,106,0.45); color: var(--gold-champagne); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0.45; transition: opacity 0.2s; }
-  #rotateHallBtn:hover { opacity: 1; }
-img[src='char1.jpg'] { object-position: center 78% !important; }
-    @media (min-width: 900px) and (orientation: landscape) {
-    body:not(.rotated-90) #adminScreen {
-      transform: scale(1.25) !important;
-      transform-origin: center center !important;
-    }
-    body:not(.rotated-90) #hallScreen {
-      width: 94vw !important;
-      max-width: 1720px !important;
-      min-height: 94vh !important;
-      margin: 3vh auto !important;
-      padding: 3vh 4vw !important;
-      justify-content: space-between !important;
-    }
-    body:not(.rotated-90) #hallLobbyView {
-      display: grid !important;
-      grid-template-columns: 420px 1fr !important;
-      gap: 3vw !important;
-      align-items: center !important;
-      width: 100% !important;
-    }
-    body:not(.rotated-90) #hallLobbyView.hidden {
-      display: none !important;
-    }
-    body:not(.rotated-90) #hallPlayersGrid {
-      max-height: 52vh !important;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
-    }
-    body:not(.rotated-90) #hallWinnersList {
-      max-width: 960px !important;
-      width: 100% !important;
-      margin: 2vh auto !important;
-    }
-  }
-  @media (min-width: 900px) and (orientation: landscape) {
-    body:not(.rotated-90) .app-shell,
-    body:not(.rotated-90) #hallScreen {
-      width: 94vw !important;
-      max-width: 1680px !important;
-      min-height: 92vh !important;
-      margin: 4vh auto !important;
-    }
-    body:not(.rotated-90) #hallLobbyView {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: stretch !important;
-      gap: 3vw !important;
-      width: 100% !important;
-    }
-    body:not(.rotated-90) #hallLobbyView.hidden {
-      display: none !important;
-    }
-    body:not(.rotated-90) #hallLobbyView > div:first-child {
-      flex: 0 0 400px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: center !important;
-    }
-    body:not(.rotated-90) #hallLobbyView > div:last-child {
-      flex: 1 1 auto !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-    body:not(.rotated-90) #hallPlayersGrid {
-      flex: 1 1 auto !important;
-      max-height: 54vh !important;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
-      align-content: start !important;
-    }
-  }
-  @keyframes chipPop { 0% { opacity: 0; transform: scale(0.65) translateY(12px); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-  @keyframes toastSlideUp { 0% { opacity: 0; transform: translateY(24px) scale(0.92); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-  .pop-in-chip { animation: chipPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  #answerToastBox { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; width: 90%; max-width: 560px; }
-  .answer-toast-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 999px; background: rgba(4, 33, 27, 0.95); border: 1.5px solid #f5e0a3; color: #f5e0a3; font-size: clamp(15px, 2vh, 22px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(216, 184, 106, 0.35); animation: toastSlideUp 0.35s ease-out forwards; transition: opacity 0.35s ease, transform 0.35s ease; }
-  .answer-toast-item.hide { opacity: 0; transform: translateY(-12px); }
-  .toast-dot { width: 10px; height: 10px; border-radius: 50%; background: #7dffb3; box-shadow: 0 0 10px #7dffb3; flex-shrink: 0; }
-  .rank-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; margin-right: 10px; font-size: 15px; font-weight: 800; background: rgba(216, 184, 106, 0.25); border: 1px solid #f5e0a3; color: #f5e0a3; }
-  .rank-1 .rank-num { background: #f5e0a3; color: #04211b; }
-  .rank-2 .rank-num { background: rgba(226, 232, 240, 0.25); border-color: #e2e8f0; color: #ffffff; }
-  .rank-3 .rank-num { background: rgba(217, 119, 6, 0.25); border-color: #f59e0b; color: #fde68a; }
-  .winner-row.rank-1 {
-    background: linear-gradient(135deg, #d8b86a 0%, #f5e0a3 50%, #c9a24b 100%) !important;
-    border: 2px solid #fff3cc !important;
-    color: #04211b !important;
-    box-shadow: 0 8px 28px rgba(245, 224, 163, 0.45) !important;
-    transform: scale(1.02) !important;
-  }
-  .winner-row.rank-2 {
-    background: linear-gradient(135deg, #b8c4d0 0%, #eef2f6 50%, #9aa8b6 100%) !important;
-    border: 2px solid #ffffff !important;
-    color: #04211b !important;
-    box-shadow: 0 6px 22px rgba(226, 232, 240, 0.3) !important;
-  }
-  .winner-row.rank-3 {
-    background: linear-gradient(135deg, #b87a4b 0%, #e4b589 50%, #9c6034 100%) !important;
-    border: 2px solid #f7d5b4 !important;
-    color: #04211b !important;
-    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3) !important;
-  }
-  .winner-row.rank-1 strong, .winner-row.rank-2 strong, .winner-row.rank-3 strong {
-    color: #04211b !important;
-  }
-  .rank-1 .rank-num, .rank-2 .rank-num, .rank-3 .rank-num {
-    background: #04211b !important;
-    color: #f5e0a3 !important;
-    border-color: #04211b !important;
-  }
-  .rank-1 .win-meta, .rank-2 .win-meta, .rank-3 .win-meta {
-    background: rgba(4, 33, 27, 0.88) !important;
-    color: #f5e0a3 !important;
-    border-color: rgba(4, 33, 27, 0.4) !important;
-  }
+    
   @media (orientation: portrait) {
     #hallPlayersGrid {
       display: grid !important;
@@ -344,6 +122,33 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
       max-height: 20vh !important;
     }
   }
+  .winner-row.rank-1 { background: linear-gradient(90deg, rgba(216,184,106,0.22), rgba(6,38,31,0.92)) !important; border: 1.5px solid rgba(245,224,163,0.75) !important; }
+  .winner-row.rank-2 { background: linear-gradient(90deg, rgba(203,213,225,0.14), rgba(6,38,31,0.9)) !important; border: 1px solid rgba(203,213,225,0.45) !important; }
+  .winner-row.rank-3 { background: linear-gradient(90deg, rgba(217,119,6,0.14), rgba(6,38,31,0.9)) !important; border: 1px solid rgba(217,119,6,0.45) !important; }
+  .rank-1 .rank-num { background: #f5e0a3 !important; color: #04211b !important; border-color: #f5e0a3 !important; }
+  .rank-2 .rank-num { background: rgba(203,213,225,0.22) !important; color: #f1f5f9 !important; border-color: #cbd5e1 !important; }
+  .rank-3 .rank-num { background: rgba(217,119,6,0.22) !important; color: #fde68a !important; border-color: #d97706 !important; }
+  #autoScrollWinners { max-height: 45vh !important; overflow-y: auto !important; scrollbar-width: none !important; margin-top: 8px !important; padding-right: 2px !important; }
+  #autoScrollWinners::-webkit-scrollbar { display: none !important; }
+  #hallWinnersList {
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 1.5vh auto !important;
+  }
+  .winner-row {
+    font-size: clamp(16px, 2.1vh, 25px) !important;
+    padding: 1.3vh 2vw !important;
+    margin-bottom: 0.9vh !important;
+  }
+  #autoScrollWinners {
+    max-height: 52vh !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    margin-top: 0.8vh !important;
+  }
+  #autoScrollWinners::-webkit-scrollbar {
+    display: none !important;
+  }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4=">
@@ -374,7 +179,7 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
       </div>
       <div id="regError" class="error-msg hidden"></div>
       <button class="btn-gold" id="joinBtn" onclick="joinGame()">Войти в игру</button>
-    </div>
+    <div style="margin-top:18px;padding:10px 0;text-align:center;font-size:clamp(12px,1.5vh,18px);letter-spacing:1.8px;color:var(--gold-champagne);text-transform:uppercase;opacity:0.9;">ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ</div></div>
 
     <div id="playerWaitStep" class="hidden text-center" style="padding: 18px 0;">
       <div style="font-size: 13px; color: var(--gold-main); font-weight: 600; margin-bottom: 8px;" id="playerBadge"></div>
@@ -448,6 +253,5 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
     <img id="modalImg" style="width:270px;height:270px;object-fit:cover;object-position:top center;border-radius:14px;display:block;" />
   </div>
 </div>
-<div style="margin-top:18px;padding:12px 0;text-align:center;font-size:clamp(12px,1.5vh,18px);letter-spacing:1.8px;color:var(--gold-champagne);text-transform:uppercase;opacity:0.9;">ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ</div>
 </body>
 </html>
