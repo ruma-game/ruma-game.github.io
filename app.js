@@ -80,7 +80,7 @@ async function syncPlayerLoop() {
 function initHall() {
   const hg = document.getElementById("hallCardsGrid"), rp = document.getElementById("hallRolesPreview");
   if (hg) hg.innerHTML = QUIZ_DATA.map(h => "<div class=\"vip-card\"><div class=\"vip-photo-wrap\"><img src=\"" + h.img + "\"/><button type=\"button\" class=\"zoom-btn\" onclick=\"event.stopPropagation();openZoom(\x27" + h.img + "\x27)\">🔍</button></div><div class=\"vip-name\">" + escapeHtml(h.name) + "</div></div>").join("");
-  if (rp) rp.innerHTML = QUIZ_DATA.map(h => "<div class=\"player-chip\">" + escapeHtml(h.correctRole) + "</div>").join("");
+  if (rp) { const sh = QUIZ_DATA.map(h => h.correctRole).sort(() => Math.random() - 0.5); rp.innerHTML = sh.map(r => "<div class=\"player-chip\">" + escapeHtml(r) + "</div>").join(""); }
   syncHallLoop();
 }
 async function syncHallLoop() {
