@@ -146,7 +146,7 @@ async function syncHallLoop() {
           list.innerHTML = `<div style="text-align:center;padding:30px 16px;"><div style="font-size:22px;color:var(--gold-champagne);font-weight:700;">Ответов пока нет</div></div>`;
         } else {
           const top3 = win.slice(0, 3).map((w, i) => `<div class="winner-row rank-${i + 1}"><strong><span class="rank-num">${i + 1}</span>${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("");
-          const rest = win.length > 3 ? `<div id="autoScrollWinners">` + win.slice(3).map((w, i) => `<div class="winner-row"><strong>${i + 4}. ${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("") + `</div>` : "";
+          const rest = win.length > 3 ? `<div id="hallWinnersList">` + win.slice(3).map((w, i) => `<div class="winner-row"><strong>${i + 4}. ${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("") + `</div>` : "";
           list.innerHTML = top3 + rest;
         }
       }
@@ -169,9 +169,9 @@ async function syncAdminLoop() {
 }
 window.setGameState = async s => { if (isAdminBusy) return; const btn = document.getElementById(s === "question" ? "btnStateQuestion" : "btnStateWinners"), def = s === "question" ? "ЗАПУСК" : "РЕЙТИНГ"; if (btn && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "ПОДТВЕРДИТЬ " + def + "?"; setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = def; } }, 3500); return; } if (btn) { delete btn.dataset.armed; btn.textContent = def; } isAdminBusy = true; try { const st = (await dbGet("gameState")) || { state: "lobby", sessionId: "session_" + Date.now() }; st.state = s; await dbSet("gameState", st); await syncAdminLoop(); } finally { setTimeout(() => isAdminBusy = false, 600); } };
 window.resetFullGame = async () => { if (isAdminBusy) return; const btn = document.getElementById("btnStateLobby"); if (btn && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "ПОДТВЕРДИТЬ СБРОС?"; setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = "СБРОС"; } }, 3500); return; } if (btn) { delete btn.dataset.armed; btn.textContent = "СБРОС"; } isAdminBusy = true; try { await dbSet("gameState", { state: "lobby", sessionId: "session_" + Date.now() }); await syncAdminLoop(); } finally { setTimeout(() => isAdminBusy = false, 600); } };
-let scrollDir = { autoScrollWinners: 1, hallPlayersGrid: 1, hallAnsweredGrid: 1 };
+let scrollDir = { hallWinnersList: 1, hallPlayersGrid: 1, hallAnsweredGrid: 1 };
 setInterval(() => {
-  ["autoScrollWinners", "hallPlayersGrid", "hallAnsweredGrid"].forEach(id => {
+  ["hallWinnersList", "hallPlayersGrid", "hallAnsweredGrid"].forEach(id => {
     const b = document.getElementById(id);
     if (!b || b.scrollHeight <= b.clientHeight + 4) return;
     b.scrollTop += scrollDir[id];
