@@ -221,3 +221,35 @@ setInterval(() => {
     else if (b.scrollTop <= 1) scrollDir[id] = 1;
   });
 }, 35);
+(function() {
+  function applyRoute() {
+    const path = location.pathname.toLowerCase();
+    const q = new URLSearchParams(location.search).get("screen");
+    let mode = "player";
+    if (path.includes("/hall") || q === "hall") mode = "hall";
+    else if (path.includes("/admin") || q === "admin") mode = "admin";
+    ["playerScreen", "hallScreen", "adminScreen"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden", id !== mode + "Screen");
+    });
+  }
+  applyRoute();
+  let taps = 0, timer;
+  document.addEventListener("click", e => {
+    if (e.target.closest(".custom-logo, .event-title")) {
+      taps++;
+      clearTimeout(timer);
+      timer = setTimeout(() => { taps = 0; }, 1500);
+      if (taps >= 5) {
+        taps = 0;
+        const h = document.getElementById("hallScreen");
+        const isHall = h && !h.classList.contains("hidden");
+        const next = isHall ? "adminScreen" : "hallScreen";
+        ["playerScreen", "hallScreen", "adminScreen"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("hidden", id !== next);
+        });
+      }
+    }
+  });
+})();
