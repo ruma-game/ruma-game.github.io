@@ -143,8 +143,38 @@
   #hallCardsGrid .vip-card { background: rgba(4,33,27,0.85) !important; border: 1.5px solid rgba(216,184,106,0.45) !important; border-radius: 16px !important; padding: 8px !important; text-align: center !important; }
   #hallCardsGrid .vip-name { font-size: 16px !important; font-weight: 700 !important; color: var(--gold-champagne) !important; margin-top: 6px !important; }
 .zoom-btn { display: none !important; }
+  #hallScreen { width: 100vw !important; max-width: 100% !important; min-height: 100vh !important; padding: 2vh 3vw !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
+  #hallScreen.hidden { display: none !important; }
+  @media (orientation: portrait) {
+    #hallCardsGrid { grid-template-columns: 1fr 1fr !important; gap: 1.5vh !important; }
+    #hallRolesPreview { grid-template-columns: 1fr 1fr !important; gap: 1vh !important; }
+    #hallCardsGrid .vip-photo-wrap { max-height: 18vh !important; margin: 0 auto !important; }
+  }
+  @media (orientation: landscape) {
+    #hallCardsGrid .vip-photo-wrap { max-height: 24vh !important; margin: 0 auto !important; }
+  }
+  .answered-chip { background: rgba(125, 255, 179, 0.14) !important; border: 1px solid rgba(125, 255, 179, 0.55) !important; color: #eafff3 !important; }
+  body.rotated-90 #hallScreen {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 100vh !important;
+    height: 100vw !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+    transform-origin: center center !important;
+    overflow: hidden !important;
+    padding: 2vw 3vh !important;
+  }
+  body.rotated-90 #hallCardsGrid { grid-template-columns: 1fr 1fr !important; gap: 1.5vw !important; }
+  body.rotated-90 #hallRolesPreview { grid-template-columns: 1fr 1fr !important; gap: 1vw !important; }
+  body.rotated-90 #hallCardsGrid .vip-photo-wrap { max-height: 18vw !important; }
+  #rotateHallBtn { position: fixed; top: 12px; right: 12px; z-index: 9998; width: 36px; height: 36px; border-radius: 50%; background: rgba(4,33,27,0.75); border: 1px solid rgba(216,184,106,0.45); color: var(--gold-champagne); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0.45; transition: opacity 0.2s; }
+  #rotateHallBtn:hover { opacity: 1; }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head><body>
   <div class="center-aura"></div>
   <div class="sparks-layer" id="sparksLayer"></div>
@@ -193,11 +223,12 @@
       <h2 style="font-family: 'Georgia', serif; color: var(--gold-champagne); margin-bottom: 8px;">Ответ принят!</h2>
       <p id="spentTimeLabel" style="color: var(--gold-main); font-size: 13px; font-weight: 600; margin-bottom: 8px;"></p>
       <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Спасибо за участие!<br/>Смотрите на экран в зале — скоро узнаем победителей.</p>
-    <div id="doneHostFooter" style="margin-top:22px;padding-top:14px;border-top:1px solid rgba(216,184,106,0.25);font-size:12px;letter-spacing:1.6px;color:var(--gold-champagne);text-transform:uppercase;text-align:center;">ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ</div></div>
+    </div>
 
     
-    <div class="host-footer">Ведущий Дияр Ырысбаев</div>
-  </div>  <div id="hallScreen" class="container hidden">
+    
+  </div>  <button id="rotateHallBtn" type="button" title="Повернуть на 90°" onclick="toggleHallRotate()">↻</button>
+<div id="hallScreen" class="container hidden">
     <div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div>
     <div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div>
     <div>
@@ -221,20 +252,21 @@
         <div id="hallPlayersGrid" class="players-grid"><span style="color: var(--text-muted); font-size: 16px;">Ожидаем команды...</span></div>
       </div>
       <div id="hallQuestionView" class="hidden">
-  <div style="text-align:center;margin:8px 0 14px;">
-    <div id="hallStatusBadgeText" style="display:inline-block;padding:10px 24px;border-radius:999px;background:rgba(216,184,106,0.2);border:1.5px solid var(--gold-main);color:var(--gold-champagne);font-size:17px;font-weight:700;letter-spacing:1.2px;">ИДЕТ ПРИЕМ ОТВЕТОВ</div>
-    <div style="font-size:21px;font-weight:700;color:#fff;margin-top:10px;letter-spacing:0.8px;">РАСКРОЙТЕ ТАЙНУ КАЖДОГО ГЕРОЯ</div>
+  <div style="text-align:center;margin:0.8vh 0 1.2vh;">
+    <div id="hallStatusBadgeText" style="display:inline-block;padding:0.8vh 2.2vw;border-radius:999px;background:rgba(216,184,106,0.2);border:1.5px solid var(--gold-main);color:var(--gold-champagne);font-size:clamp(14px,1.8vh,26px);font-weight:700;letter-spacing:1.2px;">ИДЕТ ПРИЕМ ОТВЕТОВ</div>
+    <div style="font-size:clamp(16px,2.2vh,32px);font-weight:700;color:#fff;margin-top:0.8vh;letter-spacing:0.8px;">РАСКРОЙТЕ ТАЙНУ КАЖДОГО ГЕРОЯ</div>
   </div>
-  <div id="hallCardsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;"></div>
-  <div style="text-align:center;font-size:13px;color:var(--gold-champagne);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Варианты способностей</div>
-  <div id="hallRolesPreview" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+  <div id="hallCardsGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;margin-bottom:1.2vh;"></div>
+  <div id="hallRolesPreview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.8vw;margin-bottom:1.4vh;"></div>
+  <div style="text-align:center;font-size:clamp(12px,1.5vh,20px);color:var(--gold-champagne);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:0.8vh;">Уже дали ответ:</div>
+  <div id="hallAnsweredGrid" class="players-grid" style="max-height:24vh;overflow-y:auto;"></div>
 </div>
 <div id="hallWinnersView" class="hidden">
         <h2 style="font-family: 'Georgia', serif; text-align: center; color: var(--gold-champagne); margin-bottom: 16px; font-size: 28px; text-transform: uppercase; letter-spacing: 2px;">Победители игры</h2>
         <div id="hallWinnersList" style="max-height: 55vh; overflow-y: auto;"></div>
       </div>
     </div>
-    <div class="host-footer">Ведущий Дияр Ырысбаев</div>
+    
   </div>
 
   <div id="adminScreen" class="container hidden"><div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div><div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div><div class="brand-header"><img src="logo.svg" class="custom-logo" alt="RUMA" /><div class="event-title" style="font-size:18px;">Пульт управления</div></div><div class="gold-line"></div><div id="adminLockBox" style="text-align:center;padding:10px 0;"><label for="adminPinInput" style="text-align:center;">Введите PIN-код доступа</label><input type="password" id="adminPinInput" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'');this.classList.remove('invalid');document.getElementById('adminPinErr').classList.add('hidden')" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:22px;margin-bottom:12px;" onkeydown="if(event.key==='Enter')unlockAdmin()" /><div id="adminPinErr" class="error-msg hidden">Неверный PIN-код</div><button class="btn-gold" onclick="unlockAdmin()">Войти в пульт</button></div><div id="adminControlsBox" class="hidden"><div style="text-align:center;margin-bottom:18px;font-size:14px;color:var(--text-muted);">Этап: <strong id="adminStateLabel" style="color:var(--gold-champagne);">Ожидание</strong> • В игре: <strong id="adminPlayersNum">0</strong> • Ответили: <strong id="adminAnswersNum">0</strong></div><button class="btn-gold btn-outline admin-big-btn" id="btnStateQuestion" onclick="setGameState('question')">ЗАПУСК</button><button class="btn-gold btn-outline admin-big-btn" id="btnStateWinners" onclick="setGameState('winners')">РЕЙТИНГ</button><button class="btn-gold btn-outline admin-big-btn" id="btnStateLobby" onclick="resetFullGame()">СБРОС</button></div></div><script src="app.js"></script>
@@ -244,5 +276,6 @@
     <img id="modalImg" style="width:270px;height:270px;object-fit:cover;object-position:top center;border-radius:14px;display:block;" />
   </div>
 </div>
+<div style="margin-top:18px;padding:12px 0;text-align:center;font-size:clamp(12px,1.5vh,18px);letter-spacing:1.8px;color:var(--gold-champagne);text-transform:uppercase;opacity:0.9;">ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ</div>
 </body>
 </html>

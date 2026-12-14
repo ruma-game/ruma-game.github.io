@@ -1,3 +1,4 @@
+let shuffledRoles = [];
 function maskLetters(el) { el.value = el.value.replace(/[^а-яА-ЯёЁa-zA-Z0-9\s\-]/g, ''); }
 const FIREBASE_DB_URL = "https://" + "ruma-quiz-default-rtdb" + ".firebaseio.com";
 const SITE_URL = "https://github.io";
@@ -44,7 +45,7 @@ function renderPlayerQuiz() {
   const grid = document.getElementById("playerCardsContainer"), pool = document.getElementById("talentsPool"); if (!grid || !pool) return;
   grid.innerHTML = QUIZ_DATA.map(h => { const m = userMatches[h.id], s = selectedHeroId === h.id; return "<div class=\"vip-card " + (s?"selected ":"") + (m?"matched":"") + "\" onclick=\"selectHero(\x27" + h.id + "\x27)\"><div class=\"vip-photo-wrap\"><img src=\"" + h.img + "\"/><button type=\"button\" class=\"zoom-btn\" onclick=\"event.stopPropagation();openZoom(\x27" + h.img + "\x27)\">🔍</button><button type=\"button\" class=\"zoom-btn\" onclick=\"event.stopPropagation();openZoom(\x27" + h.img + "\x27)\">🔍</button></div><div class=\"vip-name\">" + escapeHtml(h.name) + "</div><div class=\"vip-slot\">" + (m?escapeHtml(m):"Нажмите и выберите") + "</div></div>"; }).join("");
   const used = Object.values(userMatches);
-  pool.innerHTML = QUIZ_DATA.map(h => "<button type=\"button\" class=\"talent-pill " + (used.includes(h.correctRole)?"used":"") + "\" onclick=\"pickTalent(\x27" + escapeHtml(h.correctRole) + "\x27)\">" + escapeHtml(h.correctRole) + "</button>").join("");
+  const _rList = (typeof shuffledRoles !== "undefined" && shuffledRoles.length) ? shuffledRoles : QUIZ_DATA.map(x => x.correctRole).sort(() => Math.random() - 0.5); pool.innerHTML = _rList.map(r => `<button type="button" class="talent-pill ${used.includes(r) ? 'used' : ''}" onclick="pickTalent('${escapeHtml(r)}')">${escapeHtml(r)}</button>`).join("");
   const b = document.getElementById("sendAnswerBtn"); if (b) b.disabled = Object.keys(userMatches).length < QUIZ_DATA.length;
 }
 window.selectHero = id => { if (userMatches[id]) delete userMatches[id]; selectedHeroId = (selectedHeroId === id && !userMatches[id]) ? null : id; renderPlayerQuiz(); };
@@ -72,7 +73,7 @@ async function syncPlayerLoop() {
     if (!sSid || sSid !== st.sessionId || !sPid) { ["playerWaitStep","playerQuizStep","playerDoneStep"].forEach(i => document.getElementById(i).classList.add("hidden")); document.getElementById("playerRegStep").classList.remove("hidden"); questionStartTime = null; return; }
     document.getElementById("playerBadge").textContent = localStorage.getItem("ruma_player_label") || "";
     if (localStorage.getItem("ruma_answered_" + st.sessionId) === "1") { ["playerRegStep","playerWaitStep","playerQuizStep"].forEach(i => document.getElementById(i).classList.add("hidden")); document.getElementById("playerDoneStep").classList.remove("hidden"); return; }
-    if (st.state === "question") { ["playerRegStep","playerWaitStep","playerDoneStep"].forEach(i => document.getElementById(i).classList.add("hidden")); const q = document.getElementById("playerQuizStep"); if (q.classList.contains("hidden")) { userMatches = {}; selectedHeroId = null; questionStartTime = Date.now(); renderPlayerQuiz(); q.classList.remove("hidden"); } }
+    if (st.state === "question") { ["playerRegStep","playerWaitStep","playerDoneStep"].forEach(i => document.getElementById(i).classList.add("hidden")); const q = document.getElementById("playerQuizStep"); if (q.classList.contains("hidden")) { userMatches = {}; selectedHeroId = null; shuffledRoles = QUIZ_DATA.map(x => x.correctRole).sort(() => Math.random() - 0.5); questionStartTime = Date.now(); renderPlayerQuiz(); q.classList.remove("hidden"); } }
     else { ["playerRegStep","playerQuizStep","playerDoneStep"].forEach(i => document.getElementById(i).classList.add("hidden")); document.getElementById("playerWaitStep").classList.remove("hidden"); }
   } catch (e) {}
 }
@@ -92,7 +93,7 @@ async function syncHallLoop() {
     document.getElementById("hallQuestionView").classList.toggle("hidden", st.state !== "question");
     document.getElementById("hallWinnersView").classList.toggle("hidden", st.state !== "winners");
     if (st.state === "lobby") { document.getElementById("hallPlayerCount").textContent = players.length; const g = document.getElementById("hallPlayersGrid"); g.classList.toggle("crowded", players.length > 60); g.innerHTML = players.map(p => "<div class=\"player-chip\">" + escapeHtml(p.name) + "</div>").join(""); }
-    else if (st.state === "question") { const b = document.getElementById("hallStatusBadgeText"); if (b) b.textContent = players.length > 0 ? ("ПРИНЯТО ОТВЕТОВ: " + answers.length + " ИЗ " + players.length) : "ИДЕТ ПРИЕМ ОТВЕТОВ"; }
+    else if (st.state === "question") { const b = document.getElementById("hallStatusBadgeText"); if (b) b.textContent = players.length > 0 ? ("ПРИНЯТО ОТВЕТОВ: " + answers.length + " ИЗ " + players.length) : "ИДЕТ ПРИЕМ ОТВЕТОВ"; const ag = document.getElementById("hallAnsweredGrid"); if (ag) { ag.classList.toggle("crowded", answers.length > 40); ag.innerHTML = answers.map(a => "<div class=\"player-chip answered-chip\">✓ " + escapeHtml(a.name) + "</div>").join(""); } }
     else if (st.state === "winners") {
       const win = answers.filter(a => a.score === QUIZ_DATA.length).sort((a, b) => a.timeSec - b.timeSec);
       const list = document.getElementById("hallWinnersList");
@@ -181,4 +182,16 @@ setInterval(() => {
     requestAnimationFrame(tick);
   }
   tick();
+})();
+window.toggleHallRotate = function(force) {
+  const next = typeof force === 'boolean' ? force : !document.body.classList.contains('rotated-90');
+  document.body.classList.toggle('rotated-90', next);
+  localStorage.setItem('ruma_hall_rot90', next ? '1' : '0');
+};
+(function() {
+  const b = document.getElementById('rotateHallBtn');
+  if (b && getScreenMode() !== 'hall') b.style.display = 'none';
+  if (getScreenMode() === 'hall' && (new URLSearchParams(location.search).get('rotate') === '1' || localStorage.getItem('ruma_hall_rot90') === '1')) {
+    window.toggleHallRotate(true);
+  }
 })();
