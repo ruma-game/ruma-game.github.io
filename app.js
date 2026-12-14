@@ -106,7 +106,7 @@ async function syncHallLoop() {
     document.getElementById("hallLobbyView").classList.toggle("hidden", st.state !== "lobby");
     document.getElementById("hallQuestionView").classList.toggle("hidden", st.state !== "question");
     document.getElementById("hallWinnersView").classList.toggle("hidden", st.state !== "winners");
-    if (st.state === "lobby") {
+    if (st.state === "lobby") { const _wl = document.getElementById("hallWinnersList"); if (_wl) _wl.dataset.hash = "";
       knownAnswers.clear();
       const _ag = document.getElementById("hallAnsweredGrid"); if (_ag) _ag.innerHTML = "";
       document.getElementById("hallPlayerCount").textContent = players.length;
@@ -137,17 +137,18 @@ async function syncHallLoop() {
         });
       }
     } else if (st.state === "winners") {
-      knownAnswers.clear();
-      const ag = document.getElementById("hallAnsweredGrid");
-      if (ag) ag.innerHTML = "";
       const win = [...answers].sort((a, b) => (Number(b.score) - Number(a.score)) || (Number(a.timeSec) - Number(b.timeSec)));
       const list = document.getElementById("hallWinnersList");
-      if (!win.length) {
-        list.innerHTML = `<div style="text-align:center;padding:30px 16px;background:rgba(4,33,27,0.75);border:1px solid rgba(216,184,106,0.3);border-radius:18px;"><div class="gold-line" style="width:60%;margin:0 auto 18px;"></div><div style="font-size:24px;color:var(--gold-champagne);font-weight:700;margin-bottom:8px;">Ответов пока нет</div><div style="font-size:18px;color:var(--text-muted);">Ни одна команда не успела отправить результат</div></div>`;
-      } else {
-        const top3 = win.slice(0, 3).map((w, i) => `<div class="winner-row rank-${i + 1}"><strong><span class="rank-num">${i + 1}</span>${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("");
-        const rest = win.length > 3 ? `<div class="winners-rest-grid" id="autoScrollWinners">` + win.slice(3).map((w, i) => `<div class="winner-row"><strong>${i + 4}. ${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("") + `</div>` : "";
-        list.innerHTML = top3 + rest;
+      const wHash = win.map(w => w.name + ":" + w.score + ":" + w.timeSec).join("|");
+      if (list && list.dataset.hash !== wHash) {
+        list.dataset.hash = wHash;
+        if (!win.length) {
+          list.innerHTML = `<div style="text-align:center;padding:30px 16px;"><div style="font-size:22px;color:var(--gold-champagne);font-weight:700;">Ответов пока нет</div></div>`;
+        } else {
+          const top3 = win.slice(0, 3).map((w, i) => `<div class="winner-row rank-${i + 1}"><strong><span class="rank-num">${i + 1}</span>${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("");
+          const rest = win.length > 3 ? `<div id="autoScrollWinners">` + win.slice(3).map((w, i) => `<div class="winner-row"><strong>${i + 4}. ${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("") + `</div>` : "";
+          list.innerHTML = top3 + rest;
+        }
       }
     }
   } catch (e) {}

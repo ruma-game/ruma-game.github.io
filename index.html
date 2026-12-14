@@ -344,6 +344,17 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
       max-height: 20vh !important;
     }
   }
+  .winner-row { display: flex !important; justify-content: space-between !important; align-items: center !important; }
+  .winner-row.rank-1 { background: linear-gradient(90deg, rgba(216,184,106,0.22), rgba(6,38,31,0.92)) !important; border: 1.5px solid rgba(245,224,163,0.75) !important; }
+  .winner-row.rank-2 { background: linear-gradient(90deg, rgba(203,213,225,0.14), rgba(6,38,31,0.9)) !important; border: 1px solid rgba(203,213,225,0.45) !important; }
+  .winner-row.rank-3 { background: linear-gradient(90deg, rgba(217,119,6,0.14), rgba(6,38,31,0.9)) !important; border: 1px solid rgba(217,119,6,0.45) !important; }
+  .rank-num { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 28px !important; height: 28px !important; border-radius: 50% !important; margin-right: 10px !important; font-size: 15px !important; font-weight: 800 !important; }
+  .rank-1 .rank-num { background: #f5e0a3 !important; color: #04211b !important; border: 1px solid #f5e0a3 !important; }
+  .rank-2 .rank-num { background: rgba(203,213,225,0.22) !important; color: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; }
+  .rank-3 .rank-num { background: rgba(217,119,6,0.22) !important; color: #fde68a !important; border: 1px solid #d97706 !important; }
+  .win-meta { color: var(--gold-champagne) !important; font-weight: 700 !important; background: rgba(4,33,27,0.75) !important; padding: 4px 12px !important; border-radius: 999px !important; border: 1px solid rgba(216,184,106,0.35) !important; white-space: nowrap !important; }
+  #autoScrollWinners { max-height: 45vh !important; overflow-y: auto !important; scrollbar-width: none !important; margin-top: 8px !important; padding-right: 2px !important; }
+  #autoScrollWinners::-webkit-scrollbar { display: none !important; }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4=">
