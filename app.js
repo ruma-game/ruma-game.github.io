@@ -168,9 +168,9 @@ async function syncAdminLoop() {
 }
 window.setGameState = async s => { if (isAdminBusy) return; const btn = document.getElementById(s === "question" ? "btnStateQuestion" : "btnStateWinners"), def = s === "question" ? "ЗАПУСК" : "РЕЙТИНГ"; if (btn && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "ПОДТВЕРДИТЬ " + def + "?"; setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = def; } }, 3500); return; } if (btn) { delete btn.dataset.armed; btn.textContent = def; } isAdminBusy = true; try { const st = (await dbGet("gameState")) || { state: "lobby", sessionId: "session_" + Date.now() }; st.state = s; await dbSet("gameState", st); await syncAdminLoop(); } finally { setTimeout(() => isAdminBusy = false, 600); } };
 window.resetFullGame = async () => { if (isAdminBusy) return; const btn = document.getElementById("btnStateLobby"); if (btn && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "ПОДТВЕРДИТЬ СБРОС?"; setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = "СБРОС"; } }, 3500); return; } if (btn) { delete btn.dataset.armed; btn.textContent = "СБРОС"; } isAdminBusy = true; try { await dbSet("gameState", { state: "lobby", sessionId: "session_" + Date.now() }); await syncAdminLoop(); } finally { setTimeout(() => isAdminBusy = false, 600); } };
-let scrollDir = { autoScrollWinners: 1, hallPlayersGrid: 1 };
+let scrollDir = { autoScrollWinners: 1, hallPlayersGrid: 1, hallAnsweredGrid: 1 };
 setInterval(() => {
-  ["autoScrollWinners", "hallPlayersGrid"].forEach(id => {
+  ["autoScrollWinners", "hallPlayersGrid", "hallAnsweredGrid"].forEach(id => {
     const b = document.getElementById(id);
     if (!b || b.scrollHeight <= b.clientHeight + 4) return;
     b.scrollTop += scrollDir[id];

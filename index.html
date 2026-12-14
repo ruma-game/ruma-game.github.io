@@ -313,6 +313,37 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
       text-overflow: ellipsis !important;
     }
   }
+  #answerToastBox, .answer-toast-item { display: none !important; }
+  #hallAnsweredGrid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 1vh 1.5vw !important;
+    max-height: 22vh !important;
+    padding: 1.2vh 0.5vw !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%) !important;
+  }
+  #hallAnsweredGrid::-webkit-scrollbar { display: none !important; }
+  #hallAnsweredGrid .answered-chip {
+    font-size: clamp(14px, 1.65vh, 21px) !important;
+    padding: 0.9vh 1.4vw !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, rgba(16, 74, 58, 0.9), rgba(4, 33, 27, 0.95)) !important;
+    border: 1px solid rgba(125, 255, 179, 0.45) !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  @media (orientation: portrait) {
+    #hallAnsweredGrid {
+      grid-template-columns: 1fr 1fr !important;
+      max-height: 20vh !important;
+    }
+  }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4=">
