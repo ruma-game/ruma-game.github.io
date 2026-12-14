@@ -1,3 +1,17 @@
+let knownAnswers = new Set();
+function showAnswerToast(name) {
+  let box = document.getElementById("answerToastBox");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "answerToastBox";
+    document.body.appendChild(box);
+  }
+  const item = document.createElement("div");
+  item.className = "answer-toast-item";
+  item.innerHTML = `<span class="toast-dot"></span><span>Ответили: <strong>${escapeHtml(name)}</strong></span>`;
+  box.appendChild(item);
+  setTimeout(() => { item.classList.add("hide"); setTimeout(() => item.remove(), 400); }, 3200);
+}
 let shuffledRoles = [];
 function maskLetters(el) { el.value = el.value.replace(/[^а-яА-ЯёЁa-zA-Z0-9\s\-]/g, ''); }
 const FIREBASE_DB_URL = "https://" + "ruma-quiz-default-rtdb" + ".firebaseio.com";
@@ -92,12 +106,38 @@ async function syncHallLoop() {
     document.getElementById("hallLobbyView").classList.toggle("hidden", st.state !== "lobby");
     document.getElementById("hallQuestionView").classList.toggle("hidden", st.state !== "question");
     document.getElementById("hallWinnersView").classList.toggle("hidden", st.state !== "winners");
-    if (st.state === "lobby") { document.getElementById("hallPlayerCount").textContent = players.length; const g = document.getElementById("hallPlayersGrid"); g.classList.toggle("crowded", players.length > 60); g.innerHTML = players.map(p => "<div class=\"player-chip\">" + escapeHtml(p.name) + "</div>").join(""); }
-    else if (st.state === "question") { const b = document.getElementById("hallStatusBadgeText"); if (b) b.textContent = players.length > 0 ? ("ПРИНЯТО ОТВЕТОВ: " + answers.length + " ИЗ " + players.length) : "ИДЕТ ПРИЕМ ОТВЕТОВ"; const ag = document.getElementById("hallAnsweredGrid"); if (ag) { ag.classList.toggle("crowded", answers.length > 40); ag.innerHTML = answers.map(a => "<div class=\"player-chip answered-chip\">✓ " + escapeHtml(a.name) + "</div>").join(""); } }
-    else if (st.state === "winners") {
-      const win = answers.filter(a => a.score === QUIZ_DATA.length).sort((a, b) => a.timeSec - b.timeSec);
+    if (st.state === "lobby") { knownAnswers.clear(); const _ag = document.getElementById("hallAnsweredGrid"); if (_ag) _ag.innerHTML = ""; document.getElementById("hallPlayerCount").textContent = players.length; const g = document.getElementById("hallPlayersGrid"); g.classList.toggle("crowded", players.length > 60); g.innerHTML = players.map(p => "<div class=\"player-chip\">" + escapeHtml(p.name) + "</div>").join(""); }
+    else if (st.state === "question") {
+      const b = document.getElementById("hallStatusBadgeText");
+      if (b) b.textContent = players.length > 0 ? ("ПРИНЯТО ОТВЕТОВ: " + answers.length + " ИЗ " + players.length) : "ИДЕТ ПРИЕМ ОТВЕТОВ";
+      const ag = document.getElementById("hallAnsweredGrid");
+      if (ag) {
+        ag.classList.toggle("crowded", answers.length > 40);
+        if (answers.length === 0) { knownAnswers.clear(); ag.innerHTML = ""; }
+        answers.forEach(a => {
+          if (!knownAnswers.has(a.name)) {
+            knownAnswers.add(a.name);
+            const chip = document.createElement("div");
+            chip.className = "player-chip answered-chip pop-in-chip";
+            chip.textContent = a.name;
+            ag.appendChild(chip);
+            showAnswerToast(a.name);
+          }
+        });
+      }
+    } else if (st.state === "winners") {
+      knownAnswers.clear();
+      const ag = document.getElementById("hallAnsweredGrid");
+      if (ag) ag.innerHTML = "";
+      const win = [...answers].sort((a, b) => (Number(b.score) - Number(a.score)) || (Number(a.timeSec) - Number(b.timeSec)));
       const list = document.getElementById("hallWinnersList");
-      list.innerHTML = !win.length ? "<div style=\"text-align:center;padding:30px 16px;background:rgba(4,33,27,0.75);border:1px solid rgba(216,184,106,0.3);border-radius:18px;\"><div class=\"gold-line\" style=\"width:60%;margin:0 auto 18px;\"></div><div style=\"font-size:24px;color:var(--gold-champagne);font-weight:700;margin-bottom:8px;\">Тайна Дракона осталась неразгаданной</div><div style=\"font-size:18px;color:var(--text-muted);\">Ни одна команда не дала 4 правильных ответа</div></div>" : (win.slice(0, 3).map((w, i) => "<div class=\"winner-row rank-" + (i+1) + "\"><strong>" + (i+1) + ". " + escapeHtml(w.name) + "</strong><span style=\"color:#7dffb3;font-weight:700;\">" + w.timeSec + " сек.</span></div>").join("") + (win.length > 3 ? "<div class=\"winners-rest-grid\" id=\"autoScrollWinners\">" + win.slice(3).map((w, i) => "<div class=\"winner-row\"><strong>" + (i+4) + ". " + escapeHtml(w.name) + "</strong><span style=\"color:#7dffb3;font-weight:700;\">" + w.timeSec + " сек.</span></div>").join("") + "</div>" : ""));
+      if (!win.length) {
+        list.innerHTML = `<div style="text-align:center;padding:30px 16px;background:rgba(4,33,27,0.75);border:1px solid rgba(216,184,106,0.3);border-radius:18px;"><div class="gold-line" style="width:60%;margin:0 auto 18px;"></div><div style="font-size:24px;color:var(--gold-champagne);font-weight:700;margin-bottom:8px;">Ответов пока нет</div><div style="font-size:18px;color:var(--text-muted);">Ни одна команда не успела отправить результат</div></div>`;
+      } else {
+        const top3 = win.slice(0, 3).map((w, i) => `<div class="winner-row rank-${i + 1}"><strong><span class="rank-num">${i + 1}</span>${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("");
+        const rest = win.length > 3 ? `<div class="winners-rest-grid" id="autoScrollWinners">` + win.slice(3).map((w, i) => `<div class="winner-row"><strong>${i + 4}. ${escapeHtml(w.name)}</strong><span class="win-meta">${Number(w.score)}/${QUIZ_DATA.length} • ${w.timeSec} сек.</span></div>`).join("") + `</div>` : "";
+        list.innerHTML = top3 + rest;
+      }
     }
   } catch (e) {}
 }

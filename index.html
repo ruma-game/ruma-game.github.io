@@ -242,6 +242,17 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
       align-content: start !important;
     }
   }
+  @keyframes chipPop { 0% { opacity: 0; transform: scale(0.65) translateY(12px); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  @keyframes toastSlideUp { 0% { opacity: 0; transform: translateY(24px) scale(0.92); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  .pop-in-chip { animation: chipPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  #answerToastBox { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; width: 90%; max-width: 560px; }
+  .answer-toast-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 999px; background: rgba(4, 33, 27, 0.95); border: 1.5px solid #f5e0a3; color: #f5e0a3; font-size: clamp(15px, 2vh, 22px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(216, 184, 106, 0.35); animation: toastSlideUp 0.35s ease-out forwards; transition: opacity 0.35s ease, transform 0.35s ease; }
+  .answer-toast-item.hide { opacity: 0; transform: translateY(-12px); }
+  .toast-dot { width: 10px; height: 10px; border-radius: 50%; background: #7dffb3; box-shadow: 0 0 10px #7dffb3; flex-shrink: 0; }
+  .rank-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; margin-right: 10px; font-size: 15px; font-weight: 800; background: rgba(216, 184, 106, 0.25); border: 1px solid #f5e0a3; color: #f5e0a3; }
+  .rank-1 .rank-num { background: #f5e0a3; color: #04211b; }
+  .rank-2 .rank-num { background: rgba(226, 232, 240, 0.25); border-color: #e2e8f0; color: #ffffff; }
+  .rank-3 .rank-num { background: rgba(217, 119, 6, 0.25); border-color: #f59e0b; color: #fde68a; }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4=">
