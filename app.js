@@ -132,7 +132,7 @@ async function syncHallLoop() {
             chip.className = "player-chip answered-chip pop-in-chip";
             chip.textContent = a.name;
             ag.appendChild(chip); showAnswerToast(a.name, a.timeSec);
-            showAnswerToast(a.name);
+            showAnswerToast(a.name, a.timeSec);
           }
         });
       }
