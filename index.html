@@ -1,145 +1,453 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Quiz-ruma.com — Путь Дракона</title>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz-ruma.com — Путь Дракона</title>
+  <style>
+    :root { --bg-deep: #04211b; --card-bg: rgba(5, 36, 30, 0.92); --gold-champagne: #f5e1a4; --gold-main: #d8b86a; --gold-dark: #9c7c32; --text-light: #f6f4ee; --text-muted: #9ebcb5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text-light); background: radial-gradient(circle at 50% 0%, #0d4b3e 0%, var(--bg-deep) 85%); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px; position: relative; overflow-x: hidden; }
+    @keyframes spinSlow { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+    @keyframes spinReverse { from { transform: translateY(-50%) scaleX(-1) rotate(0deg); } to { transform: translateY(-50%) scaleX(-1) rotate(-360deg); } }
+    @keyframes floatSpark { 0% { transform: translateY(105vh) scale(0.5); opacity: 0; } 20% { opacity: 0.9; } 80% { opacity: 0.7; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; } }
+    .sparks-layer { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+    .spark { position: absolute; bottom: -10px; border-radius: 50%; background: radial-gradient(circle, #fff8dc 0%, #d8b86a 60%, transparent 100%); box-shadow: 0 0 10px #f5e1a4, 0 0 20px #d8b86a; animation: floatSpark linear infinite; }
+    .center-aura { position: fixed; top: 50%; left: 50%; width: 600px; height: 600px; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(216, 184, 106, 0.16) 0%, rgba(13, 75, 62, 0.05) 50%, transparent 72%); pointer-events: none; z-index: 0; }
+    .bg-dragon-ornament { position: fixed; top: 50%; width: 640px; height: 640px; opacity: 0.45; pointer-events: none; z-index: 0; filter: drop-shadow(0 0 28px rgba(216, 184, 106, 0.3)); }
+    .bg-dragon-left { left: -170px; animation: spinSlow 95s linear infinite; }
+    .bg-dragon-right { right: -170px; animation: spinReverse 95s linear infinite; }
+    @media (max-width: 1200px) { .bg-dragon-ornament { display: none; } }
+    .container { position: relative; z-index: 1; width: 100%; max-width: 480px; background: var(--card-bg); border: 1px solid rgba(216, 184, 106, 0.65); border-radius: 24px; padding: 32px 24px; box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(216, 184, 106, 0.1); backdrop-filter: blur(12px); }
+    #hallScreen { width: 92vw; max-width: 960px; min-height: 94vh; display: flex; flex-direction: column; justify-content: space-between; padding: 36px 32px 24px; }
+    #adminScreen { max-width: 520px; }
+    .corner-frame { position: absolute; width: 24px; height: 24px; border-color: var(--gold-champagne); border-style: solid; pointer-events: none; }
+    .corner-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+    .corner-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+    .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+    .corner-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }    .brand-header { text-align: center; margin-bottom: 12px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .custom-logo { max-height: 92px; margin: 0 auto 10px; display: block; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(216,184,106,0.28)); }
+    .ruma-wordmark { font-weight: 600; font-size: 28px; letter-spacing: 8px; text-transform: lowercase; background: linear-gradient(135deg, var(--gold-champagne), var(--gold-main)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+    .ruma-rest { font-size: 9px; letter-spacing: 4px; color: var(--gold-main); text-transform: uppercase; margin-top: 4px; }
+    .domain-badge { display: inline-block; margin-top: 10px; padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(216, 184, 106, 0.5); background: rgba(216, 184, 106, 0.1); color: var(--gold-champagne); font-size: 13px; font-weight: 600; }
+    .event-title { font-family: 'Georgia', serif; font-size: 22px; letter-spacing: 2.5px; color: var(--gold-champagne); margin-top: 12px; text-transform: uppercase; }
+    .gold-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(216, 184, 106, 0.55), transparent); margin: 18px 0; }
+    .field-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--gold-champagne); margin-bottom: 7px; letter-spacing: 0.4px; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(216, 184, 106, 0.65); background: rgba(2, 18, 14, 0.95); color: var(--text-light); font-size: 16px; outline: none; transition: 0.25s; }
+    input:focus { border-color: var(--gold-champagne); box-shadow: 0 0 14px rgba(216, 184, 106, 0.35); }
+    input.invalid { border-color: #ff6b6b !important; box-shadow: 0 0 12px rgba(255, 107, 107, 0.35); }
+    .vip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .vip-card { background: rgba(3, 24, 19, 0.92); border: 1.5px solid rgba(216, 184, 106, 0.45); border-radius: 16px; padding: 10px; text-align: center; cursor: pointer; transition: all 0.22s ease; position: relative; }
+    .vip-card.active { border-color: var(--gold-champagne); box-shadow: 0 0 22px rgba(245, 225, 164, 0.45), inset 0 0 15px rgba(216, 184, 106, 0.15); transform: translateY(-2px); }
+    .vip-card.matched { border-color: #7dffb3; }
+    .vip-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; object-position: top center; border: 1px solid rgba(216, 184, 106, 0.5); margin-bottom: 8px; display: block; filter: contrast(1.06) saturate(1.08); }
+    .vip-name { font-family: 'Georgia', serif; font-size: 15px; color: var(--gold-champagne); letter-spacing: 0.5px; margin-bottom: 6px; }
+    .vip-slot { min-height: 36px; border-radius: 10px; padding: 6px 8px; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; line-height: 1.25; background: rgba(2, 15, 12, 0.8); border: 1px dashed rgba(216, 184, 106, 0.4); color: var(--text-muted); }
+    .vip-card.matched .vip-slot { background: linear-gradient(135deg, rgba(216, 184, 106, 0.25), rgba(125, 255, 179, 0.12)); border: 1px solid var(--gold-champagne); color: var(--gold-champagne); }
+    .zoom-badge { position: absolute; top: 14px; right: 14px; background: rgba(3, 20, 15, 0.85); border: 1px solid var(--gold-main); color: var(--gold-champagne); font-size: 10px; padding: 3px 7px; border-radius: 8px; cursor: zoom-in; }
+    .talents-pool { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .talent-pill { padding: 12px 10px; border-radius: 12px; border: 1px solid var(--gold-main); background: rgba(6, 40, 32, 0.95); color: var(--gold-champagne); font-size: 12px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.2s; line-height: 1.3; }
+    .talent-pill:hover { background: rgba(216, 184, 106, 0.2); }
+    .talent-pill.used { opacity: 0.32; pointer-events: none; border-style: dashed; }
+    .btn-gold { width: 100%; padding: 16px; margin-top: 8px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--gold-champagne) 0%, var(--gold-main) 55%, var(--gold-dark) 100%); color: #031a14; font-weight: 700; font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 22px rgba(216, 184, 106, 0.35); transition: transform 0.2s; }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--gold-main); color: var(--gold-champagne); box-shadow: none; }
+    .admin-big-btn { padding: 26px 16px; font-size: 20px; letter-spacing: 3px; margin-bottom: 14px; }
+    .hall-top-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(3, 24, 19, 0.85); border: 1px solid rgba(216, 184, 106, 0.45); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .qr-box { background: #ffffff; padding: 14px; border-radius: 16px; border: 2.5px solid var(--gold-main); flex-shrink: 0; }
+    .hall-counter { text-align: center; flex: 1; }
+    .counter-num { font-family: 'Georgia', serif; font-size: 76px; font-weight: 700; color: var(--gold-champagne); line-height: 1; }
+    .players-grid { display: flex; flex-wrap: wrap; gap: 10px; max-height: 42vh; overflow-y: auto; padding: 16px; background: rgba(2, 18, 14, 0.65); border-radius: 14px; border: 1px solid rgba(216, 184, 106, 0.25); }
+    .player-chip { background: rgba(216, 184, 106, 0.14); border: 1px solid var(--gold-main); color: var(--gold-champagne); padding: 10px 16px; border-radius: 20px; font-size: 18px; }
+    .winner-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: rgba(216, 184, 106, 0.14); border: 1px solid var(--gold-main); border-radius: 12px; margin-bottom: 12px; font-size: 20px; }
+    .winner-row.rank-1 { background: linear-gradient(90deg, rgba(216, 184, 106, 0.38), rgba(5, 36, 30, 0.95)); border-width: 2px; }
+    #hallScreen .ruma-wordmark { font-size: 46px; }
+    #hallScreen .event-title { font-size: 34px; }
+    #hallScreen .domain-badge { font-size: 20px; }
+    #hallScreen .vip-card img { height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; }
+    #hallScreen .vip-name { font-size: 22px; margin-bottom: 0; }
+    #hallScreen .host-footer { font-size: 18px; }
+    .host-footer { text-align: center; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-main); margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(216, 184, 106, 0.25); }
+    .nav-bar { text-align: center; margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-btn { text-decoration: none; border: 1px dashed rgba(216, 184, 106, 0.45); color: var(--gold-champagne); font-size: 11px; padding: 6px 12px; border-radius: 8px; background: none; cursor: pointer; }
+    .img-modal { position: fixed; inset: 0; background: rgba(2, 14, 11, 0.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; padding: 20px; cursor: zoom-out; }
+    .img-modal img { max-width: 92vw; max-height: 76vh; border-radius: 20px; border: 2px solid var(--gold-champagne); box-shadow: 0 20px 60px rgba(0,0,0,0.9); }
+    .img-modal-title { font-family: 'Georgia', serif; color: var(--gold-champagne); font-size: 22px; margin-top: 14px; letter-spacing: 2px; text-transform: uppercase; }
+    .error-msg { color: #ff7b7b; font-size: 13px; margin-bottom: 10px; text-align: center; }
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .vip-card { overflow: hidden; }
+  .vip-card img[src*="char1"] { object-position: 50% 34% !important; transform: scale(1.38); transform-origin: 50% 34%; }
+  .vip-card img[src*="char3"] { object-position: 42% 16% !important; transform: scale(1.26); transform-origin: 42% 16%; }
+  .vip-img-wrap { overflow: hidden; border-radius: 12px; margin-bottom: 8px; border: 1px solid rgba(216, 184, 106, 0.5); aspect-ratio: 4 / 3; }
+  .vip-img-wrap img { border: none !important; margin-bottom: 0 !important; border-radius: 0 !important; width: 100%; height: 100%; object-fit: cover; }
+  .vip-card img, .vip-img-wrap img { pointer-events: none !important; user-select: none; -webkit-user-drag: none; }
+  #hallScreen .custom-logo { max-height: 145px !important; margin-bottom: 14px !important; }
+  /* Умное плавное масштабирование всех элементов */
+  body { padding: clamp(10px, 2vw, 32px); }
+  .container { width: min(94vw, clamp(340px, 44vw, 720px)) !important; max-width: none !important; padding: clamp(20px, 3.2vw, 48px) clamp(16px, 3vw, 42px) !important; border-radius: clamp(16px, 2vw, 28px); }
+  #adminScreen { width: min(94vw, clamp(340px, 42vw, 680px)) !important; }
+  #hallScreen { width: min(95vw, 1080px) !important; min-height: 94vh !important; padding: clamp(20px, 3vh, 44px) clamp(18px, 3vw, 40px) !important; }
+  .custom-logo { max-height: clamp(64px, 8.5vw, 125px) !important; margin-bottom: clamp(6px, 1.2vh, 14px) !important; }
+  #hallScreen .custom-logo { max-height: clamp(95px, 11vh, 165px) !important; }
+  .event-title { font-size: clamp(18px, 2.2vw, 32px) !important; letter-spacing: clamp(1.5px, 0.25vw, 3.5px) !important; }
+  #hallScreen .event-title { font-size: clamp(24px, 3.2vw, 42px) !important; }
+  .domain-badge { font-size: clamp(12px, 1.4vw, 22px) !important; padding: clamp(4px, 0.6vh, 8px) clamp(12px, 1.8vw, 22px) !important; }
+  label { font-size: clamp(12px, 1.2vw, 16px) !important; margin-bottom: clamp(5px, 0.8vh, 10px) !important; }
+  input[type="text"], input[type="password"] { padding: clamp(12px, 1.5vh, 18px) clamp(14px, 1.6vw, 20px) !important; font-size: clamp(15px, 1.4vw, 19px) !important; border-radius: clamp(10px, 1.2vw, 16px) !important; }
+  .btn-gold { padding: clamp(14px, 1.8vh, 22px) !important; font-size: clamp(13px, 1.3vw, 18px) !important; border-radius: clamp(10px, 1.2vw, 16px) !important; }
+  .admin-big-btn { padding: clamp(20px, 2.8vh, 34px) 16px !important; font-size: clamp(17px, 1.8vw, 24px) !important; }
+  .vip-grid { gap: clamp(8px, 1.4vw, 18px) !important; }
+  .vip-card { padding: clamp(8px, 1.2vw, 16px) !important; border-radius: clamp(12px, 1.5vw, 20px) !important; }
+  .vip-name { font-size: clamp(13px, 1.4vw, 22px) !important; }
+  .vip-slot { font-size: clamp(11px, 1.1vw, 15px) !important; min-height: clamp(32px, 4vh, 46px) !important; }
+  .talents-pool { gap: clamp(6px, 1.1vw, 14px) !important; }
+  .talent-pill { padding: clamp(10px, 1.4vh, 18px) clamp(8px, 1.2vw, 16px) !important; font-size: clamp(11px, 1.2vw, 16px) !important; }
+  .qr-box { padding: clamp(10px, 1.4vw, 18px) !important; }
+  .qr-box img { width: clamp(150px, 20vw, 260px) !important; height: clamp(150px, 20vw, 260px) !important; }
+  .counter-num { font-size: clamp(48px, 7vw, 92px) !important; }
+  .host-footer { font-size: clamp(11px, 1.2vw, 18px) !important; margin-top: clamp(12px, 2vh, 24px) !important; }
+  .talent-pill { font-size: clamp(14px, 1.8vw, 20px) !important; font-weight: 700 !important; padding: clamp(14px, 2vh, 22px) 12px !important; letter-spacing: 0.3px; }
+  .vip-slot { font-size: clamp(13px, 1.5vw, 18px) !important; font-weight: 600 !important; min-height: clamp(38px, 4.8vh, 52px) !important; padding: 8px 10px !important; }
+  .quiz-guide-text { font-size: clamp(14px, 1.5vw, 19px); color: var(--gold-champagne); margin-bottom: 16px; text-align: center; line-height: 1.45; }
+  @media (min-width: 850px) { #playerScreen { width: min(92vw, 1060px) !important; } .quiz-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; } .quiz-layout .vip-grid { margin-bottom: 0; } #quizSideCol { display: flex; flex-direction: column; justify-content: center; } .talents-pool { grid-template-columns: 1fr; gap: 12px; } }
+  #playerWaitStep, #playerDoneStep { padding: clamp(24px, 4vh, 52px) 12px !important; }
+  #playerBadge, #spentTimeLabel { font-size: clamp(16px, 1.8vw, 24px) !important; margin-bottom: 14px !important; }
+  #playerWaitStep h3, #playerDoneStep h2 { font-size: clamp(26px, 3vw, 40px) !important; margin-bottom: 16px !important; letter-spacing: 1px; }
+  #playerWaitStep p:last-child, #playerDoneStep p:last-child { font-size: clamp(16px, 1.7vw, 22px) !important; max-width: 640px; margin: 0 auto; line-height: 1.55 !important; }
+  #playerDoneStep svg { width: clamp(64px, 7vw, 96px) !important; height: clamp(64px, 7vw, 96px) !important; margin-bottom: 18px !important; }
+  #hallScreen .domain-badge { background: rgba(216, 184, 106, 0.15) !important; border: 1.5px solid var(--gold-main) !important; color: var(--gold-champagne) !important; }
+  #hallQuestionView > div:last-child { margin-top: 24px !important; }
+  #hallQuestionView label { font-size: 22px !important; margin-bottom: 14px !important; letter-spacing: 1px; }
+  #hallRolesPreview { gap: 14px !important; }
+  #hallRolesPreview .player-chip { font-size: 22px !important; padding: 16px 20px !important; font-weight: 700 !important; }
+  #hallScreen .host-footer { margin-top: auto !important; padding-top: 18px !important; font-size: 20px !important; }
+  .vip-photo-wrap { position: relative !important; overflow: hidden !important; }
+  .vip-photo-wrap img { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  .zoom-btn { position: absolute !important; top: 8px !important; right: 8px !important; width: 32px !important; height: 32px !important; border-radius: 50% !important; background: rgba(4, 33, 27, 0.85) !important; border: 1px solid var(--gold-main) !important; color: var(--gold-champagne) !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 14px !important; padding: 0 !important; z-index: 5 !important; cursor: pointer !important; }
+#hallCardsGrid .vip-photo-wrap { height: 240px !important; }
+#hallCardsGrid .vip-photo-wrap { height: 240px !important; }
+#hallCardsGrid .vip-card { background:rgba(4,33,27,0.85); border:1px solid rgba(216,184,106,0.45); border-radius:14px; padding:8px; text-align:center; }
+#hallCardsGrid .vip-photo-wrap { height:165px !important; border-radius:10px; overflow:hidden; margin-bottom:6px; }
+#hallCardsGrid .vip-photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+#hallCardsGrid .vip-name { font-size:15px; font-weight:700; color:var(--gold-champagne); }
+  #playerCardsContainer .vip-photo-wrap { height: 155px !important; }
+  #playerCardsContainer .vip-photo-wrap img { object-position: top center !important; }
+  .vip-card { transition: all 0.2s ease !important; border: 2px solid rgba(216, 184, 106, 0.28) !important; }
+  .vip-card.selected { border: 2.5px solid #f5e0a3 !important; box-shadow: 0 0 18px rgba(245, 224, 163, 0.65), inset 0 0 12px rgba(216, 184, 106, 0.35) !important; transform: translateY(-2px) !important; background: rgba(12, 62, 50, 0.95) !important; }
+  .vip-card.matched { border: 2px solid #7dffb3 !important; }
+  #playerCardsContainer .vip-photo-wrap, #hallCardsGrid .vip-photo-wrap { aspect-ratio: 1 / 1 !important; height: auto !important; border-radius: 14px !important; overflow: hidden !important; }
+  #playerCardsContainer .vip-photo-wrap img, #hallCardsGrid .vip-photo-wrap img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top center !important; }
+  #hallCardsGrid .vip-card { background: rgba(4,33,27,0.85) !important; border: 1.5px solid rgba(216,184,106,0.45) !important; border-radius: 16px !important; padding: 8px !important; text-align: center !important; }
+  #hallCardsGrid .vip-name { font-size: 16px !important; font-weight: 700 !important; color: var(--gold-champagne) !important; margin-top: 6px !important; }
+.zoom-btn { display: none !important; }
+  #hallScreen { width: 100vw !important; max-width: 100% !important; min-height: 100vh !important; padding: 2vh 3vw !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
+  #hallScreen.hidden { display: none !important; }
+  @media (orientation: portrait) {
+    #hallCardsGrid { grid-template-columns: 1fr 1fr !important; gap: 1.5vh !important; }
+    #hallRolesPreview { grid-template-columns: 1fr 1fr !important; gap: 1vh !important; }
+    #hallCardsGrid .vip-photo-wrap { max-height: 18vh !important; margin: 0 auto !important; }
+  }
+  @media (orientation: landscape) {
+    #hallCardsGrid .vip-photo-wrap { max-height: 24vh !important; margin: 0 auto !important; }
+  }
+  .answered-chip { background: rgba(125, 255, 179, 0.14) !important; border: 1px solid rgba(125, 255, 179, 0.55) !important; color: #eafff3 !important; }
+  body.rotated-90 #hallScreen {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 100vh !important;
+    height: 100vw !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+    transform-origin: center center !important;
+    overflow: hidden !important;
+    padding: 2vw 3vh !important;
+  }
+  body.rotated-90 #hallCardsGrid { grid-template-columns: 1fr 1fr !important; gap: 1.5vw !important; }
+  body.rotated-90 #hallRolesPreview { grid-template-columns: 1fr 1fr !important; gap: 1vw !important; }
+  body.rotated-90 #hallCardsGrid .vip-photo-wrap { max-height: 18vw !important; }
+  #rotateHallBtn { position: fixed; top: 12px; right: 12px; z-index: 9998; width: 36px; height: 36px; border-radius: 50%; background: rgba(4,33,27,0.75); border: 1px solid rgba(216,184,106,0.45); color: var(--gold-champagne); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0.45; transition: opacity 0.2s; }
+  #rotateHallBtn:hover { opacity: 1; }
+img[src='char1.jpg'] { object-position: center 78% !important; }
+    @media (min-width: 900px) and (orientation: landscape) {
+    body:not(.rotated-90) #adminScreen {
+      transform: scale(1.25) !important;
+      transform-origin: center center !important;
+    }
+    body:not(.rotated-90) #hallScreen {
+      width: 94vw !important;
+      max-width: 1720px !important;
+      min-height: 94vh !important;
+      margin: 3vh auto !important;
+      padding: 3vh 4vw !important;
+      justify-content: space-between !important;
+    }
+    body:not(.rotated-90) #hallLobbyView {
+      display: grid !important;
+      grid-template-columns: 420px 1fr !important;
+      gap: 3vw !important;
+      align-items: center !important;
+      width: 100% !important;
+    }
+    body:not(.rotated-90) #hallLobbyView.hidden {
+      display: none !important;
+    }
+    body:not(.rotated-90) #hallPlayersGrid {
+      max-height: 52vh !important;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    }
+    body:not(.rotated-90) #hallWinnersList {
+      max-width: 960px !important;
+      width: 100% !important;
+      margin: 2vh auto !important;
+    }
+  }
+  @media (min-width: 900px) and (orientation: landscape) {
+    body:not(.rotated-90) .app-shell,
+    body:not(.rotated-90) #hallScreen {
+      width: 94vw !important;
+      max-width: 1680px !important;
+      min-height: 92vh !important;
+      margin: 4vh auto !important;
+    }
+    body:not(.rotated-90) #hallLobbyView {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: stretch !important;
+      gap: 3vw !important;
+      width: 100% !important;
+    }
+    body:not(.rotated-90) #hallLobbyView.hidden {
+      display: none !important;
+    }
+    body:not(.rotated-90) #hallLobbyView > div:first-child {
+      flex: 0 0 400px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+    body:not(.rotated-90) #hallLobbyView > div:last-child {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body:not(.rotated-90) #hallPlayersGrid {
+      flex: 1 1 auto !important;
+      max-height: 54vh !important;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+      align-content: start !important;
+    }
+  }
+  @keyframes chipPop { 0% { opacity: 0; transform: scale(0.65) translateY(12px); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  @keyframes toastSlideUp { 0% { opacity: 0; transform: translateY(24px) scale(0.92); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  .pop-in-chip { animation: chipPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  #answerToastBox { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; width: 90%; max-width: 560px; }
+  .answer-toast-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 999px; background: rgba(4, 33, 27, 0.95); border: 1.5px solid #f5e0a3; color: #f5e0a3; font-size: clamp(15px, 2vh, 22px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(216, 184, 106, 0.35); animation: toastSlideUp 0.35s ease-out forwards; transition: opacity 0.35s ease, transform 0.35s ease; }
+  .answer-toast-item.hide { opacity: 0; transform: translateY(-12px); }
+  .toast-dot { width: 10px; height: 10px; border-radius: 50%; background: #7dffb3; box-shadow: 0 0 10px #7dffb3; flex-shrink: 0; }
+  .rank-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; margin-right: 10px; font-size: 15px; font-weight: 800; background: rgba(216, 184, 106, 0.25); border: 1px solid #f5e0a3; color: #f5e0a3; }
+  .rank-1 .rank-num { background: #f5e0a3; color: #04211b; }
+  .rank-2 .rank-num { background: rgba(226, 232, 240, 0.25); border-color: #e2e8f0; color: #ffffff; }
+  .rank-3 .rank-num { background: rgba(217, 119, 6, 0.25); border-color: #f59e0b; color: #fde68a; }
+  .winner-row.rank-1 {
+    background: linear-gradient(135deg, #d8b86a 0%, #f5e0a3 50%, #c9a24b 100%) !important;
+    border: 2px solid #fff3cc !important;
+    color: #04211b !important;
+    box-shadow: 0 8px 28px rgba(245, 224, 163, 0.45) !important;
+    transform: scale(1.02) !important;
+  }
+  .winner-row.rank-2 {
+    background: linear-gradient(135deg, #b8c4d0 0%, #eef2f6 50%, #9aa8b6 100%) !important;
+    border: 2px solid #ffffff !important;
+    color: #04211b !important;
+    box-shadow: 0 6px 22px rgba(226, 232, 240, 0.3) !important;
+  }
+  .winner-row.rank-3 {
+    background: linear-gradient(135deg, #b87a4b 0%, #e4b589 50%, #9c6034 100%) !important;
+    border: 2px solid #f7d5b4 !important;
+    color: #04211b !important;
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3) !important;
+  }
+  .winner-row.rank-1 strong, .winner-row.rank-2 strong, .winner-row.rank-3 strong {
+    color: #04211b !important;
+  }
+  .rank-1 .rank-num, .rank-2 .rank-num, .rank-3 .rank-num {
+    background: #04211b !important;
+    color: #f5e0a3 !important;
+    border-color: #04211b !important;
+  }
+  .rank-1 .win-meta, .rank-2 .win-meta, .rank-3 .win-meta {
+    background: rgba(4, 33, 27, 0.88) !important;
+    color: #f5e0a3 !important;
+    border-color: rgba(4, 33, 27, 0.4) !important;
+  }
+  @media (orientation: portrait) {
+    #hallPlayersGrid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1.1vh 1.8vw !important;
+      max-height: 46vh !important;
+      padding: 1.5vh 0.5vw !important;
+      overflow-y: auto !important;
+      scrollbar-width: none !important;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%) !important;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%) !important;
+    }
+    #hallPlayersGrid::-webkit-scrollbar {
+      display: none !important;
+    }
+    #hallPlayersGrid .player-chip {
+      font-size: clamp(15px, 1.85vh, 24px) !important;
+      padding: 1.2vh 1.6vw !important;
+      border-radius: 14px !important;
+      background: linear-gradient(135deg, rgba(10, 56, 45, 0.9), rgba(4, 33, 27, 0.95)) !important;
+      border: 1px solid rgba(216, 184, 106, 0.45) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+  }
+  #answerToastBox, .answer-toast-item { display: none !important; }
+  #hallAnsweredGrid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 1vh 1.5vw !important;
+    max-height: 22vh !important;
+    padding: 1.2vh 0.5vw !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%) !important;
+  }
+  #hallAnsweredGrid::-webkit-scrollbar { display: none !important; }
+  #hallAnsweredGrid .answered-chip {
+    font-size: clamp(14px, 1.65vh, 21px) !important;
+    padding: 0.9vh 1.4vw !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, rgba(16, 74, 58, 0.9), rgba(4, 33, 27, 0.95)) !important;
+    border: 1px solid rgba(125, 255, 179, 0.45) !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  @media (orientation: portrait) {
+    #hallAnsweredGrid {
+      grid-template-columns: 1fr 1fr !important;
+      max-height: 20vh !important;
+    }
+  }
+</style>
+<link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4=">
-<style>
-:root{--bg-dark:#031c16;--bg-card:#04211b;--gold-main:#d8b86a;--gold-champagne:#f5e0a3;--text-muted:#9bb5ad}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:radial-gradient(circle at top,#073329 0%,#021410 100%);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden}
-.hidden{display:none!important}
-.app-shell{width:100%;max-width:520px;min-height:100vh;padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;border:1px solid rgba(216,184,106,0.22);background:rgba(4,33,27,0.65)}
-.brand-header{text-align:center;margin-bottom:14px}
-.custom-logo{height:46px;display:block;margin:0 auto 8px;cursor:pointer}
-.domain-pill{display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(216,184,106,0.12);border:1px solid rgba(216,184,106,0.35);color:var(--gold-champagne);font-size:12px;margin-bottom:8px}
-.event-title{font-size:clamp(22px,3vw,34px);letter-spacing:2px;color:var(--gold-champagne);font-weight:700;text-transform:uppercase;cursor:pointer}
-.gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold-main),transparent);margin:12px 0}
-.field-group{margin-bottom:14px}
-.field-label{display:block;font-size:12px;color:var(--gold-champagne);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
-.vip-input{width:100%;padding:14px 16px;border-radius:12px;background:rgba(2,18,14,0.85);border:1.5px solid rgba(216,184,106,0.4);color:#fff;font-size:16px;outline:none}
-.vip-input.invalid{border-color:#ff6b6b}
-.btn-gold{width:100%;padding:15px;border-radius:12px;border:none;background:linear-gradient(135deg,#d8b86a,#f5e0a3);color:#04211b;font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
-.btn-gold:disabled{opacity:0.45;cursor:not-allowed}
-.btn-outline{background:transparent;border:1.5px solid var(--gold-main);color:var(--gold-champagne)}
-.err-box{color:#ff8080;font-size:13px;text-align:center;margin-bottom:10px}
-.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.vip-card{background:rgba(4,33,27,0.88);border:2px solid rgba(216,184,106,0.3);border-radius:14px;padding:8px;text-align:center;cursor:pointer}
-.vip-card.selected{border-color:#f5e0a3;box-shadow:0 0 18px rgba(245,224,163,0.6);transform:translateY(-2px);background:rgba(12,62,50,0.95)}
-.vip-card.matched{border-color:#7dffb3}
-.vip-photo-wrap{width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;margin-bottom:6px;position:relative}
-.vip-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-img[src='char1.jpg']{object-position:center 78%!important}
-.zoom-btn{display:none!important}
-.vip-name{font-size:14px;font-weight:700;color:var(--gold-champagne)}
-.vip-slot{font-size:11px;color:var(--text-muted);margin-top:4px;padding:4px;border-radius:8px;background:rgba(2,18,14,0.6);min-height:26px;display:flex;align-items:center;justify-content:center}
-.vip-card.matched .vip-slot{color:#7dffb3;font-weight:600}
-.talents-pool{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.talent-pill{padding:10px 8px;border-radius:10px;background:rgba(8,46,38,0.9);border:1px solid rgba(216,184,106,0.45);color:#fff;font-size:12px;font-weight:600;cursor:pointer;text-align:center}
-.talent-pill.used{opacity:0.35}
-.qr-card{background:#fff;padding:14px;border-radius:18px;width:220px;height:220px;margin:0 auto 12px}
-.qr-card img{width:100%;height:100%;display:block}
-.players-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:36vh;overflow-y:auto;scrollbar-width:none;padding:6px 2px}
-.players-grid::-webkit-scrollbar{display:none}
-.player-chip{padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(10,56,45,0.9),rgba(4,33,27,0.95));border:1px solid rgba(216,184,106,0.4);font-size:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.answered-chip{border-color:rgba(125,255,179,0.5);background:linear-gradient(135deg,rgba(16,74,58,0.9),rgba(4,33,27,0.95))}
-@keyframes chipPop{0%{opacity:0;transform:scale(0.75) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-.pop-in-chip{animation:chipPop 0.4s ease-out forwards}
-.winner-row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(6,38,31,0.88);border:1px solid rgba(216,184,106,0.35);margin-bottom:8px;font-size:clamp(15px,2vh,23px)}
-.winner-row.rank-1{background:linear-gradient(90deg,rgba(216,184,106,0.22),rgba(6,38,31,0.92));border:1.5px solid rgba(245,224,163,0.75)}
-.winner-row.rank-2{background:linear-gradient(90deg,rgba(203,213,225,0.14),rgba(6,38,31,0.9));border:1px solid rgba(203,213,225,0.45)}
-.winner-row.rank-3{background:linear-gradient(90deg,rgba(217,119,6,0.14),rgba(6,38,31,0.9));border:1px solid rgba(217,119,6,0.45)}
-.rank-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;margin-right:10px;font-size:15px;font-weight:800;background:rgba(216,184,106,0.25);border:1px solid #f5e0a3;color:#f5e0a3}
-.rank-1 .rank-num{background:#f5e0a3;color:#04211b;border-color:#f5e0a3}
-.rank-2 .rank-num{background:rgba(203,213,225,0.22);color:#f1f5f9;border-color:#cbd5e1}
-.rank-3 .rank-num{background:rgba(217,119,6,0.22);color:#fde68a;border-color:#d97706}
-.win-meta{color:var(--gold-champagne);font-weight:700;background:rgba(4,33,27,0.75);padding:4px 12px;border-radius:999px;border:1px solid rgba(216,184,106,0.35);white-space:nowrap}
-#autoScrollWinners{max-height:48vh;overflow-y:auto;scrollbar-width:none;margin-top:6px}
-#autoScrollWinners::-webkit-scrollbar{display:none}
-#rotateHallBtn{position:fixed;top:12px;right:12px;z-index:9998;width:36px;height:36px;border-radius:50%;background:rgba(4,33,27,0.75);border:1px solid rgba(216,184,106,0.45);color:var(--gold-champagne);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0.45}
-body.rotated-90 #hallScreen{position:fixed;top:50%;left:50%;width:100vh!important;height:100vw!important;max-width:none!important;min-height:0!important;transform:translate(-50%,-50%) rotate(90deg);overflow:hidden;padding:2vw 3vh}
-@media(min-width:900px) and (orientation:landscape){
-  body:not(.rotated-90) #adminScreen{transform:scale(1.2)}
-  body:not(.rotated-90) #hallScreen{width:94vw;max-width:1600px;min-height:92vh;margin:4vh auto;padding:3vh 4vw;border-radius:24px}
-  body:not(.rotated-90) #hallLobbyView{display:flex;gap:3vw;align-items:stretch;width:100%}
-  body:not(.rotated-90) #hallLobbyView.hidden{display:none!important}
-  body:not(.rotated-90) #hallLobbyView>div:first-child{flex:0 0 360px;display:flex;flex-direction:column;justify-content:center}
-  body:not(.rotated-90) #hallLobbyView>div:last-child{flex:1;min-width:0}
-  body:not(.rotated-90) #hallPlayersGrid{max-height:52vh;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-  body:not(.rotated-90) #hallCardsGrid{grid-template-columns:repeat(4,1fr)!important}
-  body:not(.rotated-90) #hallRolesPreview{grid-template-columns:repeat(4,1fr)!important}
-  body:not(.rotated-90) #hallAnsweredGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;max-height:22vh}
-  body:not(.rotated-90) #hallWinnersList{max-width:1320px;width:100%;margin:0 auto}
-}
-</style></head><body><canvas id="goldParticles" style="position:fixed;inset:0;pointer-events:none;z-index:99;"></canvas>
-<button id="rotateHallBtn" type="button" title="Повернуть на 90°" onclick="toggleHallRotate()">↻</button>
+</head><body>
+  <div class="center-aura"></div>
+  <div class="sparks-layer" id="sparksLayer"></div>
+  <svg class="bg-dragon-ornament bg-dragon-left" viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="185" stroke="#d8b86a" stroke-width="1.5" stroke-dasharray="12 8"/><circle cx="200" cy="200" r="155" stroke="#f5e1a4" stroke-width="1"/><circle cx="200" cy="200" r="120" stroke="#d8b86a" stroke-width="2" stroke-dasharray="4 8"/><path d="M200 15V385M15 200H385M69 69L331 331M331 69L69 331" stroke="#d8b86a" stroke-width="0.7" opacity="0.5"/><rect x="115" y="115" width="170" height="170" rx="20" stroke="#f5e1a4" stroke-width="1.5" transform="rotate(45 200 200)"/></svg>
+  <svg class="bg-dragon-ornament bg-dragon-right" viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="185" stroke="#d8b86a" stroke-width="1.5" stroke-dasharray="12 8"/><circle cx="200" cy="200" r="155" stroke="#f5e1a4" stroke-width="1"/><circle cx="200" cy="200" r="120" stroke="#d8b86a" stroke-width="2" stroke-dasharray="4 8"/><path d="M200 15V385M15 200H385M69 69L331 331M331 69L69 331" stroke="#d8b86a" stroke-width="0.7" opacity="0.5"/><rect x="115" y="115" width="170" height="170" rx="20" stroke="#f5e1a4" stroke-width="1.5" transform="rotate(45 200 200)"/></svg>
 
-<div id="playerScreen" class="app-shell">
-  <div class="brand-header"><img src="logo.svg" class="custom-logo" alt="Ruma"><div class="domain-pill">Quiz-ruma.com</div><div class="event-title">ПУТЬ ДРАКОНА</div></div>
-  <div id="playerRegStep">
-    <div class="gold-line"></div>
-    <div class="field-group"><label class="field-label">Имя капитана</label><input id="capName" class="vip-input" placeholder="Например: Алексей" oninput="maskLetters(this)"></div>
-    <div class="field-group"><label class="field-label">Название команды</label><input id="teamName" class="vip-input" placeholder="Например: Тигры Амура" oninput="maskLetters(this)"></div>
-    <div id="regError" class="err-box hidden"></div>
-    <button id="joinBtn" type="button" class="btn-gold" onclick="joinGame()">Войти в игру</button>
-    <div style="margin-top:18px;padding:10px 0;text-align:center;font-size:12px;letter-spacing:1.8px;color:var(--gold-champagne);text-transform:uppercase;opacity:0.9;">ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ</div>
-  </div>
-  <div id="playerWaitStep" class="hidden" style="text-align:center;margin:auto 0;">
-    <div id="playerBadge" class="domain-pill" style="font-size:14px;padding:6px 16px;"></div>
-    <div class="gold-line"></div>
-    <div style="font-size:20px;font-weight:700;color:var(--gold-champagne);margin-bottom:8px;">Вы в игре!</div>
-    <div style="color:var(--text-muted);font-size:15px;">Ожидайте запуска раунда на главном экране зала</div>
-  </div>
-  <div id="playerQuizStep" class="hidden">
-    <div style="text-align:center;font-size:13px;color:var(--gold-champagne);margin-bottom:10px;">Нажмите на героя, затем выберите его способность</div>
-    <div id="playerCardsContainer" class="cards-grid"></div>
-    <div id="talentsPool" class="talents-pool"></div>
-    <button id="sendAnswerBtn" type="button" class="btn-gold" disabled onclick="submitQuiz()">Отправить ответ</button>
-  </div>
-  <div id="playerDoneStep" class="hidden" style="text-align:center;margin:auto 0;">
-    <div class="gold-line"></div>
-    <div style="font-size:22px;font-weight:700;color:var(--gold-champagne);margin-bottom:8px;">Ответ принят!</div>
-    <div id="spentTimeLabel" style="font-size:16px;color:#7dffb3;font-weight:700;margin-bottom:8px;"></div>
-    <div style="color:var(--text-muted);font-size:14px;">Следите за результатами на главном экране</div>
-  </div>
-  <div></div>
-</div>
-
-<div id="hallScreen" class="app-shell hidden">
-  <div class="brand-header"><img src="logo.svg" class="custom-logo" alt="Ruma"><div class="domain-pill">Quiz-ruma.com</div><div class="event-title">ПУТЬ ДРАКОНА</div></div>
-  <div id="hallLobbyView">
-    <div style="text-align:center;"><div class="qr-card"><img src="qr.png" alt="QR"></div><div style="font-size:12px;color:var(--text-muted);letter-spacing:1px;">СКАНИРУЙТЕ QR-КОД ДЛЯ ВХОДА</div><div id="hallPlayerCount" style="font-size:52px;font-weight:800;color:var(--gold-champagne);line-height:1.1;margin-top:6px;">0</div><div style="font-size:13px;color:var(--text-muted);">команд в игре</div></div>
-    <div><div style="font-size:13px;color:var(--gold-champagne);margin-bottom:8px;">Подключились:</div><div id="hallPlayersGrid" class="players-grid"></div></div>
-  </div>
-  <div id="hallQuestionView" class="hidden">
-    <div style="text-align:center;margin-bottom:12px;"><div id="hallStatusBadgeText" class="domain-pill" style="font-size:15px;padding:8px 20px;">ИДЕТ ПРИЕМ ОТВЕТОВ</div><div style="font-size:20px;font-weight:700;margin-top:6px;">РАСКРОЙТЕ ТАЙНУ КАЖДОГО ГЕРОЯ</div></div>
-    <div id="hallCardsGrid" class="cards-grid"></div>
-    <div id="hallRolesPreview" class="talents-pool"></div>
-    <div style="text-align:center;font-size:12px;color:var(--gold-champagne);letter-spacing:1px;margin:8px 0 4px;">УЖЕ ДАЛИ ОТВЕТ:</div>
-    <div id="hallAnsweredGrid" class="players-grid"></div>
-  </div>
-  <div id="hallWinnersView" class="hidden">
-    <div style="text-align:center;font-size:20px;font-weight:700;color:var(--gold-champagne);letter-spacing:1.5px;margin-bottom:12px;">ПОБЕДИТЕЛИ ИГРЫ</div>
-    <div id="hallWinnersList"></div>
-  </div>
-  <div></div>
-</div>
-
-<div id="adminScreen" class="app-shell hidden">
-  <div class="brand-header"><img src="logo.svg" class="custom-logo" alt="Ruma"><div class="event-title" style="font-size:20px;">ПУЛЬТ УПРАВЛЕНИЯ</div></div>
-  <div id="adminLockBox" style="margin:auto 0;">
-    <div class="field-group"><label class="field-label">Введите PIN-код</label><input id="adminPinInput" type="password" inputmode="numeric" class="vip-input" placeholder="••••"></div>
-    <div id="adminPinErr" class="err-box hidden">Неверный PIN-код</div>
-    <button type="button" class="btn-gold" onclick="unlockAdmin()">Войти в пульт</button>
-  </div>
-  <div id="adminControlsBox" class="hidden" style="margin:auto 0;">
-    <div style="background:rgba(2,18,14,0.7);border:1px solid rgba(216,184,106,0.3);border-radius:14px;padding:14px;margin-bottom:16px;">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--text-muted);">ЭТАП</span><strong id="adminStateLabel" style="color:var(--gold-champagne);">Ожидание</strong></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--text-muted);">В ИГРЕ</span><strong id="adminPlayersNum">0</strong></div>
-      <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">ОТВЕТОВ</span><strong id="adminAnswersNum" style="color:#7dffb3;">0</strong></div>
+  <div id="playerScreen" class="container">
+    <div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div>
+    <div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div>
+    <div class="brand-header">
+      <img src="logo.svg" class="custom-logo"  alt="RUMA" />
+      
+      <div class="event-title">Путь Дракона</div>
     </div>
-    <button id="btnStateQuestion" type="button" class="btn-gold" style="margin-bottom:10px;" onclick="setGameState('question')">ЗАПУСК</button>
-    <button id="btnStateWinners" type="button" class="btn-gold btn-outline" style="margin-bottom:10px;" onclick="setGameState('winners')">РЕЙТИНГ</button>
-    <button id="btnStateLobby" type="button" class="btn-gold btn-outline" onclick="resetFullGame()">СБРОС</button>
+    <div class="gold-line"></div>
+
+    <div id="playerRegStep">
+      <div class="field-group">
+        <label for="capName">Имя капитана</label>
+        <input type="text" id="capName" placeholder="Ваше имя" maxlength="24" autocomplete="off" oninput="maskLetters(this)" />
+      </div>
+      <div class="field-group">
+        <label for="teamName">Название команды</label>
+        <input type="text" id="teamName" placeholder="Например: Драконы" maxlength="28" autocomplete="off" oninput="maskTeam(this)" />
+      </div>
+      <div id="regError" class="error-msg hidden"></div>
+      <button class="btn-gold" id="joinBtn" onclick="joinGame()">Войти в игру</button>
+    </div>
+
+    <div id="playerWaitStep" class="hidden text-center" style="padding: 18px 0;">
+      <div style="font-size: 13px; color: var(--gold-main); font-weight: 600; margin-bottom: 8px;" id="playerBadge"></div>
+      <h3 style="font-family: 'Georgia', serif; color: var(--gold-champagne); margin-bottom: 10px;">Вы в игре!</h3>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">Смотрите на главный экран в зале.<br/>Вопрос появится автоматически после команды старта.</p>
+    </div>
+
+    <div id="playerQuizStep" class="hidden quiz-layout">
+      
+      <div id="playerCardsContainer" class="vip-grid"></div><div id="quizSideCol"><p class="quiz-guide-text">Совместите каждого героя с его тайной способностью: нажмите на карточку героя, затем выберите талант</p>
+      <div id="talentsPool" class="talents-pool"></div>
+      <div id="quizError" class="error-msg hidden"></div>
+      <button class="btn-gold" id="sendAnswerBtn" onclick="submitQuiz()" disabled>Отправить ответ</button></div>
+    </div>
+
+    <div id="playerDoneStep" class="hidden text-center" style="padding: 16px 0;">
+      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" style="margin: 0 auto 12px;"><circle cx="32" cy="32" r="28" stroke="#d8b86a" stroke-width="2" stroke-dasharray="6 4"/><path d="M22 32L29 39L43 25" stroke="#f5e1a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 style="font-family: 'Georgia', serif; color: var(--gold-champagne); margin-bottom: 8px;">Ответ принят!</h2>
+      <p id="spentTimeLabel" style="color: var(--gold-main); font-size: 13px; font-weight: 600; margin-bottom: 8px;"></p>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Спасибо за участие!<br/>Смотрите на экран в зале — скоро узнаем победителей.</p>
+    </div>
+
+    
+    
+  </div>  <button id="rotateHallBtn" type="button" title="Повернуть на 90°" onclick="toggleHallRotate()">↻</button>
+<div id="hallScreen" class="container hidden">
+    <div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div>
+    <div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div>
+    <div>
+      <div class="brand-header">
+        <img src="logo.svg" class="custom-logo"  alt="RUMA" />
+        
+        <div class="domain-badge">Quiz-ruma.com</div>
+        <div class="event-title">Путь Дракона</div>
+      </div>
+      <div class="gold-line"></div>
+      <div id="hallLobbyView">
+        <div class="hall-top-row">
+          <div class="qr-box"><div id="hallQr" class="qr-box"><img src="qr.png" alt="QR-код" /></div></div>
+          <div class="hall-counter">
+            <div style="font-size: 15px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Сканируйте QR-код<br/>для входа в игру</div>
+            <div class="counter-num" id="hallPlayerCount">0</div>
+            <div style="font-size: 16px; color: var(--gold-main); margin-top: 6px;">команд в игре</div>
+          </div>
+        </div>
+        <label style="font-size: 16px;">Подключились:</label>
+        <div id="hallPlayersGrid" class="players-grid"><span style="color: var(--text-muted); font-size: 16px;">Ожидаем команды...</span></div>
+      </div>
+      <div id="hallQuestionView" class="hidden">
+  <div style="text-align:center;margin:0.8vh 0 1.2vh;">
+    <div id="hallStatusBadgeText" style="display:inline-block;padding:0.8vh 2.2vw;border-radius:999px;background:rgba(216,184,106,0.2);border:1.5px solid var(--gold-main);color:var(--gold-champagne);font-size:clamp(14px,1.8vh,26px);font-weight:700;letter-spacing:1.2px;">ИДЕТ ПРИЕМ ОТВЕТОВ</div>
+    <div style="font-size:clamp(16px,2.2vh,32px);font-weight:700;color:#fff;margin-top:0.8vh;letter-spacing:0.8px;">РАСКРОЙТЕ ТАЙНУ КАЖДОГО ГЕРОЯ</div>
   </div>
-  <div></div>
+  <div id="hallCardsGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;margin-bottom:1.2vh;"></div>
+  <div id="hallRolesPreview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.8vw;margin-bottom:1.4vh;"></div>
+  <div style="text-align:center;font-size:clamp(12px,1.5vh,20px);color:var(--gold-champagne);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:0.8vh;">Уже дали ответ:</div>
+  <div id="hallAnsweredGrid" class="players-grid" style="max-height:24vh;overflow-y:auto;"></div>
 </div>
-<script src="app.js"></script></body></html>
+<div id="hallWinnersView" class="hidden">
+        <h2 style="font-family: 'Georgia', serif; text-align: center; color: var(--gold-champagne); margin-bottom: 16px; font-size: 28px; text-transform: uppercase; letter-spacing: 2px;">Победители игры</h2>
+        <div id="hallWinnersList" style="max-height: 55vh; overflow-y: auto;"></div>
+      </div>
+    </div>
+    
+  </div>
+
+  <div id="adminScreen" class="container hidden"><div class="corner-frame corner-tl"></div><div class="corner-frame corner-tr"></div><div class="corner-frame corner-bl"></div><div class="corner-frame corner-br"></div><div class="brand-header"><img src="logo.svg" class="custom-logo" alt="RUMA" /><div class="event-title" style="font-size:18px;">Пульт управления</div></div><div class="gold-line"></div><div id="adminLockBox" style="text-align:center;padding:10px 0;"><label for="adminPinInput" style="text-align:center;">Введите PIN-код доступа</label><input type="password" id="adminPinInput" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'');this.classList.remove('invalid');document.getElementById('adminPinErr').classList.add('hidden')" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:22px;margin-bottom:12px;" onkeydown="if(event.key==='Enter')unlockAdmin()" /><div id="adminPinErr" class="error-msg hidden">Неверный PIN-код</div><button class="btn-gold" onclick="unlockAdmin()">Войти в пульт</button></div><div id="adminControlsBox" class="hidden"><div style="text-align:center;margin-bottom:18px;font-size:14px;color:var(--text-muted);">Этап: <strong id="adminStateLabel" style="color:var(--gold-champagne);">Ожидание</strong> • В игре: <strong id="adminPlayersNum">0</strong> • Ответили: <strong id="adminAnswersNum">0</strong></div><button class="btn-gold btn-outline admin-big-btn" id="btnStateQuestion" onclick="setGameState('question')">ЗАПУСК</button><button class="btn-gold btn-outline admin-big-btn" id="btnStateWinners" onclick="setGameState('winners')">РЕЙТИНГ</button><button class="btn-gold btn-outline admin-big-btn" id="btnStateLobby" onclick="resetFullGame()">СБРОС</button></div></div><script src="app.js"></script>
+<div id="imgModal" class="hidden" onclick="this.classList.add('hidden')" style="position:fixed;inset:0;background:rgba(2,18,14,0.75);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;">
+  <div onclick="event.stopPropagation()" style="position:relative;background:#04211b;padding:10px;border-radius:20px;border:2px solid var(--gold-main);box-shadow:0 16px 45px rgba(0,0,0,0.85);">
+    <button type="button" onclick="document.getElementById('imgModal').classList.add('hidden')" style="position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;background:var(--gold-main);color:#04211b;border:none;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.5);">✕</button>
+    <img id="modalImg" style="width:270px;height:270px;object-fit:cover;object-position:top center;border-radius:14px;display:block;" />
+  </div>
+</div>
+<div style="margin-top:18px;padding:12px 0;text-align:center;font-size:clamp(12px,1.5vh,18px);letter-spacing:1.8px;color:var(--gold-champagne);text-transform:uppercase;opacity:0.9;">ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ</div>
+</body>
+</html>
