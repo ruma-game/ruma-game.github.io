@@ -373,6 +373,64 @@ img[src='char1.jpg'] { object-position: center 78% !important; }
   }
   #hallWinnersList::-webkit-scrollbar { display: none !important; }
   #autoScrollWinners { max-height: none !important; overflow: visible !important; margin-top: 0 !important; }
+  .qr-card {
+    width: min(32vh, 52vw) !important;
+    height: min(32vh, 52vw) !important;
+    aspect-ratio: 1 / 1 !important;
+    flex-shrink: 0 !important;
+    margin: 0 auto 1.5vh auto !important;
+    padding: 1.5vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .qr-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  @media (orientation: portrait) {
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      min-height: 100vh !important;
+      overflow: hidden !important;
+    }
+    #hallScreen {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100vh !important;
+      min-height: 100vh !important;
+      margin: 0 !important;
+      padding: 2.5vh 4vw !important;
+      border-radius: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+    }
+    #hallLobbyView {
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-evenly !important;
+      align-items: center !important;
+      width: 100% !important;
+    }
+    #hallLobbyView.hidden {
+      display: none !important;
+    }
+    #hallLobbyView > div {
+      width: 100% !important;
+    }
+    #hallPlayersGrid {
+      max-height: 30vh !important;
+    }
+    #hallWinnersList {
+      max-height: 58vh !important;
+    }
+  }
 </style>
 <link rel="preload" as="image" href="char1.jpg"><link rel="preload" as="image" href="char2.jpg"><link rel="preload" as="image" href="char3.jpg"><link rel="preload" as="image" href="char4.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4=">
