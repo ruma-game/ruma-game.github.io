@@ -2034,6 +2034,297 @@
       border-radius: 6px !important;
     }
   }
+  /* === ALWAYS VISIBLE ANSWERED LIST ON QUESTION SCREEN === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallQuestionView {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+    }
+    html body #hallScreen #hallQuestionView.hidden {
+      display: none !important;
+    }
+    html body #hallScreen #hallCardsGrid {
+      gap: 8px !important;
+      margin: 0 !important;
+    }
+    html body #hallScreen #hallCardsGrid .vip-photo-wrap,
+    html body #hallScreen #hallCardsGrid .card-img-wrap {
+      height: 145px !important;
+      min-height: 145px !important;
+      max-height: 145px !important;
+    }
+    html body #hallScreen #hallCardsGrid .vip-card,
+    html body #hallScreen #hallCardsGrid > div {
+      padding: 6px 8px !important;
+    }
+    html body #hallScreen #hallAnsweredGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-auto-rows: max-content !important;
+      gap: 6px 10px !important;
+      width: 100% !important;
+      height: 150px !important;
+      min-height: 150px !important;
+      max-height: 150px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 8px 10px !important;
+      box-sizing: border-box !important;
+      border: 1px solid rgba(216, 184, 106, 0.3) !important;
+      border-radius: 14px !important;
+      background: rgba(4, 28, 22, 0.45) !important;
+    }
+    html body #hallScreen #hallAnsweredGrid > * {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      font-size: 14px !important;
+      padding: 6px 10px !important;
+      margin: 0 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      box-sizing: border-box !important;
+    }
+  }
+  /* === LARGER HERO IMAGES ON QUESTION SCREEN === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallCardsGrid .vip-photo-wrap,
+    html body #hallScreen #hallCardsGrid .card-img-wrap {
+      height: 185px !important;
+      min-height: 185px !important;
+      max-height: 185px !important;
+      width: 100% !important;
+    }
+    html body #hallScreen #hallCardsGrid img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+    html body #hallScreen #hallAnsweredGrid {
+      height: 135px !important;
+      min-height: 135px !important;
+      max-height: 135px !important;
+    }
+  }
+  /* === SHOW FULL HERO FACES WITHOUT CROPPING === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallCardsGrid .vip-photo-wrap,
+    html body #hallScreen #hallCardsGrid .card-img-wrap {
+      height: 205px !important;
+      min-height: 205px !important;
+      max-height: 205px !important;
+      width: 100% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: transparent !important;
+    }
+    html body #hallScreen #hallCardsGrid img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      border-radius: 12px !important;
+    }
+  }
+    /* === CLEAN PORTRAIT CARDS (4:5 FULL BLEED) === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallQuestionView {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+    }
+    html body #hallScreen #hallQuestionView.hidden { display: none !important; }
+    html body #hallScreen #hallCardsGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+    html body #hallScreen #hallCardsGrid .vip-card,
+    html body #hallScreen #hallCardsGrid > div {
+      padding: 0 !important;
+      border-radius: 16px !important;
+      overflow: hidden !important;
+      border: 1.5px solid rgba(216, 184, 106, 0.45) !important;
+      background: #041d17 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    html body #hallScreen #hallCardsGrid .vip-photo-wrap,
+    html body #hallScreen #hallCardsGrid .card-img-wrap {
+      width: 100% !important;
+      height: 255px !important;
+      min-height: 255px !important;
+      max-height: 255px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      overflow: hidden !important;
+    }
+    html body #hallScreen #hallCardsGrid img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center 14% !important;
+      border-radius: 0 !important;
+      display: block !important;
+    }
+    html body #hallScreen #hallCardsGrid h3,
+    html body #hallScreen #hallCardsGrid .vip-name {
+      font-size: 18px !important;
+      font-weight: 800 !important;
+      padding: 8px 6px !important;
+      margin: 0 !important;
+      text-align: center !important;
+      background: rgba(3, 22, 17, 0.95) !important;
+      border-top: 1px solid rgba(216, 184, 106, 0.28) !important;
+    }
+    html body #hallScreen #hallAnsweredGrid {
+      height: 115px !important;
+      min-height: 115px !important;
+      max-height: 115px !important;
+    }
+  }
+  /* === TUNE AMPHIBIAN PORTRAIT CROP (FACE + TORSO) === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallCardsGrid > div:first-child img,
+    html body #hallScreen #hallCardsGrid .vip-card:first-child img {
+      object-position: center 26% !important;
+    }
+  }
+  /* === GLASSMORPHISM CASCADE FOR LIVE ANSWER TOASTS === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    .answer-toast-container,
+    #answerToastContainer {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      bottom: 185px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 88% !important;
+      max-width: 680px !important;
+      z-index: 60 !important;
+      pointer-events: none !important;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 28%, #000 65%) !important;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 28%, #000 65%) !important;
+    }
+    .answer-toast-item {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      background: rgba(4, 28, 22, 0.86) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      border: 1.5px solid rgba(245, 224, 163, 0.65) !important;
+      border-radius: 999px !important;
+      padding: 9px 22px !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 14px rgba(216, 184, 106, 0.18) !important;
+      max-width: 100% !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      transition: all 0.35s ease !important;
+    }
+    .answer-toast-item .toast-time {
+      color: #f5e0a3 !important;
+      font-weight: 800 !important;
+    }
+  }
+  /* === FORCE MANUAL SCROLL ON WINNERS LIST === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallWinnersView {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    html body #hallScreen #hallWinnersView.hidden {
+      display: none !important;
+    }
+    html body #hallScreen #hallWinnersList {
+      flex: 1 1 auto !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding-right: 12px !important;
+      pointer-events: auto !important;
+      touch-action: pan-y !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: thin !important;
+      scrollbar-color: #d8b86a rgba(4, 28, 22, 0.4) !important;
+    }
+    html body #hallScreen #hallWinnersList::-webkit-scrollbar {
+      width: 10px !important;
+      display: block !important;
+    }
+    html body #hallScreen #hallWinnersList::-webkit-scrollbar-track {
+      background: rgba(4, 28, 22, 0.4) !important;
+      border-radius: 8px !important;
+    }
+    html body #hallScreen #hallWinnersList::-webkit-scrollbar-thumb {
+      background: rgba(216, 184, 106, 0.75) !important;
+      border-radius: 8px !important;
+    }
+  }
+  /* === ALLOW WHEEL SCROLL THROUGH FIREWORKS CANVAS === */
+  canvas, .fireworks, #fireworksCanvas, .confetti {
+    pointer-events: none !important;
+  }
+  /* === UNSTICK TOP-3 FOR SMOOTH UNIFIED LIST SCROLL === */
+  #hallWinnersList .winner-row,
+  #hallWinnersList .winner-row.rank-1,
+  #hallWinnersList .winner-row.rank-2,
+  #hallWinnersList .winner-row.rank-3 {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+  }
+  /* === NATIVE BROWSER WHEEL SCROLL FOR WINNERS === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallWinnersView {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    html body #hallScreen #hallWinnersView.hidden {
+      display: none !important;
+    }
+    html body #hallScreen #hallWinnersList {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      height: 820px !important;
+      min-height: 820px !important;
+      max-height: 820px !important;
+      overflow-y: scroll !important;
+      overflow-x: hidden !important;
+      padding-right: 10px !important;
+      pointer-events: auto !important;
+    }
+  }
 </style>
     <link rel="preload" as="image" href="char1.jpg" />
     <link rel="preload" as="image" href="char2.jpg" />
