@@ -1635,7 +1635,7 @@
       padding: 16px !important;
       background: rgba(4, 28, 22, 0.45) !important;
     }
-    #hallLobbyView > div:last-child > div:first-child {
+    .unused-old-rule {
       font-size: 26px !important;
       font-weight: 800 !important;
       margin-bottom: 12px !important;
@@ -1754,7 +1754,7 @@
       flex-direction: column !important;
       min-height: 260px !important;
     }
-    #hallLobbyView > div:last-child > div:first-child {
+    .unused-old-rule {
       font-size: 28px !important;
       font-weight: 800 !important;
       margin-bottom: 14px !important;
@@ -1775,6 +1775,194 @@
       margin: 6px 0 14px 0 !important;
       text-align: center !important;
       display: block !important;
+    }
+  }
+  /* === 2 COLUMNS FOR LOBBY PLAYERS ON VERTICAL TV === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    #hallPlayersGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px 14px !important;
+      align-content: start !important;
+      overflow-y: auto !important;
+      padding: 14px !important;
+    }
+    #hallPlayersGrid > div,
+    #hallPlayersGrid .player-chip {
+      width: 100% !important;
+      box-sizing: border-box !important;
+      font-size: 16px !important;
+      padding: 10px 12px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      margin: 0 !important;
+    }
+  }
+  /* === EXACT 2-COL GRID & SCROLL BOX === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    #hallPlayersGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-auto-rows: max-content !important;
+      gap: 10px 12px !important;
+      height: 285px !important;
+      min-height: 285px !important;
+      max-height: 285px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 14px !important;
+      box-sizing: border-box !important;
+      scrollbar-width: none !important;
+    }
+    #hallPlayersGrid::-webkit-scrollbar {
+      display: none !important;
+    }
+    #hallPlayersGrid > div,
+    #hallPlayersGrid > div:first-child,
+    #hallPlayersGrid .player-chip {
+      width: 100% !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+      padding: 10px 12px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+  }
+  /* === WILDCARD 2-COL FIX INSIDE BOX === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    #hallPlayersGrid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      grid-auto-rows: max-content !important;
+      gap: 10px 12px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 285px !important;
+      min-height: 285px !important;
+      max-height: 285px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 12px !important;
+      box-sizing: border-box !important;
+    }
+    #hallPlayersGrid > *,
+    #hallPlayersGrid > *:first-child {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+      padding: 10px 12px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      text-align: center !important;
+    }
+  }
+  /* === CLEAN 2-COL PLAYERS & UNIFORM FIRST ITEM === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    #hallPlayersGrid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      grid-auto-rows: max-content !important;
+      gap: 10px 12px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 285px !important;
+      min-height: 285px !important;
+      max-height: 285px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 12px !important;
+      box-sizing: border-box !important;
+      scrollbar-width: none !important;
+    }
+    #hallPlayersGrid::-webkit-scrollbar {
+      display: none !important;
+    }
+    #hallPlayersGrid > div,
+    #hallPlayersGrid > div:first-child,
+    #hallPlayersGrid > *,
+    #hallPlayersGrid > *:first-child {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+      padding: 10px 12px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      text-align: center !important;
+    }
+  }
+  /* === MAX SPECIFICITY 2-COL GRID === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    html body #hallScreen #hallLobbyView #hallPlayersGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-auto-rows: max-content !important;
+      gap: 10px 12px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 285px !important;
+      min-height: 285px !important;
+      max-height: 285px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 12px !important;
+      box-sizing: border-box !important;
+    }
+    html body #hallScreen #hallLobbyView #hallPlayersGrid > * {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      grid-column: auto !important;
+      font-size: 15px !important;
+      padding: 10px 10px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+  }
+  /* === ENABLE SCROLL FOR WINNERS LIST ON PORTRAIT TV === */
+  @media (orientation: portrait) and (min-width: 768px) {
+    #hallWinnersView {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    #hallWinnersView.hidden { display: none !important; }
+    #hallWinnersList {
+      flex: 1 1 auto !important;
+      height: 680px !important;
+      min-height: 0 !important;
+      max-height: 680px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-width: none !important;
+      scroll-behavior: auto !important;
+    }
+    #hallWinnersList::-webkit-scrollbar {
+      display: none !important;
     }
   }
 </style>
@@ -2029,7 +2217,7 @@
         <div class="brand-header">
           <img src="logo.svg" class="custom-logo" alt="RUMA" />
 
-          <div class="domain-badge">Quiz-ruma.com</div>
+          
           <div class="event-title">Путь Дракона</div>
         </div>
         <div class="gold-line"></div>
