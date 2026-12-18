@@ -2325,6 +2325,23 @@
       pointer-events: auto !important;
     }
   }
+  /* === UNLOCK SCROLL & SUBMIT BUTTON ON MOBILE === */
+  @media (max-width: 767px) {
+    html, body {
+      height: auto !important;
+      min-height: 100dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding-bottom: 48px !important;
+    }
+    #playerScreen, #quizScreen, .container {
+      height: auto !important;
+      min-height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      padding-bottom: 32px !important;
+    }
+  }
 </style>
     <link rel="preload" as="image" href="char1.jpg" />
     <link rel="preload" as="image" href="char2.jpg" />
