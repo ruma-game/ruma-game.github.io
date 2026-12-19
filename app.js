@@ -284,3 +284,33 @@ window.toggleHallRotate = function(force) {
   }
   requestAnimationFrame(tick);
 })();
+
+
+// === AUTO CACHE-BUSTING VERSION WATCHER ===
+(function initAutoCacheBustingWatcher() {
+  let initialVersion = null;
+  const basePath = location.pathname.includes("/hall") || location.pathname.includes("/admin") ? "../version.json" : "./version.json";
+
+  async function checkServerVersion() {
+    try {
+      const res = await fetch(`${basePath}?_nc=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || typeof data.v === "undefined") return;
+
+      if (initialVersion === null) {
+        initialVersion = String(data.v);
+        return;
+      }
+
+      if (String(data.v) !== initialVersion) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("_t", String(data.v));
+        window.location.replace(url.toString());
+      }
+    } catch (e) {}
+  }
+
+  checkServerVersion();
+  setInterval(checkServerVersion, 12000);
+})();
