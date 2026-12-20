@@ -2353,67 +2353,38 @@
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="
     />
   <style id="ruma-hall-scale-fix">
-  /* 1. Аккуратный крупный экран победителей (#hallWinnersList) */
+  /* 1. Чистый экран победителей (#hallWinnersList) без поломки ширины блоков */
   #hallWinnersList {
     max-height: 76vh !important;
-    padding: 6px 2px !important;
   }
   #hallWinnersList > div {
-    padding: 16px 26px !important;
+    padding: 16px 24px !important;
     margin-bottom: 14px !important;
-    border-radius: 999px !important;
-    min-height: 68px !important;
-    gap: 14px !important;
-    align-items: center !important;
+    min-height: 64px !important;
   }
   #hallWinnersList > div,
   #hallWinnersList > div * {
-    font-size: clamp(24px, 2.8vw, 34px) !important;
-    line-height: 1.25 !important;
-    font-weight: 700 !important;
-  }
-  /* Ровный круглый бейдж места (1, 2, 3...) без сжатия в овал */
-  #hallWinnersList > div > div:first-child,
-  #hallWinnersList > div > span:first-child,
-  #hallWinnersList [class*="badge"],
-  #hallWinnersList [class*="place"],
-  #hallWinnersList [class*="rank"] {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
-    flex-shrink: 0 !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
     font-size: clamp(22px, 2.5vw, 30px) !important;
-  }
-  /* Не даем счету и времени переноситься */
-  #hallWinnersList > div > div:last-child,
-  #hallWinnersList > div > span:last-child {
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
+    line-height: 1.25 !important;
   }
 
-  /* 2. Сбалансированный крупный шрифт на остальных экранах зала */
+  /* 2. Аккуратный крупный шрифт на остальных экранах зала */
   #hallScreen h1, #hallScreen h2, #hallScreen .title {
-    font-size: clamp(34px, 3.8vw, 52px) !important;
+    font-size: clamp(32px, 3.6vw, 48px) !important;
     line-height: 1.2 !important;
   }
   #hallScreen h3, #hallScreen [class*="question"] {
-    font-size: clamp(28px, 3.2vw, 44px) !important;
+    font-size: clamp(26px, 3vw, 40px) !important;
     line-height: 1.25 !important;
   }
   #hallScreen p, #hallScreen li, #hallScreen span,
-  #hallScreen div:not(.corner-frame):not(.gold-line):not(#hallWinnersList),
   #hallScreen [class*="option"], #hallScreen [class*="answer"],
   #hallScreen [class*="desc"], #hallScreen [class*="fact"], #hallScreen [class*="talent"] {
-    font-size: clamp(24px, 2.7vw, 36px) !important;
+    font-size: clamp(22px, 2.5vw, 32px) !important;
     line-height: 1.3 !important;
   }
   #hallScreen [class*="timer"] {
-    font-size: clamp(40px, 4.5vw, 64px) !important;
+    font-size: clamp(38px, 4.2vw, 58px) !important;
   }
   #hallScreen .card, #hallScreen [class*="card"], #hallScreen [class*="box"], #hallScreen [class*="item"] {
     height: auto !important;
@@ -2864,7 +2835,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=9"></script>
+    <script src="app.js?v=10"></script>
     <div
       id="imgModal"
       class="hidden"
