@@ -2352,7 +2352,20 @@
       type="image/svg+xml"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="
     />
-  </head>
+  <style id="ruma-hall-scale-fix">
+  .char-name, .character-name, .hero-name, .card-title, [class*="name"] {
+    font-size: clamp(24px, 5.5vw, 36px) !important;
+    line-height: 1.25 !important;
+  }
+  .char-desc, .char-fact, .char-talent, .character-desc, .character-fact,
+  .hero-desc, .hero-fact, .card-desc, .card-text,
+  [class*="desc"], [class*="fact"], [class*="talent"], [class*="bio"] {
+    font-size: clamp(19px, 4.4vw, 28px) !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+  }
+</style>
+</head>
   <body>
     <div class="center-aura"></div>
     <div class="sparks-layer" id="sparksLayer"></div>
@@ -2796,7 +2809,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=7"></script>
     <div
       id="imgModal"
       class="hidden"

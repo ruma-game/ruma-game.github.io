@@ -17,10 +17,10 @@ function maskLetters(el) { el.value = el.value.replace(/[^а-яА-ЯёЁa-zA-Z0-
 const FIREBASE_DB_URL = "https://" + "ruma-quiz-default-rtdb" + ".firebaseio.com";
 const SITE_URL = "https://github.io";
 const QUIZ_DATA = [
-  { id: 'c1', name: 'Человек-амфибия', img: 'char1.jpg', correctRole: 'Стоит на руках' },
+  { id: 'c1', name: 'Гремлин', img: 'char1.jpg', correctRole: 'Стоит на руках' },
   { id: 'c2', name: 'Гейша', img: 'char2.jpg', correctRole: 'Достает языком до носа' },
   { id: 'c3', name: 'Коза', img: 'char3.jpg', correctRole: 'Поет новогоднюю песню' },
-  { id: 'c4', name: 'Монах', img: 'char4.jpg', correctRole: 'Жонглирование' }
+  { id: 'c4', name: 'Монах', img: 'char4.jpg', correctRole: 'Жонглирует' }
 ];
 let selectedHeroId = null, userMatches = {}, questionStartTime = null, lastScreenMode = null;
 let isJoining = false, isSubmitting = false, isAdminBusy = false;
