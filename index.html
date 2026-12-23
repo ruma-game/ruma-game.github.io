@@ -2797,7 +2797,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=25"></script>
+    <script src="app.js?v=29"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -2875,54 +2875,131 @@
     </div>
   <style id="ruma-final-tv">
 html body .bg-circles, html body .circle-decor, html body [class*="decor"], html body [class*="bg-"] { pointer-events: none !important; }
-:root:root #hallScreen h1, :root:root #hallScreen .title { font-size: clamp(38px, 4.8vmin, 58px) !important; line-height: 1.15 !important; }
-:root:root #hallScreen h2, :root:root #hallScreen h3, :root:root #hallScreen [class*="question"] { font-size: clamp(32px, 4vmin, 48px) !important; line-height: 1.2 !important; }
-:root:root #hallScreen .talent-pill, :root:root #hallScreen [class*="option"], :root:root #hallScreen [class*="answer"] { font-size: clamp(28px, 3.5vmin, 42px) !important; padding: 18px 24px !important; }
-@media (orientation: portrait) { :root:root #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; } }
+:root:root #hallScreen { font-variant-numeric: tabular-nums !important; box-sizing: border-box !important; }
+:root:root #hallScreen h1, :root:root #hallScreen .title { font-size: clamp(34px, 4.2vmin, 50px) !important; line-height: 1.15 !important; letter-spacing: 0.04em !important; }
+:root:root #hallScreen h2, :root:root #hallScreen h3, :root:root #hallScreen [class*="question"] { font-size: clamp(28px, 3.6vmin, 42px) !important; line-height: 1.18 !important; margin-bottom: 12px !important; }
+:root:root #hallScreen .card img, :root:root #hallScreen [class*="card"] img { max-height: 245px !important; width: 100% !important; object-fit: cover !important; }
+:root:root #hallScreen .card, :root:root #hallScreen [class*="card"] { font-size: clamp(26px, 3vmin, 34px) !important; font-weight: 800 !important; }
+:root:root #hallScreen .talent-pill {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  font-size: clamp(28px, 3.1vmin, 34px) !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  color: #fff8e7 !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(22, 68, 50, 0.9) 0%, rgba(11, 42, 30, 0.96) 100%) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(245, 200, 75, 0.32) !important;
+  box-sizing: border-box !important;
+}
+@media (orientation: portrait) {
+  :root:root #hallScreen { padding: 20px 28px 24px 28px !important; }
+  :root:root #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; margin-bottom: 14px !important; }
+  :root:root #hallScreen *:has(> .talent-pill) { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; width: 100% !important; align-items: stretch !important; }
+  :root:root #hallScreen .talent-pill { min-height: 112px !important; padding: 14px 18px !important; }
+}
+@media (orientation: landscape) {
+  :root:root #hallScreen { padding: 16px 36px 20px 36px !important; }
+  :root:root #hallScreen .card img, :root:root #hallScreen [class*="card"] img { max-height: 220px !important; }
+  :root:root #hallScreen *:has(> .talent-pill) { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; width: 100% !important; }
+  :root:root #hallScreen .talent-pill { min-height: 82px !important; padding: 12px 20px !important; }
+}
 </style>
 <script id="ruma-tv-enforcer">
 (function() {
+  let userPaused = false;
+  let pauseTimer = null;
+  const onUserScroll = () => {
+    userPaused = true;
+    clearTimeout(pauseTimer);
+    pauseTimer = setTimeout(() => { userPaused = false; }, 4500);
+  };
+  window.addEventListener("wheel", onUserScroll, { passive: true });
+  window.addEventListener("touchstart", onUserScroll, { passive: true });
   function enforceTvStyles() {
     const hall = document.getElementById("hallScreen");
     if (!hall) return;
     const isPortrait = window.innerHeight > window.innerWidth;
     hall.querySelectorAll("img, canvas").forEach(el => {
+      if (el.closest(".card") || el.closest("[class*='card']")) return;
       const r = el.getBoundingClientRect();
       if (r.width > 120 && Math.abs(r.width - r.height) < 30) {
-        const sz = isPortrait ? "240px" : "280px";
+        const sz = isPortrait ? "240px" : "260px";
         el.style.setProperty("width", sz, "important");
         el.style.setProperty("height", sz, "important");
         el.style.setProperty("max-width", sz, "important");
         el.style.setProperty("max-height", sz, "important");
       }
     });
+    const pills = hall.querySelectorAll(".talent-pill");
+    if (pills.length && pills[0].parentElement) {
+      const box = pills[0].parentElement;
+      box.style.setProperty("display", "grid", "important");
+      box.style.setProperty("grid-template-columns", "repeat(2, 1fr)", "important");
+      box.style.setProperty("gap", "14px", "important");
+      box.style.setProperty("width", "100%", "important");
+      pills.forEach(p => {
+        p.style.setProperty("display", "flex", "important");
+        p.style.setProperty("align-items", "center", "important");
+        p.style.setProperty("justify-content", "center", "important");
+        p.style.setProperty("text-align", "center", "important");
+        p.style.setProperty("min-height", isPortrait ? "112px" : "82px", "important");
+        p.style.setProperty("width", "100%", "important");
+        p.style.setProperty("font-size", "clamp(28px, 3.1vmin, 34px)", "important");
+        p.style.setProperty("line-height", "1.2", "important");
+        p.style.setProperty("box-sizing", "border-box", "important");
+      });
+    }
     hall.querySelectorAll(".player-chip").forEach(chip => {
       chip.style.setProperty("width", "100%", "important");
       chip.style.setProperty("max-width", "100%", "important");
       chip.style.setProperty("box-sizing", "border-box", "important");
-      chip.style.setProperty("padding", "20px 28px", "important");
-      chip.style.setProperty("font-size", "clamp(32px, 3.6vmin, 44px)", "important");
+      chip.style.setProperty("padding", "18px 26px", "important");
+      chip.style.setProperty("font-size", "clamp(30px, 3.5vmin, 40px)", "important");
       chip.style.setProperty("font-weight", "800", "important");
       chip.style.setProperty("line-height", "1.25", "important");
       chip.style.setProperty("text-align", "left", "important");
       const list = chip.parentElement;
       if (list) {
+        list.dataset.rumaAutoList = "1";
         list.style.setProperty("display", "flex", "important");
         list.style.setProperty("flex-direction", "column", "important");
         list.style.setProperty("width", "100%", "important");
+        list.style.setProperty("max-height", isPortrait ? "35vh" : "52vh", "important");
+        list.style.setProperty("overflow-y", "auto", "important");
         list.style.setProperty("gap", "14px", "important");
       }
     });
     const winners = document.getElementById("hallWinnersList");
     if (winners) {
+      winners.dataset.rumaAutoList = "1";
       winners.style.setProperty("max-height", "74vh", "important");
       winners.style.setProperty("overflow-y", "auto", "important");
       winners.querySelectorAll("div, span").forEach(el => {
-        el.style.setProperty("font-size", "clamp(28px, 3.3vmin, 42px)", "important");
+        el.style.setProperty("font-size", "clamp(28px, 3.2vmin, 38px)", "important");
         el.style.setProperty("font-weight", "800", "important");
       });
     }
   }
+  const state = new WeakMap();
+  setInterval(() => {
+    if (userPaused) return;
+    document.querySelectorAll("[data-ruma-auto-list='1']").forEach(list => {
+      if (list.offsetParent === null) return;
+      const max = Math.ceil(list.scrollHeight) - Math.floor(list.clientHeight);
+      if (max <= 3) return;
+      let st = state.get(list) || { dir: 1, pause: 45 };
+      if (st.pause > 0) { st.pause--; state.set(list, st); return; }
+      list.scrollTop += st.dir * 3;
+      if (list.scrollTop >= max - 2) { st.dir = -1; st.pause = 45; }
+      else if (list.scrollTop <= 0) { st.dir = 1; st.pause = 45; }
+      state.set(list, st);
+    });
+  }, 25);
   window.addEventListener("DOMContentLoaded", () => {
     enforceTvStyles();
     const hall = document.getElementById("hallScreen");
