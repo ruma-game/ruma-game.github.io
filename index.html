@@ -2353,19 +2353,6 @@
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="
     />
       <meta name="app-build" content="ruma-build-20261223-233616">
-<style id="ruma-final-tv">
-.bg-circles, .circle-decor, [class*="decor"], [class*="bg-"] { pointer-events: none !important; }
-#hallScreen { box-sizing: border-box !important; overflow-y: auto !important; justify-content: flex-start !important; padding-top: 24px !important; }
-#hallScreen img[src*="qr"], #hallScreen canvas, #hallScreen [id*="qr" i] img, #hallScreen [class*="qr" i] img { width: 250px !important; height: 250px !important; max-width: 250px !important; max-height: 250px !important; }
-#hallScreen *:has(> .player-chip) { display: flex !important; flex-direction: column !important; grid-template-columns: 1fr !important; width: 100% !important; gap: 14px !important; max-height: 52vh !important; overflow-y: auto !important; }
-#hallScreen .player-chip { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding: 18px 26px !important; font-size: clamp(28px, 3.6vw, 44px) !important; font-weight: 800 !important; line-height: 1.25 !important; text-align: left !important; }
-#hallWinnersList { width: 100% !important; max-height: 74vh !important; overflow-y: auto !important; }
-#hallWinnersList > div, #hallWinnersList > div * { font-size: clamp(26px, 3.2vw, 42px) !important; font-weight: 800 !important; line-height: 1.25 !important; }
-#hallScreen h1, #hallScreen .title { font-size: clamp(36px, 4.8vw, 58px) !important; line-height: 1.15 !important; }
-#hallScreen h2, #hallScreen h3, #hallScreen [class*="question"] { font-size: clamp(30px, 4vw, 48px) !important; line-height: 1.2 !important; }
-#hallScreen .talent-pill, #hallScreen [class*="option"], #hallScreen [class*="answer"] { font-size: clamp(26px, 3.4vw, 40px) !important; padding: 16px 22px !important; }
-@media (orientation: portrait) { #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; } }
-</style>
 </head>
   <body>
     <div class="center-aura"></div>
@@ -2810,7 +2797,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=22"></script>
+    <script src="app.js?v=24"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -2886,5 +2873,18 @@
     >
       ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ
     </div>
-  </body>
+  <style id="ruma-final-tv">
+html body .bg-circles, html body .circle-decor, html body [class*="decor"], html body [class*="bg-"] { pointer-events: none !important; }
+html body #hallScreen *:has(> .player-chip) { display: flex !important; flex-direction: column !important; grid-template-columns: 1fr !important; width: 100% !important; gap: 16px !important; }
+html body #hallScreen .player-chip { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding: 20px 28px !important; font-size: clamp(32px, 3.8vmin, 46px) !important; font-weight: 800 !important; line-height: 1.25 !important; text-align: left !important; }
+html body #hallWinnersList > div, html body #hallWinnersList > div * { font-size: clamp(28px, 3.4vmin, 44px) !important; font-weight: 800 !important; line-height: 1.25 !important; }
+html body #hallScreen h1, html body #hallScreen .title { font-size: clamp(38px, 4.8vmin, 58px) !important; line-height: 1.15 !important; }
+html body #hallScreen h2, html body #hallScreen h3, html body #hallScreen [class*="question"] { font-size: clamp(32px, 4vmin, 48px) !important; line-height: 1.2 !important; }
+html body #hallScreen .talent-pill, html body #hallScreen [class*="option"], html body #hallScreen [class*="answer"] { font-size: clamp(28px, 3.5vmin, 42px) !important; padding: 18px 24px !important; }
+@media (orientation: portrait) {
+  html body #hallScreen img, html body #hallScreen canvas { max-width: 240px !important; max-height: 240px !important; }
+  html body #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; }
+}
+</style>
+</body>
 </html>
