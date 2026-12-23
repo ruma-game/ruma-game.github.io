@@ -2353,25 +2353,18 @@
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="
     />
       <meta name="app-build" content="ruma-build-20261223-233616">
-<style id="ruma-scene-css">
-html.ruma-hall-mode, body.ruma-hall-mode { overflow: hidden !important; margin: 0 !important; padding: 0 !important; width: 100vw !important; height: 100vh !important; background: #061c14 !important; }
+<style id="ruma-final-tv">
 .bg-circles, .circle-decor, [class*="decor"], [class*="bg-"] { pointer-events: none !important; }
-body.ruma-hall-mode #hallScreen { position: fixed !important; top: 50% !important; left: 50% !important; width: var(--scene-w, 1920px) !important; height: var(--scene-h, 1080px) !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 48px 78px !important; box-sizing: border-box !important; overflow: hidden !important; transform-origin: center center !important; transform: translate(-50%, -50%) scale(var(--scene-scale, 1)) rotate(var(--scene-rot, 0deg)) !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
-body.ruma-hall-mode #hallScreen > * { flex-shrink: 0; }
-body.ruma-hall-mode #hallScreen h1, body.ruma-hall-mode #hallScreen .title { font-size: 58px !important; line-height: 1.15 !important; font-weight: 800 !important; margin: 0 0 10px 0 !important; }
-body.ruma-hall-mode #hallScreen h2, body.ruma-hall-mode #hallScreen h3, body.ruma-hall-mode #hallScreen [class*="question"] { font-size: 48px !important; line-height: 1.2 !important; font-weight: 700 !important; margin: 0 0 12px 0 !important; }
-body.ruma-hall-mode #hallScreen [class*="option"], body.ruma-hall-mode #hallScreen [class*="answer"], body.ruma-hall-mode #hallScreen .talent-pill { font-size: 40px !important; line-height: 1.22 !important; font-weight: 700 !important; padding: 18px 26px !important; }
-body.ruma-hall-mode #hallScreen .card, body.ruma-hall-mode #hallScreen [class*="card"] { font-size: 36px !important; line-height: 1.22 !important; font-weight: 700 !important; }
-body.ruma-hall-mode #hallScreen [class*="timer"], body.ruma-hall-mode #hallScreen [class*="counter"], body.ruma-hall-mode #hallScreen [class*="status"], body.ruma-hall-mode #hallScreen p, body.ruma-hall-mode #hallScreen span { font-size: max(28px, 1em) !important; font-variant-numeric: tabular-nums !important; }
-body.ruma-hall-mode.scene-portrait #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 20px !important; }
-body.ruma-hall-mode.scene-portrait #hallScreen [class*="options"], body.ruma-hall-mode.scene-portrait #hallScreen [class*="answers"] { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 18px !important; }
-body.ruma-hall-mode #hallWinnersView:not(.hidden) { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; width: 100% !important; height: 75% !important; min-height: 70% !important; }
-body.ruma-hall-mode #hallWinnersList { flex: 1 1 auto !important; max-height: none !important; height: 100% !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; gap: 16px !important; }
-body.ruma-hall-mode #hallWinnersList > div, body.ruma-hall-mode #hallWinnersList .winner-row { padding: 20px 32px !important; min-height: 88px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; flex-shrink: 0 !important; }
-body.ruma-hall-mode #hallWinnersList > div, body.ruma-hall-mode #hallWinnersList > div * { font-size: 44px !important; line-height: 1.22 !important; font-weight: 800 !important; }
-body.ruma-hall-mode [data-ruma-roster-list="true"] { display: flex !important; flex-direction: column !important; grid-template-columns: 1fr !important; width: 100% !important; flex: 1 1 auto !important; overflow: hidden !important; gap: 14px !important; }
-body.ruma-hall-mode [data-ruma-roster-list="true"] > * { width: 100% !important; padding: 18px 28px !important; font-size: 44px !important; font-weight: 800 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-body.ruma-hall-mode #hallScreen:not([data-answer-revealed="true"]) .correct, body.ruma-hall-mode #hallScreen:not([data-answer-revealed="true"]) .is-correct, body.ruma-hall-mode #hallScreen:not([data-answer-revealed="true"]) [data-correct="true"] { background-color: inherit !important; border-color: inherit !important; box-shadow: none !important; animation: none !important; }
+#hallScreen { box-sizing: border-box !important; overflow-y: auto !important; justify-content: flex-start !important; padding-top: 24px !important; }
+#hallScreen img[src*="qr"], #hallScreen canvas, #hallScreen [id*="qr" i] img, #hallScreen [class*="qr" i] img { width: 250px !important; height: 250px !important; max-width: 250px !important; max-height: 250px !important; }
+#hallScreen *:has(> .player-chip) { display: flex !important; flex-direction: column !important; grid-template-columns: 1fr !important; width: 100% !important; gap: 14px !important; max-height: 52vh !important; overflow-y: auto !important; }
+#hallScreen .player-chip { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding: 18px 26px !important; font-size: clamp(28px, 3.6vw, 44px) !important; font-weight: 800 !important; line-height: 1.25 !important; text-align: left !important; }
+#hallWinnersList { width: 100% !important; max-height: 74vh !important; overflow-y: auto !important; }
+#hallWinnersList > div, #hallWinnersList > div * { font-size: clamp(26px, 3.2vw, 42px) !important; font-weight: 800 !important; line-height: 1.25 !important; }
+#hallScreen h1, #hallScreen .title { font-size: clamp(36px, 4.8vw, 58px) !important; line-height: 1.15 !important; }
+#hallScreen h2, #hallScreen h3, #hallScreen [class*="question"] { font-size: clamp(30px, 4vw, 48px) !important; line-height: 1.2 !important; }
+#hallScreen .talent-pill, #hallScreen [class*="option"], #hallScreen [class*="answer"] { font-size: clamp(26px, 3.4vw, 40px) !important; padding: 16px 22px !important; }
+@media (orientation: portrait) { #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; } }
 </style>
 </head>
   <body>
@@ -2817,7 +2810,7 @@ body.ruma-hall-mode #hallScreen:not([data-answer-revealed="true"]) .correct, bod
         </button>
       </div>
     </div>
-    <script src="app.js?v=20"></script>
+    <script src="app.js?v=22"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -2893,59 +2886,5 @@ body.ruma-hall-mode #hallScreen:not([data-answer-revealed="true"]) .correct, bod
     >
       ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ
     </div>
-  <script id="ruma-scene-js">
-(function() {
-  const BUILD_ID = 'ruma-build-20261223-233627';
-  console.info("[RUMA] Active build:", BUILD_ID);
-  const rot90 = new URLSearchParams(location.search).get("rotate") === "90";
-  localStorage.removeItem("ruma_hall_rot90");
-  function updateScale() {
-    const hall = document.getElementById("hallScreen");
-    const isHall = hall && !hall.classList.contains("hidden") && getComputedStyle(hall).display !== "none";
-    document.documentElement.classList.toggle("ruma-hall-mode", isHall);
-    document.body.classList.toggle("ruma-hall-mode", isHall);
-    document.body.classList.remove("rotated-90");
-    if (!isHall) return;
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const isPortrait = rot90 ? (vw > vh) : (vh > vw);
-    const dw = isPortrait ? 1080 : 1920, dh = isPortrait ? 1920 : 1080;
-    document.body.classList.toggle("scene-portrait", isPortrait);
-    document.body.classList.toggle("scene-landscape", !isPortrait);
-    const scale = rot90 ? Math.min(vw / dh, vh / dw) : Math.min(vw / dw, vh / dh);
-    document.documentElement.style.setProperty("--scene-w", dw + "px");
-    document.documentElement.style.setProperty("--scene-h", dh + "px");
-    document.documentElement.style.setProperty("--scene-scale", String(scale));
-    document.documentElement.style.setProperty("--scene-rot", rot90 ? "90deg" : "0deg");
-  }
-  function tagRoster() {
-    const hall = document.getElementById("hallScreen");
-    if (!hall) return;
-    const re = /^\s*\u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0438\u043b\u0438\u0441\u044c\s*:?\s*$/i;
-    const lbl = Array.from(hall.querySelectorAll("h1,h2,h3,h4,p,div,span")).find(e => e.children.length === 0 && re.test(e.textContent));
-    if (lbl) {
-      const list = lbl.nextElementSibling || (lbl.parentElement && lbl.parentElement.nextElementSibling);
-      if (list && list.id !== "hallWinnersList") list.setAttribute("data-ruma-roster-list", "true");
-    }
-  }
-  let page = 0;
-  setInterval(() => {
-    [document.getElementById("hallWinnersList"), document.querySelector("[data-ruma-roster-list=\"true\"]")].filter(el => el && el.offsetParent !== null).forEach(box => {
-      const rows = Array.from(box.children);
-      if (rows.length <= 6) { rows.forEach(r => r.style.display = "flex"); return; }
-      const pages = Math.ceil(rows.length / 6);
-      const start = (page % pages) * 6;
-      rows.forEach((r, i) => r.style.display = (i >= start && i < start + 6) ? "flex" : "none");
-    });
-    page++;
-  }, 4500);
-  window.addEventListener("resize", updateScale);
-  window.addEventListener("orientationchange", updateScale);
-  window.addEventListener("DOMContentLoaded", () => {
-    updateScale(); tagRoster();
-    const hall = document.getElementById("hallScreen");
-    if (hall) new MutationObserver(() => { updateScale(); tagRoster(); }).observe(hall, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
-  });
-})();
-</script>
-</body>
+  </body>
 </html>
