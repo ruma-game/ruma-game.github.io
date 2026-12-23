@@ -2797,7 +2797,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=24"></script>
+    <script src="app.js?v=25"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -2875,16 +2875,61 @@
     </div>
   <style id="ruma-final-tv">
 html body .bg-circles, html body .circle-decor, html body [class*="decor"], html body [class*="bg-"] { pointer-events: none !important; }
-html body #hallScreen *:has(> .player-chip) { display: flex !important; flex-direction: column !important; grid-template-columns: 1fr !important; width: 100% !important; gap: 16px !important; }
-html body #hallScreen .player-chip { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding: 20px 28px !important; font-size: clamp(32px, 3.8vmin, 46px) !important; font-weight: 800 !important; line-height: 1.25 !important; text-align: left !important; }
-html body #hallWinnersList > div, html body #hallWinnersList > div * { font-size: clamp(28px, 3.4vmin, 44px) !important; font-weight: 800 !important; line-height: 1.25 !important; }
-html body #hallScreen h1, html body #hallScreen .title { font-size: clamp(38px, 4.8vmin, 58px) !important; line-height: 1.15 !important; }
-html body #hallScreen h2, html body #hallScreen h3, html body #hallScreen [class*="question"] { font-size: clamp(32px, 4vmin, 48px) !important; line-height: 1.2 !important; }
-html body #hallScreen .talent-pill, html body #hallScreen [class*="option"], html body #hallScreen [class*="answer"] { font-size: clamp(28px, 3.5vmin, 42px) !important; padding: 18px 24px !important; }
-@media (orientation: portrait) {
-  html body #hallScreen img, html body #hallScreen canvas { max-width: 240px !important; max-height: 240px !important; }
-  html body #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; }
-}
+:root:root #hallScreen h1, :root:root #hallScreen .title { font-size: clamp(38px, 4.8vmin, 58px) !important; line-height: 1.15 !important; }
+:root:root #hallScreen h2, :root:root #hallScreen h3, :root:root #hallScreen [class*="question"] { font-size: clamp(32px, 4vmin, 48px) !important; line-height: 1.2 !important; }
+:root:root #hallScreen .talent-pill, :root:root #hallScreen [class*="option"], :root:root #hallScreen [class*="answer"] { font-size: clamp(28px, 3.5vmin, 42px) !important; padding: 18px 24px !important; }
+@media (orientation: portrait) { :root:root #hallScreen [style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; } }
 </style>
+<script id="ruma-tv-enforcer">
+(function() {
+  function enforceTvStyles() {
+    const hall = document.getElementById("hallScreen");
+    if (!hall) return;
+    const isPortrait = window.innerHeight > window.innerWidth;
+    hall.querySelectorAll("img, canvas").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 120 && Math.abs(r.width - r.height) < 30) {
+        const sz = isPortrait ? "240px" : "280px";
+        el.style.setProperty("width", sz, "important");
+        el.style.setProperty("height", sz, "important");
+        el.style.setProperty("max-width", sz, "important");
+        el.style.setProperty("max-height", sz, "important");
+      }
+    });
+    hall.querySelectorAll(".player-chip").forEach(chip => {
+      chip.style.setProperty("width", "100%", "important");
+      chip.style.setProperty("max-width", "100%", "important");
+      chip.style.setProperty("box-sizing", "border-box", "important");
+      chip.style.setProperty("padding", "20px 28px", "important");
+      chip.style.setProperty("font-size", "clamp(32px, 3.6vmin, 44px)", "important");
+      chip.style.setProperty("font-weight", "800", "important");
+      chip.style.setProperty("line-height", "1.25", "important");
+      chip.style.setProperty("text-align", "left", "important");
+      const list = chip.parentElement;
+      if (list) {
+        list.style.setProperty("display", "flex", "important");
+        list.style.setProperty("flex-direction", "column", "important");
+        list.style.setProperty("width", "100%", "important");
+        list.style.setProperty("gap", "14px", "important");
+      }
+    });
+    const winners = document.getElementById("hallWinnersList");
+    if (winners) {
+      winners.style.setProperty("max-height", "74vh", "important");
+      winners.style.setProperty("overflow-y", "auto", "important");
+      winners.querySelectorAll("div, span").forEach(el => {
+        el.style.setProperty("font-size", "clamp(28px, 3.3vmin, 42px)", "important");
+        el.style.setProperty("font-weight", "800", "important");
+      });
+    }
+  }
+  window.addEventListener("DOMContentLoaded", () => {
+    enforceTvStyles();
+    const hall = document.getElementById("hallScreen");
+    if (hall) new MutationObserver(enforceTvStyles).observe(hall, { childList: true, subtree: true, attributes: true });
+  });
+  window.addEventListener("resize", enforceTvStyles);
+})();
+</script>
 </body>
 </html>
