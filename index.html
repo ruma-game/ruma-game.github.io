@@ -2797,7 +2797,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=29"></script>
+    <script src="app.js?v=31"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -2920,19 +2920,27 @@ html body .bg-circles, html body .circle-decor, html body [class*="decor"], html
   };
   window.addEventListener("wheel", onUserScroll, { passive: true });
   window.addEventListener("touchstart", onUserScroll, { passive: true });
+  let scheduled = false;
+  function scheduleEnforce() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { scheduled = false; enforceTvStyles(); });
+  }
   function enforceTvStyles() {
     const hall = document.getElementById("hallScreen");
-    if (!hall) return;
+    if (!hall || hall.classList.contains("hidden")) return;
     const isPortrait = window.innerHeight > window.innerWidth;
     hall.querySelectorAll("img, canvas").forEach(el => {
       if (el.closest(".card") || el.closest("[class*='card']")) return;
       const r = el.getBoundingClientRect();
       if (r.width > 120 && Math.abs(r.width - r.height) < 30) {
         const sz = isPortrait ? "240px" : "260px";
-        el.style.setProperty("width", sz, "important");
-        el.style.setProperty("height", sz, "important");
-        el.style.setProperty("max-width", sz, "important");
-        el.style.setProperty("max-height", sz, "important");
+        if (el.style.width !== sz) {
+          el.style.setProperty("width", sz, "important");
+          el.style.setProperty("height", sz, "important");
+          el.style.setProperty("max-width", sz, "important");
+          el.style.setProperty("max-height", sz, "important");
+        }
       }
     });
     const pills = hall.querySelectorAll(".talent-pill");
@@ -3001,11 +3009,11 @@ html body .bg-circles, html body .circle-decor, html body [class*="decor"], html
     });
   }, 25);
   window.addEventListener("DOMContentLoaded", () => {
-    enforceTvStyles();
+    scheduleEnforce();
     const hall = document.getElementById("hallScreen");
-    if (hall) new MutationObserver(enforceTvStyles).observe(hall, { childList: true, subtree: true, attributes: true });
+    if (hall) new MutationObserver(scheduleEnforce).observe(hall, { childList: true, subtree: true, attributeFilter: ["class"] });
   });
-  window.addEventListener("resize", enforceTvStyles);
+  window.addEventListener("resize", scheduleEnforce);
 })();
 </script>
 </body>
