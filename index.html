@@ -2353,42 +2353,109 @@
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="
     />
   <style id="ruma-hall-scale-fix">
-  /* 1. Чистый экран победителей (#hallWinnersList) без поломки ширины блоков */
+  #hallScreen, #hallScreen * {
+    box-sizing: border-box;
+  }
+  #hallScreen {
+    width: 100vw !important;
+    min-height: 100vh !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  #hallPlayersList, #hallLobbyList,
+  [id*="hall"][id*="Player"], [id*="hall"][id*="List"]:not(#hallWinnersList),
+  #hallScreen [class*="players"], #hallScreen [class*="participants"], #hallScreen [class*="roster"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-height: 46vh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    gap: clamp(8px, 1.2vmin, 16px) !important;
+    padding: clamp(6px, 1vmin, 12px) 4px !important;
+  }
+  #hallPlayersList > *, #hallLobbyList > *,
+  [id*="hall"][id*="Player"] > *, [id*="hall"][id*="List"]:not(#hallWinnersList) > *,
+  #hallScreen [class*="players"] > *, #hallScreen [class*="participants"] > *, #hallScreen [class*="roster"] > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: clamp(10px, 1.5vmin, 20px) clamp(16px, 2.4vmin, 30px) !important;
+    font-size: clamp(22px, 3.1vmin, 42px) !important;
+    line-height: 1.22 !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
   #hallWinnersList {
-    max-height: 76vh !important;
+    width: 100% !important;
+    max-height: 74vh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    padding-right: 6px !important;
   }
   #hallWinnersList > div {
-    padding: 16px 24px !important;
-    margin-bottom: 14px !important;
-    min-height: 64px !important;
+    padding: clamp(12px, 1.8vmin, 22px) clamp(18px, 2.6vmin, 32px) !important;
+    margin-bottom: clamp(10px, 1.4vmin, 18px) !important;
+    min-height: clamp(54px, 6.5vmin, 82px) !important;
+    gap: clamp(10px, 1.5vmin, 18px) !important;
   }
   #hallWinnersList > div,
   #hallWinnersList > div * {
-    font-size: clamp(22px, 2.5vw, 30px) !important;
-    line-height: 1.25 !important;
+    font-size: clamp(20px, 2.6vmin, 34px) !important;
+    line-height: 1.24 !important;
   }
 
-  /* 2. Аккуратный крупный шрифт на остальных экранах зала */
   #hallScreen h1, #hallScreen h2, #hallScreen .title {
-    font-size: clamp(32px, 3.6vw, 48px) !important;
-    line-height: 1.2 !important;
+    font-size: clamp(28px, 4.2vmin, 56px) !important;
+    line-height: 1.18 !important;
   }
   #hallScreen h3, #hallScreen [class*="question"] {
-    font-size: clamp(26px, 3vw, 40px) !important;
-    line-height: 1.25 !important;
+    font-size: clamp(24px, 3.5vmin, 46px) !important;
+    line-height: 1.24 !important;
   }
-  #hallScreen p, #hallScreen li, #hallScreen span,
   #hallScreen [class*="option"], #hallScreen [class*="answer"],
   #hallScreen [class*="desc"], #hallScreen [class*="fact"], #hallScreen [class*="talent"] {
-    font-size: clamp(22px, 2.5vw, 32px) !important;
-    line-height: 1.3 !important;
+    font-size: clamp(20px, 2.8vmin, 38px) !important;
+    line-height: 1.28 !important;
   }
   #hallScreen [class*="timer"] {
-    font-size: clamp(38px, 4.2vw, 58px) !important;
+    font-size: clamp(34px, 5vmin, 68px) !important;
+    line-height: 1.1 !important;
   }
   #hallScreen .card, #hallScreen [class*="card"], #hallScreen [class*="box"], #hallScreen [class*="item"] {
     height: auto !important;
     min-height: fit-content !important;
+  }
+
+  @media (orientation: landscape) {
+    #hallPlayersList, #hallLobbyList,
+    [id*="hall"][id*="Player"], [id*="hall"][id*="List"]:not(#hallWinnersList),
+    #hallScreen [class*="players"], #hallScreen [class*="participants"], #hallScreen [class*="roster"] {
+      max-height: 56vh !important;
+    }
+    #hallWinnersList {
+      max-height: 70vh !important;
+    }
+  }
+
+  @media (orientation: portrait) {
+    #hallPlayersList, #hallLobbyList,
+    [id*="hall"][id*="Player"], [id*="hall"][id*="List"]:not(#hallWinnersList),
+    #hallScreen [class*="players"], #hallScreen [class*="participants"], #hallScreen [class*="roster"] {
+      max-height: 44vh !important;
+    }
+    #hallWinnersList {
+      max-height: 76vh !important;
+    }
   }
 </style>
 </head>
@@ -2835,7 +2902,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=12"></script>
     <div
       id="imgModal"
       class="hidden"
