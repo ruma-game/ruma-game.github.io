@@ -251,7 +251,7 @@ window.toggleHallRotate = function(force) {
 (function() {
   const b = document.getElementById('rotateHallBtn');
   if (b && getScreenMode() !== 'hall') b.style.display = 'none';
-  if (getScreenMode() === 'hall' && (new URLSearchParams(location.search).get('rotate') === '1' || localStorage.getItem('ruma_hall_rot90') === '1')) {
+  if (getScreenMode() === 'hall' && (new URLSearchParams(location.search).get('rotate') === '1' )) {
     window.toggleHallRotate(true);
   }
 })();
