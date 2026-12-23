@@ -2809,7 +2809,7 @@ window.maskTeam = window.maskTeam || function(el) {
         </button>
       </div>
     </div>
-    <script src="app.js?v=35"></script>
+    <script src="app.js?v=37"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -3012,11 +3012,21 @@ input, button, select, textarea, a { pointer-events: auto !important; }
       if (list.offsetParent === null) return;
       const max = Math.ceil(list.scrollHeight) - Math.floor(list.clientHeight);
       if (max <= 3) return;
-      let st = state.get(list) || { dir: 1, pause: 45 };
+      let st = state.get(list) || { pause: 50, resetTop: false };
       if (st.pause > 0) { st.pause--; state.set(list, st); return; }
-      list.scrollTop += st.dir * 3;
-      if (list.scrollTop >= max - 2) { st.dir = -1; st.pause = 45; }
-      else if (list.scrollTop <= 0) { st.dir = 1; st.pause = 45; }
+      if (st.resetTop) {
+        list.scrollTop = 0;
+        st.resetTop = false;
+        st.pause = 50;
+        state.set(list, st);
+        return;
+      }
+      list.scrollTop += 3;
+      if (list.scrollTop >= max - 2) {
+        list.scrollTop = max;
+        st.resetTop = true;
+        st.pause = 60;
+      }
       state.set(list, st);
     });
   }, 25);
