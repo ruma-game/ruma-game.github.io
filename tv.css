@@ -803,39 +803,27 @@ html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(3) {
   background: linear-gradient(135deg, rgba(217, 119, 6, 0.14) 0%, rgba(15, 52, 38, 0.96) 50%, rgba(6, 24, 18, 0.99) 100%) !important;
 }
 
-/* Фикс размера и центровки текста внутри плашек игроков (лобби и ответившие) */
-html body #hallScreen #hallPlayersGrid > *,
-html body #hallScreen #hallPlayersGrid .player-chip,
-html body #hallScreen #hallAnsweredGrid > * {
+/* Максимальный приоритет для размера и центровки плашек игроков на портрете и ландшафте */
+html body #hallScreen #hallLobbyView #hallPlayersGrid > *,
+html body #hallScreen #hallLobbyView #hallPlayersGrid .player-chip,
+html body #hallScreen #hallQuestionView #hallAnsweredGrid > * {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
-  min-height: 86px !important;
+  width: 100% !important;
+  min-height: 88px !important;
   height: auto !important;
-  padding: 14px 24px !important;
+  padding: 16px 26px !important;
+  font-size: clamp(32px, 3.8vmin, 46px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  color: var(--ruma-ivory) !important;
 }
-@media (orientation: portrait) {
-  html body #hallScreen #hallPlayersGrid > *,
-  html body #hallScreen #hallPlayersGrid > * *,
-  html body #hallScreen #hallPlayersGrid .player-chip,
-  html body #hallScreen #hallPlayersGrid .player-chip *,
-  html body #hallScreen #hallAnsweredGrid > *,
-  html body #hallScreen #hallAnsweredGrid > * * {
-    font-size: 38px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-  }
-}
-@media (orientation: landscape) {
-  html body #hallScreen #hallPlayersGrid > *,
-  html body #hallScreen #hallPlayersGrid > * *,
-  html body #hallScreen #hallPlayersGrid .player-chip,
-  html body #hallScreen #hallPlayersGrid .player-chip *,
-  html body #hallScreen #hallAnsweredGrid > *,
-  html body #hallScreen #hallAnsweredGrid > * * {
-    font-size: 30px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-  }
+html body #hallScreen #hallLobbyView #hallPlayersGrid > * *,
+html body #hallScreen #hallLobbyView #hallPlayersGrid .player-chip *,
+html body #hallScreen #hallQuestionView #hallAnsweredGrid > * * {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
 }
