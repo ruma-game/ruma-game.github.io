@@ -828,40 +828,37 @@ html body #hallScreen #hallQuestionView #hallAnsweredGrid > * * {
   line-height: inherit !important;
 }
 
-/* Принудительный портретный макет, повернутый на -90deg (как на фото ТВ на стене) */
+/* Нормальная прямая ориентация без поворотов + защита верхней шапки от обрезки */
 html body #hallScreen:not(.hidden) {
-  position: fixed !important;
-  top: 50% !important;
-  left: 50% !important;
-  width: 100vh !important;
-  height: 100vw !important;
-  max-width: 100vh !important;
-  max-height: 100vw !important;
-  transform: translate(-50%, -50%) rotate(-90deg) !important;
-  transform-origin: center center !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 20px 32px 24px 32px !important;
+  padding: 18px 36px 20px 36px !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
 }
-/* Принудительно включаем вертикальную 1-колоночную структуру внутри повернутого экрана */
-html body #hallScreen #hallLobbyView:not(.hidden) {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
+html body #hallScreen #hallLobbyView:not(.hidden),
+html body #hallScreen #hallQuestionView:not(.hidden),
+html body #hallScreen #hallWinnersView:not(.hidden) {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
   width: 100% !important;
-  gap: 14px !important;
+  overflow: hidden !important;
 }
-html body #hallScreen #hallLobbyView #hallPlayersGrid {
-  height: 35vw !important;
-  min-height: 35vw !important;
-  max-height: 35vw !important;
-}
+html body #hallScreen #hallLobbyView #hallPlayersGrid,
 html body #hallScreen #hallWinnersView #hallWinnersList {
-  height: 44vw !important;
-  min-height: 44vw !important;
-  max-height: 44vw !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
 }
