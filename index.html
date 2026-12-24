@@ -32,9 +32,9 @@
           }
         };
     </script>
-    <link rel="stylesheet" href="style.css?v=101" />
-    <link rel="stylesheet" href="style.css?v=101" />
-    <link rel="stylesheet" href="tv.css?v=101" />
+    <link rel="stylesheet" href="style.css?v=104" />
+    <link rel="stylesheet" href="style.css?v=104" />
+    <link rel="stylesheet" href="tv.css?v=104" />
   </head>
   <body>
     <div class="center-aura"></div>
@@ -489,7 +489,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=101"></script>
+    <script src="app.js?v=104"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -571,9 +571,7 @@ setInterval(function() {
   var items = document.querySelectorAll("#hallPlayersGrid > *, #hallPlayersGrid .player-chip, #hallAnsweredGrid > *, #hallWinnersList > *");
   for (var i = 0; i < items.length; i++) {
     var el = items[i];
-    if (el.textContent.indexOf("««") !== -1) {
-      el.textContent = el.textContent.replace(/«+/g, "«").replace(/»+/g, "»");
-    }
+    
     var len = el.textContent.trim().length;
     var sz = isPort ? (len > 30 ? "32px" : (len > 20 ? "38px" : "46px")) : (len > 30 ? "25px" : (len > 20 ? "29px" : "34px"));
     if (el.dataset.rumaSz === sz) continue;

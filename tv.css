@@ -686,3 +686,35 @@ html body #adminScreen.hidden,
 html body #hallScreen.hidden {
   display: none !important;
 }
+
+/* Ровные отступы внутри строки победителей и удаление серого уголка слева сверху */
+html body #hallScreen #hallWinnersView #hallWinnersList > * {
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > * > * {
+  margin: 0 4px !important;
+  white-space: nowrap !important;
+}
+html body #hallScreen *::before,
+html body #hallScreen *::after {
+  border: none !important;
+  outline: none !important;
+}
+
+/* ентрирование меню регистрации на телефоне строго по центру экрана */
+@media (max-width: 899px) {
+  html body #playerScreen:not(.hidden) {
+    min-height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  /* огда активен длинный раунд с карточками героев - возвращаем старт сверху для удобного скролла */
+  html body #playerScreen:has(#playerCardsGrid:not(.hidden)),
+  html body #playerScreen:has(.card:not(.hidden)) {
+    justify-content: flex-start !important;
+  }
+}
