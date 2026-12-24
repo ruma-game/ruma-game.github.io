@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" id="rumaPage">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,11 +15,367 @@
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="
     />
     <meta name="app-build" content="ruma-build-20261223-233616" />
-    <link rel="stylesheet" href="style.css?v=109" />
-    <link rel="stylesheet" href="style.css?v=109" />
-    <link rel="stylesheet" href="tv.css?v=109" />
+    <link rel="stylesheet" href="style.css?v=118" />
+    <link rel="stylesheet" href="tv.css?v=122" />
+    <style id="hall-adaptive-v122">
+      /* Размеры задаются по видимой ширине и высоте зала после поворота. */
+      html#rumaPage body#rumaBody #hallScreen.join-open:not(.hidden) {
+        --jw: 1vw;
+        --jh: 1vh;
+        --u: min(var(--jw), calc(.5625 * var(--jh)));
+        --name-size: calc(5.2 * var(--u));
+        --qr-size: calc(67 * var(--u));
+        --label-size: calc(10 * var(--u));
+        position: fixed !important;
+        right: auto !important;
+        bottom: auto !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: calc(100 * var(--jw)) !important;
+        height: calc(100 * var(--jh)) !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        box-sizing: border-box !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        display: grid !important;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important;
+        place-items: center !important;
+        gap: 0 !important;
+        overflow: hidden !important;
+        transform-origin: 0 0 !important;
+        transform: none !important;
+        zoom: 1 !important;
+        z-index: 20;
+      }
+      html#rumaPage body#rumaBody.rotated-90 #hallScreen.join-open:not(.hidden) {
+        --jw: 1vh;
+        --jh: 1vw;
+        transform: translateX(100vw) rotate(90deg) !important;
+      }
+      @supports (height: 100dvh) {
+        html#rumaPage body#rumaBody #hallScreen.join-open:not(.hidden) { --jh: 1dvh; }
+        html#rumaPage body#rumaBody.rotated-90 #hallScreen.join-open:not(.hidden) { --jw: 1dvh; --jh: 1vw; }
+      }
+      html#rumaPage.join-screen, html#rumaPage body#rumaBody.join-screen {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        transform: none !important;
+        zoom: 1 !important;
+      }
+      body.join-screen > #rumaHostCredit,
+      #hallScreen.join-open > .corner-frame { display: none !important; }
+      #hallScreen.join-open #hallStage {
+        display: grid !important;
+        grid-template-rows: calc(34.6 * var(--u)) calc(3.3 * var(--u)) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
+        grid-area: 1 / 1 !important;
+        position: static !important;
+        transform: none !important;
+        zoom: 1 !important;
+        width: 91.5% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        box-sizing: border-box !important;
+        height: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        text-align: center;
+      }
+      #hallScreen.join-open #hallStage .brand-header {
+        zoom: 1 !important;
+        margin: 0 !important;
+        padding: calc(4.3 * var(--u)) 0 0 !important;
+        display: block !important;
+      }
+      #hallScreen.join-open #hallStage .custom-logo {
+        display: block !important;
+        width: calc(29.4 * var(--u)) !important;
+        height: calc(21.45 * var(--u)) !important;
+        max-height: none !important;
+        max-width: none !important;
+        object-fit: contain !important;
+        margin: 0 auto calc(1.7 * var(--u)) !important;
+      }
+      #hallScreen.join-open #hallStage .event-title {
+        margin: 0 !important;
+        font-size: calc(3.5 * var(--u)) !important;
+        letter-spacing: calc(.22 * var(--u)) !important;
+        line-height: 1.2 !important;
+      }
+      #hallScreen.join-open #hallStage .gold-line {
+        height: max(1px, calc(.17 * var(--u))) !important;
+        margin: 0 !important;
+      }
+      html body #hallScreen #hallStage #hallLobbyView:not(.hidden) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto var(--label-size) minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        justify-items: stretch !important;
+        gap: 0 !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      #hallScreen #hallStage #hallLobbyView.hidden { display: none !important; }
+
+      /* В портретной ориентации QR-код находится над списком. */
+      #hallScreen #hallLobbyView #hallJoinPanel {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        justify-items: center;
+        gap: calc(2.2 * var(--u));
+        padding: calc(4.2 * var(--u)) calc(4.2 * var(--u)) calc(2.4 * var(--u));
+        border: max(1px, calc(.18 * var(--u))) solid rgba(216,184,106,.45);
+        border-radius: calc(3.9 * var(--u));
+        background: rgba(4,28,22,.55);
+        box-sizing: border-box;
+      }
+      #hallScreen #hallLobbyView #hallJoinPanel #hallQr {
+        display: grid !important;
+        place-items: center;
+        width: var(--qr-size) !important;
+        height: var(--qr-size) !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        border: max(1px, calc(.4 * var(--u))) solid var(--gold-main, #d8b86a) !important;
+        border-radius: calc(2.8 * var(--u)) !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+      }
+      #hallScreen #hallLobbyView #hallJoinPanel #hallQr img {
+        display: block !important;
+        width: calc(.925 * var(--qr-size)) !important;
+        height: calc(.925 * var(--qr-size)) !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        object-fit: contain !important;
+        transform: none !important;
+        image-rendering: auto !important;
+      }
+      #hallScreen #hallJoinPanel #hallJoinStats {
+        width: 100%;
+        height: calc(21.5 * var(--u));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(.5 * var(--u));
+        box-sizing: border-box;
+        background: rgba(3,22,17,.7);
+        border: max(1px, calc(.18 * var(--u))) solid rgba(216,184,106,.4);
+        border-radius: calc(3.2 * var(--u));
+        color: var(--gold-main, #d8b86a);
+        font-size: calc(2.65 * var(--u));
+        line-height: 1.3;
+      }
+      #hallJoinStats .join-instruction {
+        color: var(--text-muted, #9ebcb5);
+        font-size: calc(2.55 * var(--u));
+        letter-spacing: calc(.23 * var(--u));
+        text-transform: uppercase;
+      }
+      #hallScreen #hallJoinStats #hallPlayerCount {
+        font: bold calc(8.5 * var(--u))/1 Georgia, serif !important;
+        color: var(--gold-champagne, #f5e1a4);
+      }
+      #hallScreen #hallLobbyView #hallJoinedTitle {
+        display: grid;
+        place-items: center;
+        padding: 0;
+        font-size: calc(4.85 * var(--u));
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--gold-champagne, #f5e1a4);
+      }
+      /* Альбомная ориентация: слева вход в игру, справа участники.
+         Поля вычисляются от реальной ширины зала, включая поворот кнопкой. */
+      html#rumaPage body#rumaBody #hallScreen.join-open.join-wide:not(.hidden) {
+        --qr-size: min(calc(40 * var(--jh)), calc(29 * var(--jw)));
+        --name-size: min(calc(4.8 * var(--jh)), calc(3.55 * var(--jw)));
+        --label-size: calc(8 * var(--jh));
+      }
+      #hallScreen.join-open.join-wide #hallStage {
+        width: 92% !important;
+        max-width: calc(185 * var(--jh)) !important;
+        height: 94% !important;
+        margin: 0 !important;
+        justify-self: center !important;
+        align-self: center !important;
+        grid-template-rows: calc(20 * var(--jh)) calc(2 * var(--jh)) minmax(0, 1fr) !important;
+      }
+      #hallScreen.join-wide #hallStage .brand-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: calc(.9 * var(--jh)) !important;
+        padding: 0 0 calc(1.2 * var(--jh)) !important;
+      }
+      #hallScreen.join-wide #hallStage .custom-logo {
+        width: calc(16.5 * var(--jh)) !important;
+        height: calc(12 * var(--jh)) !important;
+        margin: 0 !important;
+      }
+      #hallScreen.join-wide #hallStage .event-title {
+        font-size: calc(3.6 * var(--jh)) !important;
+        letter-spacing: calc(.3 * var(--jh)) !important;
+      }
+      html body #hallScreen.join-wide #hallStage #hallLobbyView:not(.hidden) {
+        grid-template-columns: minmax(0, 37fr) minmax(0, 63fr) !important;
+        grid-template-rows: var(--label-size) minmax(0, 1fr) !important;
+        column-gap: 2.5% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      #hallScreen.join-wide #hallLobbyView #hallJoinPanel {
+        grid-area: 1 / 1 / 3 / 2 !important;
+        grid-template-rows: var(--qr-size) auto !important;
+        align-content: center !important;
+        min-width: 0 !important;
+        padding: calc(1.45 * var(--jh)) !important;
+        gap: calc(1.65 * var(--jh)) !important;
+      }
+      #hallScreen.join-wide #hallJoinPanel #hallJoinStats {
+        width: 100%;
+        height: calc(23 * var(--jh));
+        gap: calc(.55 * var(--jh));
+        font-size: calc(2.8 * var(--jh));
+        background: transparent;
+        border: none;
+      }
+      #hallScreen.join-wide #hallJoinStats .join-instruction {
+        font-size: min(calc(2.6 * var(--jh)), calc(2 * var(--jw)));
+        letter-spacing: calc(.1 * var(--jh));
+      }
+      #hallScreen.join-wide #hallJoinStats #hallPlayerCount {
+        font-size: calc(8.7 * var(--jh)) !important;
+      }
+      #hallScreen.join-wide #hallLobbyView #hallJoinedTitle {
+        grid-area: 1 / 2 !important;
+        font-size: calc(4.2 * var(--jh));
+      }
+      #hallScreen.join-wide #hallLobbyView #participantsScroll {
+        grid-area: 2 / 2 !important;
+      }
+
+      /* Скрипт игры заполняет внутренний блок. Прокручивается только внешняя область. */
+      #hallScreen #hallStage #hallLobbyView #participantsScroll {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        overflow-anchor: none;
+        scroll-behavior: auto !important;
+        touch-action: auto !important;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: auto !important;
+        scrollbar-color: #d8b86a #08231b;
+        background: rgba(2,18,14,.68);
+        border: max(1px, calc(.18 * var(--u))) solid rgba(216,184,106,.36);
+        border-radius: calc(2.6 * var(--u));
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #participantsScroll:focus-visible { outline: 2px solid #e5be6b; outline-offset: -3px; }
+      #participantsScroll:active { cursor: grabbing !important; }
+      #participantsScroll::-webkit-scrollbar { display: block !important; width: clamp(12px,1.3vmin,26px); }
+      #participantsScroll::-webkit-scrollbar-thumb { background: #d8b86a; border-radius: 20px; }
+      #participantsScroll::-webkit-scrollbar-track { background: #08231b; }
+      html body #hallScreen #hallStage #hallLobbyView #hallPlayersGrid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: none !important;
+        grid-auto-rows: max-content !important;
+        grid-auto-flow: row !important;
+        align-content: start !important;
+        align-items: stretch !important;
+        min-height: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: calc(.24 * var(--name-size)) !important;
+        gap: calc(.18 * var(--name-size)) !important;
+        overflow: visible !important;
+        background: none !important;
+        border: none !important;
+        touch-action: auto !important;
+        box-sizing: border-box !important;
+        border-radius: calc(3 * var(--u)) !important;
+
+      }
+      html body #hallScreen #hallStage #hallLobbyView #hallPlayersGrid > * {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        grid-column: auto !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: calc(1.65 * var(--name-size)) !important;
+        max-height: none !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        padding: calc(.16 * var(--name-size)) calc(.3 * var(--name-size)) !important;
+        font-size: var(--name-size) !important;
+        line-height: 1.15 !important;
+        font-weight: 800 !important;
+        text-align: center !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+        text-overflow: clip !important;
+        touch-action: auto !important;
+        cursor: inherit !important;
+      }
+      html body #hallScreen #hallStage #hallLobbyView #hallPlayersGrid > :only-child {
+        grid-column: 1 / -1 !important;
+      }
+      html body #hallScreen #hallStage #hallLobbyView #hallPlayersGrid > span:only-child,
+      html body #hallScreen #hallStage #hallLobbyView #hallPlayersGrid:empty::before {
+        display: grid !important;
+        grid-column: 1 / -1 !important;
+        place-items: center;
+        min-height: calc(1.9 * var(--name-size)) !important;
+        font-size: calc(.76 * var(--name-size)) !important;
+        font-weight: 600 !important;
+        color: rgba(250,245,232,.8) !important;
+      }
+      #hallPlayersGrid:empty::before { content: "Ожидаем команды..."; }    </style>
   </head>
-  <body>
+  <body id="rumaBody">
     <div class="center-aura"></div>
     <div class="sparks-layer" id="sparksLayer"></div>
     <svg
@@ -256,7 +612,7 @@
       <div class="corner-frame corner-tr"></div>
       <div class="corner-frame corner-bl"></div>
       <div class="corner-frame corner-br"></div>
-      <div>
+      <div id="hallStage">
         <div class="brand-header">
           <img src="logo.svg" class="custom-logo" alt="RUMA" />
 
@@ -264,53 +620,25 @@
         </div>
         <div class="gold-line"></div>
         <div id="hallLobbyView">
-          <div class="hall-top-row">
-            <div class="qr-box">
-              <div id="hallQr" class="qr-box">
-                <img src="qr.png" alt="QR-код" />
-              </div>
+          <section id="hallJoinPanel">
+            <div id="hallQr">
+              <img src="qr.png" alt="QR-код для входа в игру" />
             </div>
-            <div class="hall-counter">
-              <div
-                style="
-                  font-size: 15px;
-                  letter-spacing: 1.5px;
-                  color: var(--text-muted);
-                  text-transform: uppercase;
-                  margin-bottom: 8px;
-                "
-              >
-                Сканируйте QR-код<br />для входа в игру
-              </div>
-              <div class="counter-num" id="hallPlayerCount">0</div>
-              <div
-                style="
-                  font-size: 16px;
-                  color: var(--gold-main);
-                  margin-top: 6px;
-                "
-              >
-                команд в игре
-              </div>
+            <div id="hallJoinStats">
+              <div class="join-instruction">Сканируйте QR-код<br />для входа в игру</div>
+              <div id="hallPlayerCount">0</div>
+              <div>команд в игре</div>
             </div>
-          </div>
-          <label style="font-size: 16px"
-            ><span
-              style="
-                font-size: 28px !important;
-                font-weight: 700 !important;
-                letter-spacing: 0.5px;
-                display: inline-block;
-                line-height: 1.2;
-              "
-              >Подключились:</span
-            ></label
-          >
-          <div id="hallPlayersGrid" class="players-grid">
-            <span style="color: var(--text-muted); font-size: 16px"
-              >Ожидаем команды...</span
-            >
-          </div>
+          </section>
+          <div id="hallJoinedTitle">Подключились:</div>
+          <section id="participantsScroll" role="region" tabindex="0"
+                   aria-labelledby="hallJoinedTitle">
+            <div id="hallPlayersGrid" class="players-grid">
+              <span style="color: var(--text-muted); font-size: 16px"
+                >Ожидаем команды...</span
+              >
+            </div>
+          </section>
         </div>
         <div id="hallQuestionView" class="hidden">
           <div style="text-align: center; margin: 0.8vh 0 1.2vh">
@@ -472,7 +800,58 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=109"></script>
+    <script>
+      // Оформление применяется только во время подключения команд.
+      // Наблюдаем за классами экранов и не зависим от поддержки CSS :has на ТВ.
+      (() => {
+        const hall = document.getElementById("hallScreen");
+        const lobby = document.getElementById("hallLobbyView");
+        function syncJoinLayout() {
+          const open = !hall.classList.contains("hidden") && !lobby.classList.contains("hidden");
+          const turned = document.body.classList.contains("rotated-90");
+          const wide = turned ? window.innerHeight >= window.innerWidth
+                              : window.innerWidth >= window.innerHeight;
+          hall.classList.toggle("join-wide", open && wide);
+          hall.classList.toggle("join-open", open);
+          document.documentElement.classList.toggle("join-screen", open);
+          document.body.classList.toggle("join-screen", open);
+        }
+        const observer = new MutationObserver(syncJoinLayout);
+        for (const element of [hall, lobby, document.body]) {
+          observer.observe(element, { attributes: true, attributeFilter: ["class"] });
+        }
+        window.addEventListener("resize", syncJoinLayout);
+        syncJoinLayout();
+
+        // Касание, колесо, клавиши и полоса прокрутки работают штатно.
+        // Перетаскивание мышью также поддерживает повёрнутый зал.
+        const list = document.getElementById("participantsScroll");
+        let drag = null;
+        list.addEventListener("pointerdown", event => {
+          if (event.pointerType !== "mouse" || event.button !== 0 ||
+              list.scrollHeight <= list.clientHeight) return;
+          const turned = document.body.classList.contains("rotated-90");
+          const rect = list.getBoundingClientRect();
+          const x = turned ? event.clientY - rect.top : event.clientX - rect.left;
+          if (x < list.clientLeft || x >= list.clientLeft + list.clientWidth) return;
+          drag = { id: event.pointerId, turned, start: turned ? -event.clientX : event.clientY,
+                   top: list.scrollTop };
+          list.setPointerCapture(event.pointerId);
+        });
+        list.addEventListener("pointermove", event => {
+          if (!drag || drag.id !== event.pointerId) return;
+          const y = drag.turned ? -event.clientX : event.clientY;
+          list.scrollTop = drag.top + drag.start - y;
+        });
+        function endDrag(event) {
+          if (drag && drag.id === event.pointerId) drag = null;
+        }
+        for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+          list.addEventListener(type, endDrag);
+        }
+      })();
+    </script>
+    <script src="app.js?v=118"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -534,7 +913,7 @@
         />
       </div>
     </div>
-    <div
+    <div id="rumaHostCredit"
       style="
         margin-top: 18px;
         padding: 12px 0;
