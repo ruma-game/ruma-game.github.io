@@ -485,143 +485,151 @@ html body #hallScreen #hallCardsGrid img {
   transform-origin: center 22% !important;
 }
 
-/* Адаптация экрана игрока (#playerScreen) для смартфонов: все помещается в 1 экран без скролла */
-@media (max-width: 768px) {
-  html body #playerScreen {
-    padding: 10px 12px 14px 12px !important;
-  }
-  html body #playerScreen .container {
-    padding: 12px !important;
-  }
-  /* 1. Сетка 4 героев на телефоне: компактная и с фото во всю ширину карточки */
-  html body #playerScreen [class*="grid"],
-  html body #playerScreen #playerCardsGrid {
-    gap: 8px !important;
-    margin-bottom: 8px !important;
-  }
-  html body #playerScreen .card,
-  html body #playerScreen [class*="card"] {
-    padding: 6px !important;
-    border-radius: 12px !important;
-    overflow: hidden !important;
-  }
-  html body #playerScreen .card img,
-  html body #playerScreen [class*="card"] img {
-    width: 100% !important;
-    height: 112px !important;
-    max-height: 112px !important;
-    object-fit: cover !important;
-    object-position: center 20% !important;
-    transform: scale(1.36) !important;
-    transform-origin: center 22% !important;
-    border-radius: 8px !important;
-    margin: 0 !important;
-    display: block !important;
-  }
-  /* Имя героя на телефоне */
-  html body #playerScreen .card > div:nth-child(2),
-  html body #playerScreen [class*="card"] > div:nth-child(2) {
-    font-size: 16px !important;
-    padding: 4px 0 !important;
-    margin: 2px 0 !important;
-  }
-  /* Кнопка "Нажмите и выберите" внутри карточки героя */
-  html body #playerScreen .card button,
-  html body #playerScreen [class*="card"] button,
-  html body #playerScreen [class*="slot"],
-  html body #playerScreen [class*="select"] {
-    min-height: 36px !important;
-    padding: 4px 8px !important;
-    font-size: 13px !important;
-    line-height: 1.15 !important;
-    border-radius: 8px !important;
-  }
-  /* Компактная подсказка в 2 строки */
-  html body #playerScreen p {
-    font-size: 13px !important;
-    line-height: 1.25 !important;
-    margin: 6px 0 8px 0 !important;
-  }
-  /* 4 кнопки талантов внизу: помещаются целиком над клавиатурой/панелью браузера */
-  html body #playerScreen .talent-pill,
-  html body #playerScreen [class*="talent"] {
-    min-height: 52px !important;
-    padding: 8px 10px !important;
-    font-size: 15px !important;
-    line-height: 1.18 !important;
-    border-radius: 12px !important;
-  }
-}
-
-/* Ручной скролл без автопрокрутки и стабильный экран победителей без мелькания */
-html body #hallScreen #hallPlayersGrid,
-html body #hallScreen #hallAnsweredGrid,
-html body #hallScreen #hallWinnersList {
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  scroll-behavior: smooth !important;
-}
-html body #hallScreen #hallWinnersView,
-html body #hallScreen #hallWinnersView * {
-  animation: none !important;
-  transition: none !important;
-}
-
-/* Переработанный экран победителей (#hallWinnersList): сбалансированная высота, без черных пустот и двойных рамок */
+/* Экран победителей (#hallWinnersList): строгий табличный список на 10+ команд сверху вниз */
 html body #hallScreen #hallWinnersView:not(.hidden) {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  justify-content: center !important;
   width: 100% !important;
 }
 html body #hallScreen #hallWinnersView #hallWinnersList {
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;
-  gap: 14px !important;
+  align-items: stretch !important;
+  gap: 12px !important;
   width: 100% !important;
-  height: 58vh !important;
-  min-height: 58vh !important;
-  max-height: 62vh !important;
-  padding: 24px !important;
-  margin-top: 18px !important;
-  border-radius: 20px !important;
+  height: 64vh !important;
+  min-height: 64vh !important;
+  max-height: 64vh !important;
+  overflow-y: auto !important;
+  padding: 18px !important;
+  margin-top: 14px !important;
+  border-radius: 18px !important;
   border: 1.5px solid var(--ruma-gold-border) !important;
   background: rgba(4, 17, 13, 0.92) !important;
   box-sizing: border-box !important;
 }
-/* Пустое состояние ("Ответов пока нет"): убираем внутреннюю рамку и ставим крупный текст строго по центру */
-html body #hallScreen #hallWinnersView #hallWinnersList:has(:only-child) {
-  justify-content: center !important;
-  align-items: center !important;
-  height: 42vh !important;
-  min-height: 42vh !important;
-  max-height: 42vh !important;
-  background: var(--ruma-card-glass) !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:only-child {
+html body #hallScreen #hallWinnersView #hallWinnersList > * {
   display: flex !important;
-  flex-direction: column !important;
+  flex-direction: row !important;
   align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  gap: 16px !important;
+  justify-content: space-between !important;
+  flex: 0 0 auto !important;
   width: 100% !important;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  padding: 20px !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:only-child > *:first-child {
-  font-size: clamp(36px, 4.2vmin, 48px) !important;
+  min-height: 76px !important;
+  padding: 14px 24px !important;
+  font-size: clamp(26px, 3vmin, 34px) !important;
   font-weight: 800 !important;
-  color: var(--ruma-gold-bright) !important;
   line-height: 1.2 !important;
+  color: var(--ruma-ivory) !important;
+  border-radius: 14px !important;
+  border: 1.5px solid var(--ruma-gold-border) !important;
+  background: var(--ruma-card-glass) !important;
+  box-sizing: border-box !important;
 }
-html body #hallScreen #hallWinnersView #hallWinnersList > *:only-child > *:last-child {
-  font-size: clamp(26px, 3.2vmin, 34px) !important;
-  font-weight: 600 !important;
-  color: rgba(250, 245, 232, 0.85) !important;
-  line-height: 1.35 !important;
+html body #hallScreen #hallWinnersView #hallWinnersList > * * {
+  font-size: clamp(26px, 3vmin, 34px) !important;
+  font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   МОБИЛЬНЫЙ ИНТЕРФЕЙС ДЛЯ ИГРОКОВ (<= 899px): СВОБОДНЫЙ СКРОЛЛ + ВИДНЫ ЛОГО И КНОПКА
+   ========================================================================== */
+@media (max-width: 899px) {
+  html, body {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+  }
+  html body #playerScreen {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    padding: 16px 14px 48px 14px !important;
+    box-sizing: border-box !important;
+  }
+  html body #playerScreen.hidden {
+    display: none !important;
+  }
+  html body #playerScreen .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px 14px 24px 14px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+  /* Логотип сверху виден полностью */
+  html body #playerScreen h1, html body #playerScreen .title {
+    font-size: 26px !important;
+    margin-top: 4px !important;
+    margin-bottom: 12px !important;
+  }
+  /* Карточки героев 2x2 на телефоне */
+  html body #playerScreen #playerCardsGrid,
+  html body #playerScreen [class*="grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-bottom: 12px !important;
+  }
+  html body #playerScreen .card,
+  html body #playerScreen [class*="card"] {
+    padding: 8px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html body #playerScreen .card img,
+  html body #playerScreen [class*="card"] img {
+    width: 100% !important;
+    height: 124px !important;
+    max-height: 124px !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    transform: scale(1.28) !important;
+    transform-origin: center 22% !important;
+    border-radius: 8px !important;
+    display: block !important;
+  }
+  html body #playerScreen .card > div:nth-child(2),
+  html body #playerScreen [class*="card"] > div:nth-child(2) {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    padding: 6px 0 4px 0 !important;
+  }
+  html body #playerScreen .card button,
+  html body #playerScreen [class*="card"] button,
+  html body #playerScreen [class*="slot"] {
+    min-height: 38px !important;
+    padding: 6px 8px !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    border-radius: 9px !important;
+  }
+  /* Варианты талантов и кнопка отправки ответа */
+  html body #playerScreen .talent-pill,
+  html body #playerScreen [class*="talent"] {
+    min-height: 54px !important;
+    padding: 10px 12px !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    border-radius: 12px !important;
+  }
+  html body #playerScreen > button,
+  html body #playerScreen .container > button {
+    width: 100% !important;
+    min-height: 54px !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    margin-top: 14px !important;
+    margin-bottom: 12px !important;
+  }
 }
