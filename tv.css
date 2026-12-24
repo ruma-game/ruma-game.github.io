@@ -909,3 +909,32 @@ html body #hallScreen #hallWinnersView #hallWinnersList > * > *:first-child {
   min-width: 56px !important;
   min-height: 56px !important;
 }
+
+/* Список ответивших: строго в 1 строку и ручной скролл колесиком */
+html body #hallScreen #hallQuestionView #hallAnsweredGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  pointer-events: auto !important;
+  overscroll-behavior: contain !important;
+}
+html body #hallScreen #hallQuestionView #hallAnsweredGrid > *,
+html body #hallScreen #hallQuestionView #hallAnsweredGrid > * * {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+html body #hallScreen #hallQuestionView #hallAnsweredGrid > * {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  line-height: 60px !important;
+  padding: 0 24px !important;
+  text-align: center !important;
+}
