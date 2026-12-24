@@ -760,3 +760,22 @@ html body #hallScreen #hallWinnersView #hallWinnersList > * > * {
   word-break: break-word !important;
   text-align: center !important;
 }
+
+/* Идеальная симметрия левого и правого поля на экране победителей */
+html body #hallScreen,
+html body #hallScreen #hallWinnersView,
+html body #hallScreen #hallWinnersView > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow-x: hidden !important;
+}
