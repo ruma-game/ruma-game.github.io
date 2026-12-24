@@ -910,31 +910,117 @@ html body #hallScreen #hallWinnersView #hallWinnersList > * > *:first-child {
   min-height: 56px !important;
 }
 
-/* Список ответивших: строго в 1 строку и ручной скролл колесиком */
+/* Список ответивших (#hallAnsweredGrid) — рамка и скролл точь-в-точь как в лобби (#hallPlayersGrid) */
 html body #hallScreen #hallQuestionView #hallAnsweredGrid {
   display: flex !important;
   flex-direction: column !important;
   flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: 235px !important;
+  min-height: 235px !important;
+  max-height: 235px !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
+  padding: 16px !important;
+  margin-top: 8px !important;
+  border-radius: 18px !important;
+  border: 1.5px solid var(--ruma-gold-border) !important;
+  background: rgba(4, 17, 13, 0.9) !important;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6) !important;
   pointer-events: auto !important;
   overscroll-behavior: contain !important;
+  box-sizing: border-box !important;
 }
-html body #hallScreen #hallQuestionView #hallAnsweredGrid > *,
+@media (orientation: landscape) {
+  html body #hallScreen #hallQuestionView #hallAnsweredGrid {
+    height: 205px !important;
+    min-height: 205px !important;
+    max-height: 205px !important;
+  }
+}
+html body #hallScreen #hallQuestionView #hallAnsweredGrid > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  padding: 0 22px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid var(--ruma-gold-border) !important;
+  background: linear-gradient(180deg, rgba(19, 62, 46, 0.94) 0%, rgba(6, 24, 18, 0.98) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(247, 220, 148, 0.25) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-sizing: border-box !important;
+}
 html body #hallScreen #hallQuestionView #hallAnsweredGrid > * * {
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
-  word-break: normal !important;
-  overflow-wrap: normal !important;
 }
-html body #hallScreen #hallQuestionView #hallAnsweredGrid > * {
-  display: block !important;
+/* Тонкий золотой скроллбар как в окне ожидания */
+html body #hallScreen #hallQuestionView #hallAnsweredGrid::-webkit-scrollbar {
+  width: 8px !important;
+}
+html body #hallScreen #hallQuestionView #hallAnsweredGrid::-webkit-scrollbar-track {
+  background: rgba(2, 8, 6, 0.5) !important;
+  border-radius: 999px !important;
+}
+html body #hallScreen #hallQuestionView #hallAnsweredGrid::-webkit-scrollbar-thumb {
+  background: rgba(229, 190, 107, 0.7) !important;
+  border-radius: 999px !important;
+}
+
+/* Скролл для рейтинга победителей (#hallWinnersList) — точь-в-точь как в ожидании и ответах */
+html body #hallScreen #hallWinnersView #hallWinnersList {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  width: 100% !important;
+  height: 64vh !important;
+  min-height: 64vh !important;
+  max-height: 64vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 18px !important;
+  border-radius: 18px !important;
+  border: 1.5px solid var(--ruma-gold-border) !important;
+  background: rgba(4, 17, 13, 0.9) !important;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6) !important;
+  pointer-events: auto !important;
+  overscroll-behavior: contain !important;
+  box-sizing: border-box !important;
+}
+@media (orientation: landscape) {
+  html body #hallScreen #hallWinnersView #hallWinnersList {
+    height: 56vh !important;
+    min-height: 56vh !important;
+    max-height: 56vh !important;
+  }
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > * {
   flex: 0 0 auto !important;
   width: 100% !important;
-  height: 62px !important;
-  min-height: 62px !important;
-  line-height: 60px !important;
-  padding: 0 24px !important;
-  text-align: center !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+/* Тонкий золотой скроллбар справа как в окне ожидания */
+html body #hallScreen #hallWinnersView #hallWinnersList::-webkit-scrollbar {
+  width: 8px !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList::-webkit-scrollbar-track {
+  background: rgba(2, 8, 6, 0.5) !important;
+  border-radius: 999px !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList::-webkit-scrollbar-thumb {
+  background: rgba(229, 190, 107, 0.7) !important;
+  border-radius: 999px !important;
 }
