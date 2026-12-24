@@ -27,7 +27,7 @@ const QUIZ_DATA = [
     id: "c1",
     name: "Гремлин",
     img: "char1.jpg",
-    correctRole: "Фокусник",
+    correctRole: "Стоит на руках",
   },
   {
     id: "c2",
