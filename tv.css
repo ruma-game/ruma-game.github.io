@@ -148,291 +148,82 @@ body,
 }
 
 /* ==========================================================================
-   ЭКРАН ПРИЕМА ОТВЕТОВ — ЧИСТОЕ ТАБЛО ОТВЕТИВШИХ БЕЗ КАРТИНОК
+   ЭКРАН ПРИЕМА ОТВЕТОВ — ФОТО ГЕРОЕВ + ВАРИАНТЫ 2x2 + РУЧНОЙ СКРОЛЛ ОТВЕТИВШИХ
    ========================================================================== */
-#hallQuestionView #hallCardsGrid,
-#hallQuestionView #hallRolesPreview,
-#hallQuestionView .talent-pill,
-#hallQuestionView .card {
-  display: none !important;
+#answerToast, [id*="toast" i], [class*="toast" i] { display: none !important; }
+
+/* 1. Карточки героев (#hallCardsGrid): сетка 2x2 на портрете, 4 в ряд на ландшафте */
+html body #hallScreen #hallCardsGrid:not(.hidden) {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 14px !important;
+  width: 100% !important;
+  margin-bottom: 14px !important;
+}
+html body #hallScreen #hallCardsGrid img {
+  height: 210px !important;
+  max-height: 210px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+html body #hallScreen #hallCardsGrid .card > div:last-child,
+html body #hallScreen #hallCardsGrid .card span {
+  font-size: 28px !important;
+  padding: 8px 12px !important;
 }
 
-#hallQuestionView:not(.hidden) {
+/* 2. Четыре плашки талантов (#hallRolesPreview) в сетке 2x2 */
+html body #hallScreen #hallRolesPreview:not(.hidden) {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin-bottom: 14px !important;
+}
+html body #hallScreen #hallRolesPreview .talent-pill,
+html body #hallScreen #hallRolesPreview > div {
   display: flex !important;
-  flex-direction: column !important;
   align-items: center !important;
-  flex: 1 1 auto !important;
-  width: 100% !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 76px !important;
+  padding: 10px 16px !important;
+  font-size: 26px !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  color: var(--ruma-ivory) !important;
+  border-radius: 14px !important;
+  border: 1.5px solid var(--ruma-gold-border) !important;
+  background: var(--ruma-card-glass) !important;
 }
 
-#hallQuestionView *:has(> #hallAnsweredGrid) {
-  flex: 1 1 auto !important;
+/* 3. Блок "УЖЕ ДАЛИ ОТВЕТ:" (#hallAnsweredGrid) — компактная зона с ручным скроллом колесиком */
+html body #hallScreen #hallQuestionView #hallAnsweredGrid {
   display: flex !important;
   flex-direction: column !important;
   width: 100% !important;
-  margin-top: 20px !important;
-  padding: 28px 32px !important;
-  border-radius: 22px !important;
+  height: 22vh !important;
+  min-height: 22vh !important;
+  max-height: 24vh !important;
+  overflow-y: auto !important;
+  gap: 10px !important;
+  padding: 14px 18px !important;
+  border-radius: 16px !important;
   border: 1.5px solid var(--ruma-gold-border) !important;
   background: rgba(4, 17, 13, 0.9) !important;
   box-sizing: border-box !important;
 }
-
-#hallAnsweredGrid:not(.hidden) {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 16px !important;
-  width: 100% !important;
-  max-height: 64vh !important;
-  overflow-y: auto !important;
-}
-
-#hallAnsweredGrid > * {
-  width: 100% !important;
-  padding: 22px 28px !important;
-  font-size: clamp(30px, 3.5vmin, 40px) !important;
-  font-weight: 800 !important;
-  color: var(--ruma-ivory) !important;
-  border-radius: 16px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: var(--ruma-card-glass) !important;
-  box-sizing: border-box !important;
-}
-
-/* Аккуратное, крупное уведомление для тамады внизу экрана (не перекрывает логотип RUMA) */
-#answerToast,
-[id*="toast" i],
-[class*="toast" i] {
-  position: fixed !important;
-  top: auto !important;
-  bottom: 44px !important;
-  left: 50% !important;
-  right: auto !important;
-  transform: translateX(-50%) !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 14px !important;
-  width: max-content !important;
-  max-width: 90vw !important;
-  padding: 20px 36px !important;
-  font-size: clamp(26px, 3.2vmin, 38px) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  border-radius: 18px !important;
-  border: 2px solid var(--ruma-gold-bright) !important;
-  background: rgba(6, 27, 20, 0.97) !important;
-  color: var(--ruma-ivory) !important;
-  box-shadow:
-    0 16px 44px rgba(0, 0, 0, 0.85),
-    0 0 28px rgba(245, 200, 75, 0.35) !important;
-  z-index: 9999 !important;
-}
-
-/* Превращаем раздувшийся овал внутри уведомления в аккуратную зелёную точку */
-#answerToast span:empty,
-[id*="toast" i] span:empty,
-[class*="toast" i] span:empty,
-#answerToast > span:first-child,
-[id*="toast" i] > span:first-child,
-[class*="toast" i] > span:first-child {
-  width: 16px !important;
-  height: 16px !important;
-  min-width: 16px !important;
-  max-width: 16px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  border-radius: 50% !important;
-  background: #4ade80 !important;
-  box-shadow: 0 0 12px rgba(74, 222, 128, 0.8) !important;
-  display: inline-block !important;
-  flex-shrink: 0 !important;
-}
-
-/* Солидная высота рамки "УЖЕ ДАЛИ ОТВЕТ:" */
-#hallQuestionView *:has(> #hallAnsweredGrid) {
-  min-height: 46vh !important;
-}
-
-/* Полностью отключаем дублирующее всплывающее уведомление — всё видно на большом табло */
-#answerToast,
-[id*="toast" i],
-[class*="toast" i] {
-  display: none !important;
-}
-
-/* Растягиваем рамку "УЖЕ ДАЛИ ОТВЕТ:" на всю центральную высоту экрана */
-#hallAnsweredGrid:not(.hidden) {
-  min-height: 58vh !important;
-  max-height: 66vh !important;
-  padding: 22px !important;
-  border-radius: 20px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: rgba(4, 17, 13, 0.88) !important;
-}
-
-/* Стили скроллбара для табло ответов, лобби и победителей */
-#hallAnsweredGrid,
-#hallPlayersGrid,
-#hallWinnersList {
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-  scroll-behavior: auto !important;
-}
-#hallAnsweredGrid::-webkit-scrollbar,
-#hallPlayersGrid::-webkit-scrollbar,
-#hallWinnersList::-webkit-scrollbar {
-  width: 8px !important;
-}
-#hallAnsweredGrid::-webkit-scrollbar-track,
-#hallPlayersGrid::-webkit-scrollbar-track,
-#hallWinnersList::-webkit-scrollbar-track {
-  background: rgba(2, 8, 6, 0.5) !important;
-  border-radius: 999px !important;
-}
-#hallAnsweredGrid::-webkit-scrollbar-thumb,
-#hallPlayersGrid::-webkit-scrollbar-thumb,
-#hallWinnersList::-webkit-scrollbar-thumb {
-  background: rgba(229, 190, 107, 0.65) !important;
-  border-radius: 999px !important;
-}
-
-/* Строго 1 столбец + фиксированная высота для плавного скролла 1 -> N */
-html body #hallScreen #hallQuestionView #hallAnsweredGrid,
-html body #hallScreen #hallLobbyView #hallPlayersGrid {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  width: 100% !important;
-  height: 58vh !important;
-  min-height: 58vh !important;
-  max-height: 58vh !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  gap: 12px !important;
-  padding: 18px !important;
-  border-radius: 18px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: rgba(4, 17, 13, 0.88) !important;
-  box-sizing: border-box !important;
-}
-html body #hallScreen #hallLobbyView #hallPlayersGrid {
-  height: 46vh !important;
-  min-height: 46vh !important;
-  max-height: 46vh !important;
-}
-html body #hallScreen #hallQuestionView #hallAnsweredGrid > *,
-html body #hallScreen #hallLobbyView #hallPlayersGrid > * {
-  width: 100% !important;
-  max-width: 100% !important;
-  flex: 0 0 auto !important;
-  height: 64px !important;
-  padding: 0 22px !important;
-  display: flex !important;
-  align-items: center !important;
+html body #hallScreen #hallQuestionView #hallAnsweredGrid > * {
+  height: 58px !important;
+  min-height: 58px !important;
   font-size: 28px !important;
-  font-weight: 800 !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  box-sizing: border-box !important;
-}
-html body #hallScreen #hallCardsGrid,
-html body #hallScreen #hallRolesPreview {
-  display: none !important;
 }
 
-/* Убираем верхний/нижний засвет (mask-image / псевдоэлементы) у списков */
-html body #hallScreen #hallAnsweredGrid,
-html body #hallScreen #hallPlayersGrid {
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
+@media (orientation: landscape) and (min-width: 900px) {
+  html body #hallScreen #hallCardsGrid:not(.hidden) { grid-template-columns: repeat(4, 1fr) !important; }
+  html body #hallScreen #hallCardsGrid img { height: 185px !important; max-height: 185px !important; }
+  html body #hallScreen #hallQuestionView #hallAnsweredGrid { height: 20vh !important; min-height: 20vh !important; max-height: 22vh !important; }
 }
-html body #hallScreen #hallAnsweredGrid::before,
-html body #hallScreen #hallAnsweredGrid::after,
-html body #hallScreen #hallPlayersGrid::before,
-html body #hallScreen #hallPlayersGrid::after {
-  display: none !important;
-  content: none !important;
-}
-html body #hallScreen #hallAnsweredGrid > *:first-child,
-html body #hallScreen #hallPlayersGrid > *:first-child {
-  opacity: 1 !important;
-  filter: none !important;
-}
-
-/* Идеальное симметричное центрирование экрана зала и удаление лишнего уголка */
-html,
-body {
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100% !important;
-  overflow-x: hidden !important;
-}
-html body #hallScreen {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
-  padding: 24px 36px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  box-sizing: border-box !important;
-}
-html body #hallScreen > div,
-html body #hallScreen #hallQuestionView,
-html body #hallScreen #hallLobbyView,
-html body #hallScreen #hallWinnersView {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
-}
-/* Убираем лишний серый уголок в левом верхнем углу */
-html body #hallScreen::before,
-html body #hallScreen::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* Убираем уголок у внутренних контейнеров и делаем ровный отступ снизу */
-html body #hallScreen *::before,
-html body #hallScreen *::after {
-  border-top: none !important;
-  border-left: none !important;
-}
-html body #hallScreen #hallQuestionView #hallAnsweredGrid {
-  height: 55vh !important;
-  min-height: 55vh !important;
-  max-height: 55vh !important;
-}
-html body #hallScreen {
-  padding: 28px 36px 36px 36px !important;
-}
-
-/* Убираем обрезанные желтые линии по краям экрана у внешних оберток #hallScreen */
-html body #hallScreen,
-html body #hallScreen > div,
-html body #hallScreen .container {
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-html body #hallScreen::before,
-html body #hallScreen::after,
-html body #hallScreen > div::before,
-html body #hallScreen > div::after {
-  display: none !important;
-  content: none !important;
-}
-html body #hallScreen #hallQuestionView #hallAnsweredGrid {
-  height: 52vh !important;
-  min-height: 52vh !important;
-  max-height: 52vh !important;
-}
-
 /* ==========================================================================
    ФИНАЛЬНАЯ ПОЛИРОВКА: ЗАПРЕТ ВНЕШНЕГО СКРОЛЛА + ИДЕАЛЬНЫЕ ПРОПОРЦИИ КАРТОЧЕК
    ========================================================================== */
@@ -506,4 +297,331 @@ html body #hallScreen #hallWinnersList > * {
     min-height: 54vh !important;
     max-height: 54vh !important;
   }
+}
+
+/* Умный перенос длинных названий в 2 строки без обрезки многоточием */
+html body #hallScreen #hallPlayersGrid .player-chip,
+html body #hallScreen #hallPlayersGrid > div,
+html body #hallScreen #hallAnsweredGrid > *,
+html body #hallScreen #hallWinnersList > * {
+  height: auto !important;
+  min-height: 94px !important;
+  padding: 16px 28px !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: break-word !important;
+  text-wrap: balance !important;
+  text-align: center !important;
+  line-height: 1.22 !important;
+}
+@media (orientation: landscape) {
+  html body #hallScreen #hallPlayersGrid .player-chip,
+  html body #hallScreen #hallPlayersGrid > div,
+  html body #hallScreen #hallAnsweredGrid > *,
+  html body #hallScreen #hallWinnersList > * {
+    min-height: 74px !important;
+    padding: 12px 24px !important;
+  }
+}
+
+/* Растягиваем список и плашки строго на 100% ширины рамки (1 столбец во всю ширину) */
+html body #hallScreen #hallLobbyView #hallPlayersGrid,
+html body #hallScreen #hallQuestionView #hallAnsweredGrid,
+html body #hallScreen #hallWinnersView #hallWinnersList {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+html body #hallScreen #hallPlayersGrid > *,
+html body #hallScreen #hallPlayersGrid .player-chip,
+html body #hallScreen #hallAnsweredGrid > *,
+html body #hallScreen #hallWinnersList > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* Убираем вылезающую тень за рамку списка и даем симметричные внутренние отступы */
+html body #hallScreen #hallPlayersGrid .player-chip,
+html body #hallScreen #hallPlayersGrid > div,
+html body #hallScreen #hallAnsweredGrid > *,
+html body #hallScreen #hallWinnersList > * {
+  box-shadow: inset 0 1px 0 rgba(247, 220, 148, 0.25) !important;
+  margin: 0 !important;
+}
+html body #hallScreen #hallLobbyView #hallPlayersGrid {
+  padding: 16px !important;
+  overflow: hidden auto !important;
+}
+
+/* Идеальный баланс 3 зон на 1080x1920: Герои + Таланты + Видимая рамка "УЖЕ ДАЛИ ОТВЕТ:" */
+@media (orientation: portrait) {
+  html body #hallScreen {
+    padding: 18px 28px 24px 28px !important;
+  }
+  html body #hallScreen #hallCardsGrid:not(.hidden) {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  html body #hallScreen #hallCardsGrid img {
+    height: 205px !important;
+    max-height: 205px !important;
+  }
+  html body #hallScreen #hallCardsGrid .card > div:last-child,
+  html body #hallScreen #hallCardsGrid .card span {
+    font-size: 28px !important;
+    padding: 8px 12px !important;
+  }
+  html body #hallScreen #hallRolesPreview:not(.hidden) {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  html body #hallScreen #hallRolesPreview .talent-pill,
+  html body #hallScreen #hallRolesPreview > div {
+    min-height: 74px !important;
+    padding: 10px 16px !important;
+    font-size: 28px !important;
+  }
+  html body #hallScreen #hallQuestionView #hallAnsweredGrid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 235px !important;
+    min-height: 235px !important;
+    max-height: 235px !important;
+    overflow-y: auto !important;
+    gap: 10px !important;
+    padding: 14px 18px !important;
+    margin-top: 8px !important;
+    border-radius: 18px !important;
+    border: 2px solid var(--ruma-gold-border) !important;
+    background: rgba(4, 17, 13, 0.92) !important;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65) !important;
+    box-sizing: border-box !important;
+  }
+  html body #hallScreen #hallQuestionView #hallAnsweredGrid > * {
+    min-height: 62px !important;
+    padding: 10px 20px !important;
+    font-size: 32px !important;
+  }
+}
+
+/* Идеальные одинаковые карточки героев без рамок, зазоров и обрезки лиц */
+html body #hallScreen #hallCardsGrid .card,
+html body #hallScreen #hallCardsGrid > div {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html body #hallScreen #hallCardsGrid .card > div:first-child,
+html body #hallScreen #hallCardsGrid > div > div:first-child {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 225px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: block !important;
+}
+html body #hallScreen #hallCardsGrid img {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 225px !important;
+  max-height: 225px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  transform: scale(1.06) !important;
+  display: block !important;
+}
+html body #hallScreen #hallCardsGrid .card > div:last-child,
+html body #hallScreen #hallCardsGrid > div > div:last-child {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Убираем зазоры внутри карточек: все 4 фото ложатся вплотную к золотой рамке */
+html body #hallScreen #hallCardsGrid .card,
+html body #hallScreen #hallCardsGrid > div {
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+html body #hallScreen #hallCardsGrid .card > div:not(:last-child),
+html body #hallScreen #hallCardsGrid > div > div:not(:last-child) {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+html body #hallScreen #hallCardsGrid img {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  object-position: center 18% !important;
+  transform: scale(1.04) !important;
+  display: block !important;
+}
+
+/* Увеличиваем арт у Гейши, Козы и Монаха (scale 1.36), чтобы обрезать вшитые черные поля по бокам */
+html body #hallScreen #hallCardsGrid img {
+  transform: scale(1.36) !important;
+  transform-origin: center 22% !important;
+}
+
+/* Адаптация экрана игрока (#playerScreen) для смартфонов: все помещается в 1 экран без скролла */
+@media (max-width: 768px) {
+  html body #playerScreen {
+    padding: 10px 12px 14px 12px !important;
+  }
+  html body #playerScreen .container {
+    padding: 12px !important;
+  }
+  /* 1. Сетка 4 героев на телефоне: компактная и с фото во всю ширину карточки */
+  html body #playerScreen [class*="grid"],
+  html body #playerScreen #playerCardsGrid {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  html body #playerScreen .card,
+  html body #playerScreen [class*="card"] {
+    padding: 6px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+  html body #playerScreen .card img,
+  html body #playerScreen [class*="card"] img {
+    width: 100% !important;
+    height: 112px !important;
+    max-height: 112px !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    transform: scale(1.36) !important;
+    transform-origin: center 22% !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  /* Имя героя на телефоне */
+  html body #playerScreen .card > div:nth-child(2),
+  html body #playerScreen [class*="card"] > div:nth-child(2) {
+    font-size: 16px !important;
+    padding: 4px 0 !important;
+    margin: 2px 0 !important;
+  }
+  /* Кнопка "Нажмите и выберите" внутри карточки героя */
+  html body #playerScreen .card button,
+  html body #playerScreen [class*="card"] button,
+  html body #playerScreen [class*="slot"],
+  html body #playerScreen [class*="select"] {
+    min-height: 36px !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+    line-height: 1.15 !important;
+    border-radius: 8px !important;
+  }
+  /* Компактная подсказка в 2 строки */
+  html body #playerScreen p {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    margin: 6px 0 8px 0 !important;
+  }
+  /* 4 кнопки талантов внизу: помещаются целиком над клавиатурой/панелью браузера */
+  html body #playerScreen .talent-pill,
+  html body #playerScreen [class*="talent"] {
+    min-height: 52px !important;
+    padding: 8px 10px !important;
+    font-size: 15px !important;
+    line-height: 1.18 !important;
+    border-radius: 12px !important;
+  }
+}
+
+/* Ручной скролл без автопрокрутки и стабильный экран победителей без мелькания */
+html body #hallScreen #hallPlayersGrid,
+html body #hallScreen #hallAnsweredGrid,
+html body #hallScreen #hallWinnersList {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scroll-behavior: smooth !important;
+}
+html body #hallScreen #hallWinnersView,
+html body #hallScreen #hallWinnersView * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Переработанный экран победителей (#hallWinnersList): сбалансированная высота, без черных пустот и двойных рамок */
+html body #hallScreen #hallWinnersView {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: 100% !important;
+  height: 58vh !important;
+  min-height: 58vh !important;
+  max-height: 62vh !important;
+  padding: 24px !important;
+  margin-top: 18px !important;
+  border-radius: 20px !important;
+  border: 1.5px solid var(--ruma-gold-border) !important;
+  background: rgba(4, 17, 13, 0.92) !important;
+  box-sizing: border-box !important;
+}
+/* Пустое состояние ("Ответов пока нет"): убираем внутреннюю рамку и ставим крупный текст строго по центру */
+html body #hallScreen #hallWinnersView #hallWinnersList:has(:only-child) {
+  justify-content: center !important;
+  align-items: center !important;
+  height: 42vh !important;
+  min-height: 42vh !important;
+  max-height: 42vh !important;
+  background: var(--ruma-card-glass) !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > *:only-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 16px !important;
+  width: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 20px !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > *:only-child > *:first-child {
+  font-size: clamp(36px, 4.2vmin, 48px) !important;
+  font-weight: 800 !important;
+  color: var(--ruma-gold-bright) !important;
+  line-height: 1.2 !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > *:only-child > *:last-child {
+  font-size: clamp(26px, 3.2vmin, 34px) !important;
+  font-weight: 600 !important;
+  color: rgba(250, 245, 232, 0.85) !important;
+  line-height: 1.35 !important;
 }

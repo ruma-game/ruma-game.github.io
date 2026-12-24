@@ -32,9 +32,9 @@
           }
         };
     </script>
-    <link rel="stylesheet" href="style.css?v=75" />
-    <link rel="stylesheet" href="style.css?v=75" />
-    <link rel="stylesheet" href="tv.css?v=75" />
+    <link rel="stylesheet" href="style.css?v=93" />
+    <link rel="stylesheet" href="style.css?v=93" />
+    <link rel="stylesheet" href="tv.css?v=93" />
   </head>
   <body>
     <div class="center-aura"></div>
@@ -489,7 +489,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=75"></script>
+    <script src="app.js?v=93"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -565,83 +565,38 @@
     >
       ВЕДУЩИЙ ДИЯР ЫРЫСБАЕВ
     </div>
-    <script id="ruma-tv-enforcer">
-      (function () {
-        let userPaused = false,
-          pauseTimer = null;
-        const pauseScroll = () => {
-          userPaused = true;
-          clearTimeout(pauseTimer);
-          pauseTimer = setTimeout(() => {
-            userPaused = false;
-          }, 4500);
-        };
-        window.addEventListener("wheel", pauseScroll, { passive: true });
-        window.addEventListener("touchstart", pauseScroll, { passive: true });
-
-        const state = new WeakMap();
-        setInterval(() => {
-          if (userPaused) return;
-          document
-            .querySelectorAll("#hallAnsweredGrid > *, #hallPlayersGrid > *")
-            .forEach((el) => {
-              if (el.textContent.includes("««"))
-                el.textContent = el.textContent
-                  .replace(/«+/g, "«")
-                  .replace(/»+/g, "»");
-            });
-          ["hallAnsweredGrid", "hallPlayersGrid", "hallWinnersList"].forEach(
-            (id) => {
-              const list = document.getElementById(id);
-              if (!list || list.offsetParent === null) return;
-              const max =
-                Math.ceil(list.scrollHeight) - Math.floor(list.clientHeight);
-              if (max <= 4) return;
-
-              let st = state.get(list) || { pause: 45, reset: false };
-              if (st.pause > 0) {
-                st.pause--;
-                state.set(list, st);
-                return;
-              }
-              if (st.reset) {
-                list.scrollTop = 0;
-                st.reset = false;
-                st.pause = 45;
-                state.set(list, st);
-                return;
-              }
-
-              list.scrollTop += 3;
-              if (list.scrollTop >= max - 2) {
-                list.scrollTop = max;
-                st.reset = true;
-                st.pause = 55;
-              }
-              state.set(list, st);
-            },
-          );
-        }, 25);
-      })();
-    </script>
-  <script id="ruma-font-fix">
+    <script id="ruma-font-fix">
 setInterval(function() {
-  var sz = window.innerHeight > window.innerWidth ? "48px" : "34px";
-  var items = document.querySelectorAll("#hallPlayersGrid > *, #hallPlayersGrid .player-chip, #hallAnsweredGrid > *, #hallWinnersList > *");
+  var isPort = window.innerHeight > window.innerWidth;
+  var items = document.querySelectorAll("#hallPlayersGrid > *, #hallPlayersGrid .player-chip, #hallAnsweredGrid > *");
   for (var i = 0; i < items.length; i++) {
     var el = items[i];
     if (el.textContent.indexOf("««") !== -1) {
       el.textContent = el.textContent.replace(/«+/g, "«").replace(/»+/g, "»");
     }
+    var len = el.textContent.trim().length;
+    var sz = isPort ? (len > 30 ? "32px" : (len > 20 ? "38px" : "46px")) : (len > 30 ? "25px" : (len > 20 ? "29px" : "34px"));
+    if (el.dataset.rumaSz === sz) continue;
+    el.dataset.rumaSz = sz;
     el.style.setProperty("font-size", sz, "important");
     el.style.setProperty("font-weight", "800", "important");
+    el.style.setProperty("line-height", "1.22", "important");
+    el.style.setProperty("white-space", "normal", "important");
+    el.style.setProperty("text-overflow", "clip", "important");
+    el.style.setProperty("overflow", "visible", "important");
+    el.style.setProperty("height", "auto", "important");
+    el.style.setProperty("text-align", "center", "important");
     var children = el.querySelectorAll("*");
     for (var j = 0; j < children.length; j++) {
       children[j].style.setProperty("font-size", sz, "important");
       children[j].style.setProperty("font-weight", "800", "important");
+      children[j].style.setProperty("line-height", "1.22", "important");
+      children[j].style.setProperty("white-space", "normal", "important");
+      children[j].style.setProperty("text-overflow", "clip", "important");
+      children[j].style.setProperty("overflow", "visible", "important");
     }
   }
-}, 300);
+}, 400);
 </script>
 </body>
 </html>
