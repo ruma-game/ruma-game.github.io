@@ -827,3 +827,41 @@ html body #hallScreen #hallQuestionView #hallAnsweredGrid > * * {
   font-weight: inherit !important;
   line-height: inherit !important;
 }
+
+/* Принудительный портретный макет, повернутый на -90deg (как на фото ТВ на стене) */
+html body #hallScreen:not(.hidden) {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 100vh !important;
+  height: 100vw !important;
+  max-width: 100vh !important;
+  max-height: 100vw !important;
+  transform: translate(-50%, -50%) rotate(-90deg) !important;
+  transform-origin: center center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 20px 32px 24px 32px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+/* Принудительно включаем вертикальную 1-колоночную структуру внутри повернутого экрана */
+html body #hallScreen #hallLobbyView:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 14px !important;
+}
+html body #hallScreen #hallLobbyView #hallPlayersGrid {
+  height: 35vw !important;
+  min-height: 35vw !important;
+  max-height: 35vw !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList {
+  height: 44vw !important;
+  min-height: 44vw !important;
+  max-height: 44vw !important;
+}
