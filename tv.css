@@ -1033,3 +1033,45 @@ html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(n+4),
 html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(n+4) * {
   font-size: clamp(28px, 3.4vmin, 38px) !important;
 }
+
+/* Точное распределение 3 колонок в рейтинге: [есто] [апитан + оманда на всю ширину] [чки] */
+html body #hallScreen #hallWinnersView #hallWinnersList > * {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  padding: 16px 26px !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > * > *:first-child {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 52px !important;
+  text-align: center !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > * > *:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > * > *:last-child {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  text-align: right !important;
+}
+/* азмер шрифта: крупный для 1-3 мест и комфортный в 1-2 строки для 4+ мест */
+html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3),
+html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) * {
+  font-size: clamp(32px, 3.8vmin, 44px) !important;
+  line-height: 1.2 !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(n+4),
+html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(n+4) * {
+  font-size: clamp(26px, 3.1vmin, 34px) !important;
+  line-height: 1.22 !important;
+}
