@@ -648,7 +648,6 @@ html body #hallScreen #hallWinnersView #hallWinnersList > * * {
     max-height: none !important;
   }
   html body #playerScreen,
-  html body #playerScreen > div,
   html body .container:not(#hallScreen) {
     position: static !important;
     display: flex !important;
@@ -678,4 +677,12 @@ html body #hallScreen #hallWinnersView #hallWinnersList > * * {
     transform: scale(1.36) !important;
     transform-origin: center 22% !important;
   }
+}
+
+/* Железное скрытие неактивных шагов на телефоне и десктопе */
+html body .hidden,
+html body #playerScreen .hidden,
+html body #adminScreen.hidden,
+html body #hallScreen.hidden {
+  display: none !important;
 }
