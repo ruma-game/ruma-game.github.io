@@ -235,11 +235,10 @@ html, body {
   max-height: 100vh !important;
 }
 
-/* 2. Полировка карточек в лобби, табло ответов и финале победителей */
+/* Карточки участников в лобби и списке ответивших. */
 html body #hallScreen #hallPlayersGrid .player-chip,
 html body #hallScreen #hallPlayersGrid > div,
-html body #hallScreen #hallAnsweredGrid > *,
-html body #hallScreen #hallWinnersList > * {
+html body #hallScreen #hallAnsweredGrid > * {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -261,8 +260,7 @@ html body #hallScreen #hallWinnersList > * {
 @media (orientation: portrait) {
   html body #hallScreen #hallPlayersGrid .player-chip,
   html body #hallScreen #hallPlayersGrid > div,
-  html body #hallScreen #hallAnsweredGrid > *,
-  html body #hallScreen #hallWinnersList > * {
+  html body #hallScreen #hallAnsweredGrid > * {
     height: 94px !important;
     min-height: 94px !important;
   }
@@ -282,8 +280,7 @@ html body #hallScreen #hallWinnersList > * {
 @media (orientation: landscape) {
   html body #hallScreen #hallPlayersGrid .player-chip,
   html body #hallScreen #hallPlayersGrid > div,
-  html body #hallScreen #hallAnsweredGrid > *,
-  html body #hallScreen #hallWinnersList > * {
+  html body #hallScreen #hallAnsweredGrid > * {
     height: 74px !important;
     min-height: 74px !important;
   }
@@ -302,8 +299,7 @@ html body #hallScreen #hallWinnersList > * {
 /* Умный перенос длинных названий в 2 строки без обрезки многоточием */
 html body #hallScreen #hallPlayersGrid .player-chip,
 html body #hallScreen #hallPlayersGrid > div,
-html body #hallScreen #hallAnsweredGrid > *,
-html body #hallScreen #hallWinnersList > * {
+html body #hallScreen #hallAnsweredGrid > * {
   height: auto !important;
   min-height: 94px !important;
   padding: 16px 28px !important;
@@ -318,8 +314,7 @@ html body #hallScreen #hallWinnersList > * {
 @media (orientation: landscape) {
   html body #hallScreen #hallPlayersGrid .player-chip,
   html body #hallScreen #hallPlayersGrid > div,
-  html body #hallScreen #hallAnsweredGrid > *,
-  html body #hallScreen #hallWinnersList > * {
+  html body #hallScreen #hallAnsweredGrid > * {
     min-height: 74px !important;
     padding: 12px 24px !important;
   }
@@ -327,8 +322,7 @@ html body #hallScreen #hallWinnersList > * {
 
 /* Растягиваем список и плашки строго на 100% ширины рамки (1 столбец во всю ширину) */
 html body #hallScreen #hallLobbyView #hallPlayersGrid,
-html body #hallScreen #hallQuestionView #hallAnsweredGrid,
-html body #hallScreen #hallWinnersView #hallWinnersList {
+html body #hallScreen #hallQuestionView #hallAnsweredGrid {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -336,8 +330,7 @@ html body #hallScreen #hallWinnersView #hallWinnersList {
 }
 html body #hallScreen #hallPlayersGrid > *,
 html body #hallScreen #hallPlayersGrid .player-chip,
-html body #hallScreen #hallAnsweredGrid > *,
-html body #hallScreen #hallWinnersList > * {
+html body #hallScreen #hallAnsweredGrid > * {
   width: 100% !important;
   max-width: 100% !important;
   align-self: stretch !important;
@@ -347,8 +340,7 @@ html body #hallScreen #hallWinnersList > * {
 /* Убираем вылезающую тень за рамку списка и даем симметричные внутренние отступы */
 html body #hallScreen #hallPlayersGrid .player-chip,
 html body #hallScreen #hallPlayersGrid > div,
-html body #hallScreen #hallAnsweredGrid > *,
-html body #hallScreen #hallWinnersList > * {
+html body #hallScreen #hallAnsweredGrid > * {
   box-shadow: inset 0 1px 0 rgba(247, 220, 148, 0.25) !important;
   margin: 0 !important;
 }
@@ -483,54 +475,6 @@ html body #hallScreen #hallCardsGrid img {
 html body #hallScreen #hallCardsGrid img {
   transform: scale(1.36) !important;
   transform-origin: center 22% !important;
-}
-
-/* Экран победителей (#hallWinnersList): строгий табличный список на 10+ команд сверху вниз */
-html body #hallScreen #hallWinnersView:not(.hidden) {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  width: 100% !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  align-items: stretch !important;
-  gap: 12px !important;
-  width: 100% !important;
-  height: 64vh !important;
-  min-height: 64vh !important;
-  max-height: 64vh !important;
-  overflow-y: auto !important;
-  padding: 18px !important;
-  margin-top: 14px !important;
-  border-radius: 18px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: rgba(4, 17, 13, 0.92) !important;
-  box-sizing: border-box !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > * {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex: 0 0 auto !important;
-  width: 100% !important;
-  min-height: 76px !important;
-  padding: 14px 24px !important;
-  font-size: clamp(26px, 3vmin, 34px) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  color: var(--ruma-ivory) !important;
-  border-radius: 14px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: var(--ruma-card-glass) !important;
-  box-sizing: border-box !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > * * {
-  font-size: clamp(26px, 3vmin, 34px) !important;
-  font-weight: 800 !important;
 }
 
 /* ==========================================================================
@@ -687,16 +631,6 @@ html body #hallScreen.hidden {
   display: none !important;
 }
 
-/* Ровные отступы внутри строки победителей и удаление серого уголка слева сверху */
-html body #hallScreen #hallWinnersView #hallWinnersList > * {
-  gap: 14px !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > * > * {
-  margin: 0 4px !important;
-  white-space: nowrap !important;
-}
 html body #hallScreen *::before,
 html body #hallScreen *::after {
   border: none !important;
@@ -719,18 +653,10 @@ html body #hallScreen *::after {
   }
 }
 
-/* Стабилизация победителей и удаление уголков .corner на экране зала */
+/* Угловой орнамент экрана зала. */
 html body #hallScreen [class*="corner"] {
   display: none !important;
 }
-html body #hallScreen #hallWinnersView,
-html body #hallScreen #hallWinnersList,
-html body #hallScreen #hallWinnersList > * {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
-}
-
 /* истые CSS-шрифты для списков без JS-перерисовок и скачков */
 @media (orientation: portrait) {
   html body #hallScreen #hallPlayersGrid > *,
@@ -749,29 +675,6 @@ html body #hallScreen #hallWinnersList > * {
     font-weight: 800 !important;
     line-height: 1.22 !important;
   }
-}
-
-/* Строгий премиальный пьедестал без эмодзи (золото / серебро / бронза) */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:first-child {
-  background: linear-gradient(135deg, rgba(245, 200, 75, 0.22) 0%, rgba(16, 56, 41, 0.96) 48%, rgba(6, 24, 18, 0.99) 100%) !important;
-  border: 2px solid #f7dc94 !important;
-  border-left: 8px solid #f7dc94 !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 26px rgba(245, 200, 75, 0.28), inset 0 1px 0 rgba(255, 244, 200, 0.5) !important;
-  padding: 20px 28px !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:first-child > *:last-child {
-  color: #f7dc94 !important;
-  text-shadow: 0 2px 12px rgba(245, 200, 75, 0.35) !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(2) {
-  border: 1.5px solid rgba(226, 232, 240, 0.65) !important;
-  border-left: 6px solid rgba(226, 232, 240, 0.85) !important;
-  background: linear-gradient(135deg, rgba(203, 213, 225, 0.14) 0%, rgba(15, 52, 38, 0.96) 50%, rgba(6, 24, 18, 0.99) 100%) !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(3) {
-  border: 1.5px solid rgba(217, 119, 6, 0.65) !important;
-  border-left: 6px solid rgba(217, 119, 6, 0.85) !important;
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.14) 0%, rgba(15, 52, 38, 0.96) 50%, rgba(6, 24, 18, 0.99) 100%) !important;
 }
 
 /* Максимальный приоритет для размера и центровки плашек игроков на портрете и ландшафте */
@@ -818,67 +721,18 @@ html body #hallScreen:not(.hidden) {
   box-sizing: border-box !important;
 }
 html body #hallScreen #hallLobbyView:not(.hidden),
-html body #hallScreen #hallQuestionView:not(.hidden),
-html body #hallScreen #hallWinnersView:not(.hidden) {
+html body #hallScreen #hallQuestionView:not(.hidden) {
   flex: 1 1 auto !important;
   min-height: 0 !important;
   width: 100% !important;
   overflow: hidden !important;
 }
-html body #hallScreen #hallLobbyView #hallPlayersGrid,
-html body #hallScreen #hallWinnersView #hallWinnersList {
+html body #hallScreen #hallLobbyView #hallPlayersGrid {
   flex: 1 1 auto !important;
   min-height: 0 !important;
   height: auto !important;
   max-height: 100% !important;
   overflow-y: auto !important;
-}
-
-/* елезобетонный адаптивный размер QR-кода для любого разрешения (не слетает при ресайзе) */
-html body #hallScreen #hallLobbyView [id*="qr" i],
-html body #hallScreen #hallLobbyView [class*="qr" i],
-html body #hallScreen #hallLobbyView *:has(> img[src*="qr" i]),
-html body #hallScreen #hallLobbyView *:has(> canvas) {
-  width: auto !important;
-  height: auto !important;
-  max-width: none !important;
-  max-height: none !important;
-  flex-shrink: 0 !important;
-}
-html body #hallScreen #hallLobbyView img[src*="qr" i],
-html body #hallScreen #hallLobbyView canvas,
-html body #hallScreen #hallLobbyView [id*="qr" i] img,
-html body #hallScreen #hallLobbyView [class*="qr" i] img {
-  width: clamp(260px, 28vmin, 420px) !important;
-  height: clamp(260px, 28vmin, 420px) !important;
-  min-width: clamp(260px, 28vmin, 420px) !important;
-  min-height: clamp(260px, 28vmin, 420px) !important;
-  max-width: none !important;
-  max-height: none !important;
-  aspect-ratio: 1 / 1 !important;
-  padding: 16px !important;
-  border-radius: 18px !important;
-  box-sizing: border-box !important;
-}
-
-/* Крупный шрифт капитана и команды в победителях для чтения из зала */
-html body #hallScreen #hallWinnersView #hallWinnersList > * {
-  font-size: clamp(48px, 6.2vmin, 72px) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  padding: 24px 36px !important;
-  gap: 22px !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > * * {
-  font-size: clamp(48px, 6.2vmin, 72px) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList [class*="rank"],
-html body #hallScreen #hallWinnersView #hallWinnersList [class*="place"],
-html body #hallScreen #hallWinnersView #hallWinnersList > * > *:first-child {
-  min-width: 56px !important;
-  min-height: 56px !important;
 }
 
 /* Список ответивших (#hallAnsweredGrid) — рамка и скролл точь-в-точь как в лобби (#hallPlayersGrid) */
@@ -948,311 +802,245 @@ html body #hallScreen #hallQuestionView #hallAnsweredGrid::-webkit-scrollbar-thu
   border-radius: 999px !important;
 }
 
-/* Скролл для рейтинга победителей (#hallWinnersList) — точь-в-точь как в ожидании и ответах */
-html body #hallScreen #hallWinnersView #hallWinnersList {
+/* Рейтинг. Шапка остаётся сверху, прокручивается один список всех мест. */
+html body #hallScreen #hallWinnersView.hidden {
+  display: none !important;
+}
+html body #hallScreen #hallWinnersView:not(.hidden) {
   display: flex !important;
   flex-direction: column !important;
-  flex-wrap: nowrap !important;
   align-items: stretch !important;
-  gap: 14px !important;
+  justify-content: flex-start !important;
+  flex: 1 1 auto !important;
   width: 100% !important;
-  height: 64vh !important;
-  min-height: 64vh !important;
-  max-height: 64vh !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  padding: 18px !important;
-  border-radius: 18px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: rgba(4, 17, 13, 0.9) !important;
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6) !important;
-  pointer-events: auto !important;
-  overscroll-behavior: contain !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  gap: 0 !important;
   box-sizing: border-box !important;
+  overflow: hidden !important;
 }
-@media (orientation: landscape) {
-  html body #hallScreen #hallWinnersView #hallWinnersList {
-    height: 56vh !important;
-    min-height: 56vh !important;
-    max-height: 56vh !important;
-  }
+html body #hallScreen #hallWinnersView > h2 {
+  flex: none !important;
+  width: 100% !important;
+  margin: 0 0 clamp(12px, 2vmin, 32px) !important;
+  font-size: clamp(18px, 4.1vmin, 74px) !important;
+  letter-spacing: .06em !important;
+  text-align: center !important;
+  line-height: 1.18 !important;
 }
-html body #hallScreen #hallWinnersView #hallWinnersList > * {
-  flex: 0 0 auto !important;
+html body #hallScreen #hallWinnersView #hallWinnersList {
+  --list-gap: clamp(7px, 1.2vmin, 24px);
+  display: flex !important;
+  flex-flow: column nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: var(--list-gap) !important;
+  container-type: inline-size;
   width: 100% !important;
   max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 62vh !important;
+  margin: 0 auto !important;
+  padding: var(--list-gap) !important;
   box-sizing: border-box !important;
+  border: 1px solid rgba(229,190,107,.48) !important;
+  border-radius: calc(1.6 * var(--list-gap)) !important;
+  background: rgba(3,19,15,.84) !important;
+  box-shadow: none !important;
+  overflow: hidden auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-color: #bca064 #061b14;
+  scrollbar-width: thin !important;
+  pointer-events: auto !important;
+  touch-action: auto !important;
+  -webkit-overflow-scrolling: touch;
+  font-variant-numeric: tabular-nums;
 }
-/* Тонкий золотой скроллбар справа как в окне ожидания */
 html body #hallScreen #hallWinnersView #hallWinnersList::-webkit-scrollbar {
-  width: 8px !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList::-webkit-scrollbar-track {
-  background: rgba(2, 8, 6, 0.5) !important;
-  border-radius: 999px !important;
+  display: block !important;
+  width: 9px !important;
 }
 html body #hallScreen #hallWinnersView #hallWinnersList::-webkit-scrollbar-thumb {
-  background: rgba(229, 190, 107, 0.7) !important;
-  border-radius: 999px !important;
+  border-radius: 12px;
+  background: #bca064;
+}
+@supports selector(:has(*)) {
+  html body #hallScreen:not(.hidden):has(#hallWinnersView:not(.hidden)) {
+    zoom: 1 !important;
+    padding: 1.5vh 3.5vw 2vh !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+  }
+  html body #hallScreen > div:has(> #hallWinnersView:not(.hidden)) {
+    display: flex !important;
+    flex-flow: column nowrap !important;
+    align-items: stretch !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body #hallScreen:has(#hallWinnersView:not(.hidden)) .brand-header {
+    zoom: 1 !important;
+    flex: none !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  html body #hallScreen:has(#hallWinnersView:not(.hidden)) .custom-logo {
+    display: block !important;
+    height: min(17.5vw, 11.5vh) !important;
+    max-height: none !important;
+    width: auto !important;
+    margin: 0 auto 1vmin !important;
+  }
+  html body #hallScreen:has(#hallWinnersView:not(.hidden)) .event-title {
+    margin: 0 !important;
+    font-size: clamp(16px, 3.35vmin, 64px) !important;
+  }
+  html body #hallScreen:has(#hallWinnersView:not(.hidden)) .brand-header + .gold-line {
+    flex: none !important;
+    margin: 1.9vmin auto !important;
+    width: 100% !important;
+  }
+  html body #hallScreen #hallWinnersView #hallWinnersList {
+    flex: 1 1 0 !important;
+    max-height: none !important;
+  }
 }
 
-/* Фикс сжатия с 4 места: нормальный перенос по словам и баланс колонок */
-html body #hallScreen #hallWinnersView #hallWinnersList > * {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 20px !important;
-  padding: 16px 26px !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > * > * {
-  white-space: normal !important;
-  word-break: normal !important;
-  overflow-wrap: break-word !important;
+/* Места с четвёртого приходят в отдельной обёртке. У неё нет собственной
+   карточки или прокрутки. Номера, названия и время оформляются внутри строки. */
+html body #hallScreen #hallWinnersView #hallWinnersList > .winners-rest-grid,
+html body #hallScreen #hallWinnersView #hallWinnersList > #autoScrollWinners {
+  display: contents !important;
+  overflow: visible !important;
+  max-height: none !important;
+  padding: 0 !important;
   margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
 }
-/* Левая часть (место + капитан + команда) занимает всю доступную ширину без сжатия */
-html body #hallScreen #hallWinnersView #hallWinnersList > * > *:not(:last-child) {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  text-align: left !important;
-}
-/* Правая часть (баллы и время) держится в 1 строку и не давит на название */
-html body #hallScreen #hallWinnersView #hallWinnersList > * > *:last-child {
+html body #hallScreen #hallWinnersView #hallWinnersList .winner-row {
+  --medal: #d7c08d;
+  --disc: #173a30;
+  --ink: #f9e9bd;
+  --edge: rgba(229,190,107,.36);
+  --tint: #0e3027;
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
   flex: 0 0 auto !important;
-  white-space: nowrap !important;
-  text-align: right !important;
-}
-/* Крупный шрифт для 1-3 мест и сбалансированный для 4+ мест */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3),
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) * {
-  font-size: clamp(34px, 4.2vmin, 48px) !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(n+4),
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(n+4) * {
-  font-size: clamp(28px, 3.4vmin, 38px) !important;
-}
-
-/* Жесткий вертикальный столбец для контейнера 4+ мест (#hallWinnersList > *:nth-child(4)) */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4),
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  gap: 12px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-}
-/* Каждая карточка 4, 5, 6... места внутри этого контейнера */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-height: 74px !important;
-  padding: 14px 24px !important;
-  border-radius: 14px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: var(--ruma-card-glass) !important;
-  font-size: clamp(24px, 2.8vmin, 32px) !important;
-  line-height: 1.22 !important;
-  box-sizing: border-box !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > * *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * * {
-  font-size: clamp(24px, 2.8vmin, 32px) !important;
-  line-height: 1.22 !important;
-  white-space: normal !important;
-  word-break: normal !important;
-}
-/* Защита от выезда 2-го места за правый край */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3),
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) * {
-  font-size: clamp(26px, 3vmin, 36px) !important;
-  white-space: normal !important;
-  word-break: normal !important;
-}
-
-/* Жесткий вертикальный столбец для контейнера 4+ мест (#hallWinnersList > *:nth-child(4)) */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4),
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  gap: 12px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-}
-/* Каждая карточка 4, 5, 6... места внутри этого контейнера */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-height: 74px !important;
-  padding: 14px 24px !important;
-  border-radius: 14px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: var(--ruma-card-glass) !important;
-  font-size: clamp(24px, 2.8vmin, 32px) !important;
-  line-height: 1.22 !important;
-  box-sizing: border-box !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > * *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * * {
-  font-size: clamp(24px, 2.8vmin, 32px) !important;
-  line-height: 1.22 !important;
-  white-space: normal !important;
-  word-break: normal !important;
-}
-/* Защита от выезда 2-го места за правый край */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3),
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) * {
-  font-size: clamp(26px, 3vmin, 36px) !important;
-  white-space: normal !important;
-  word-break: normal !important;
-}
-
-/* деальный единый вид строк победителей (1-3 и 4+): без внутренних рамок и переноса счета */
-html body #hallScreen #hallWinnersView #hallWinnersList {
-  overflow-x: hidden !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4),
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  gap: 12px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-}
-/* бщий вид карточки каждого места (и 1-3, и 4+) */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3),
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-height: 76px !important;
-  padding: 14px 24px !important;
-  border-radius: 14px !important;
-  border: 1.5px solid var(--ruma-gold-border) !important;
-  background: var(--ruma-card-glass) !important;
-  box-sizing: border-box !important;
-}
-/* бираем лишние внутренние рамки, фон и отступы у элементов внутри карточек */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) > *,
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > * > *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * > * {
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  min-height: 0 !important;
-}
-/* ружок с местом (1, 2, 3) */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) > *:first-child {
-  flex: 0 0 auto !important;
-  width: 48px !important;
-  height: 48px !important;
-  min-width: 48px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: 50% !important;
-  background: rgba(245, 200, 75, 0.22) !important;
-  border: 1.5px solid var(--ruma-gold-bright) !important;
-}
-/* мя + команда: выравниваем строго влево, переносим только длинные слова */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) > *:nth-child(2),
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > * > *:first-child,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * > *:first-child {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  text-align: left !important;
-  white-space: normal !important;
-  word-break: normal !important;
-  overflow-wrap: break-word !important;
-}
-/* Счет и время справа: строго в одну неразрывную строку (1/4 • 37.6 сек.) */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) > *:last-child,
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > * > *:last-child,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * > *:last-child {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  white-space: nowrap !important;
-  text-align: right !important;
-  color: var(--ruma-gold-bright) !important;
-}
-/* Сбалансированный шрифт */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3),
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) * {
-  font-size: clamp(26px, 2.9vmin, 34px) !important;
-  line-height: 1.22 !important;
-}
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > *,
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(4) > * *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > *,
-html body #hallScreen #hallWinnersView #hallWinnersList > div:has(> * + *) > * * {
-  font-size: clamp(23px, 2.6vmin, 30px) !important;
-  line-height: 1.22 !important;
-}
-
-/* икс 1-3 мест: возвращаем нормальную ширину левому блоку (кружок + имя + команда) */
-html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(-n+3) > *:first-child {
-  flex: 1 1 auto !important;
-  width: auto !important;
-  height: auto !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  display: flex !important;
+  flex-flow: row nowrap !important;
   align-items: center !important;
   justify-content: flex-start !important;
+  gap: .38em !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 2.8em !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: .39em .46em .39em .42em !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--edge) !important;
+  border-left: .14em solid var(--medal) !important;
+  border-radius: .48em !important;
+  background: linear-gradient(105deg, var(--tint), #08241e 60%, #051b16) !important;
+  box-shadow: none !important;
+  color: #faf8f0 !important;
+  font-size: clamp(16px, 5vmin, 108px) !important;
+  font-weight: 800 !important;
+  line-height: 1.16 !important;
   text-align: left !important;
-  gap: 14px !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+@supports (font-size: 1cqi) {
+  html body #hallScreen #hallWinnersView #hallWinnersList .winner-row {
+    font-size: clamp(16px, min(5.7cqi, 6vmin), 120px) !important;
+  }
+}
+#hallScreen #hallWinnersView #hallWinnersList .winner-row.rank-1 {
+  --medal: #f6db8d; --edge: #d6b65c; --disc: #f6db8d; --ink: #12261c; --tint: #38401f;
+}
+#hallScreen #hallWinnersView #hallWinnersList .winner-row.rank-2 {
+  --medal: #d3dee6; --edge: #a4b8bf; --disc: #d3dee6; --ink: #102b24; --tint: #253f3c;
+}
+#hallScreen #hallWinnersView #hallWinnersList .winner-row.rank-3 {
+  --medal: #ebb27b; --edge: #bb8553; --disc: #ebb27b; --ink: #302016; --tint: #393222;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList .winner-row > strong,
+html body #hallScreen #hallWinnersView #hallWinnersList .winner-row > .win-meta {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  font-size: 1em !important;
+  font-weight: 800 !important;
+  line-height: 1.16 !important;
+  color: #faf8f0 !important;
+  text-align: left !important;
   white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList .winner-row > strong {
+  flex: 1 1 0 !important;
+  text-wrap: balance;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList .winner-row > .win-meta {
+  flex: 0 0 auto !important;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  color: #f6dd99 !important;
+  font-size: .76em !important;
+  font-weight: 700 !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList .winner-row .rank-num {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: none !important;
+  width: 2.25em !important;
+  height: 2.25em !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--medal) !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--disc) !important;
+  color: var(--ink) !important;
+  font-size: .74em !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
 }
