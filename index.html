@@ -32,9 +32,9 @@
           }
         };
     </script>
-    <link rel="stylesheet" href="style.css?v=67" />
-    <link rel="stylesheet" href="style.css?v=67" />
-    <link rel="stylesheet" href="tv.css?v=67" />
+    <link rel="stylesheet" href="style.css?v=75" />
+    <link rel="stylesheet" href="style.css?v=75" />
+    <link rel="stylesheet" href="tv.css?v=75" />
   </head>
   <body>
     <div class="center-aura"></div>
@@ -489,7 +489,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=67"></script>
+    <script src="app.js?v=75"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -624,5 +624,24 @@
         }, 25);
       })();
     </script>
-  </body>
+  <script id="ruma-font-fix">
+setInterval(function() {
+  var sz = window.innerHeight > window.innerWidth ? "48px" : "34px";
+  var items = document.querySelectorAll("#hallPlayersGrid > *, #hallPlayersGrid .player-chip, #hallAnsweredGrid > *, #hallWinnersList > *");
+  for (var i = 0; i < items.length; i++) {
+    var el = items[i];
+    if (el.textContent.indexOf("««") !== -1) {
+      el.textContent = el.textContent.replace(/«+/g, "«").replace(/»+/g, "»");
+    }
+    el.style.setProperty("font-size", sz, "important");
+    el.style.setProperty("font-weight", "800", "important");
+    var children = el.querySelectorAll("*");
+    for (var j = 0; j < children.length; j++) {
+      children[j].style.setProperty("font-size", sz, "important");
+      children[j].style.setProperty("font-weight", "800", "important");
+    }
+  }
+}, 300);
+</script>
+</body>
 </html>

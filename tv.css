@@ -433,19 +433,77 @@ html body #hallScreen #hallQuestionView #hallAnsweredGrid {
   max-height: 52vh !important;
 }
 
-/* Финальный штрих лобби: крупный текст в плашке игрока и чистый QR-блок */
-html body #hallScreen #hallLobbyView #hallPlayersGrid > *,
-html body #hallScreen #hallLobbyView .player-chip {
-  font-size: 32px !important;
-  font-weight: 800 !important;
-  line-height: 1.25 !important;
-  height: 76px !important;
-  padding: 0 28px !important;
-  justify-content: center !important;
-  color: var(--ruma-ivory) !important;
+/* ==========================================================================
+   ФИНАЛЬНАЯ ПОЛИРОВКА: ЗАПРЕТ ВНЕШНЕГО СКРОЛЛА + ИДЕАЛЬНЫЕ ПРОПОРЦИИ КАРТОЧЕК
+   ========================================================================== */
+
+/* 1. Монолитный экран без внешнего скролла всей страницы */
+html, body {
+  overflow: hidden !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
 }
-html body #hallScreen #hallLobbyView > div > div {
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
+
+/* 2. Полировка карточек в лобби, табло ответов и финале победителей */
+html body #hallScreen #hallPlayersGrid .player-chip,
+html body #hallScreen #hallPlayersGrid > div,
+html body #hallScreen #hallAnsweredGrid > *,
+html body #hallScreen #hallWinnersList > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  padding: 0 32px !important;
+  border-radius: 16px !important;
+  border: 1.5px solid var(--ruma-gold-border) !important;
+  background: linear-gradient(180deg, rgba(19, 62, 46, 0.94) 0%, rgba(6, 24, 18, 0.98) 100%) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(247, 220, 148, 0.25) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-sizing: border-box !important;
+}
+
+/* Портретный экран (1080x1920): высота плашки 94px под крупный шрифт 48px */
+@media (orientation: portrait) {
+  html body #hallScreen #hallPlayersGrid .player-chip,
+  html body #hallScreen #hallPlayersGrid > div,
+  html body #hallScreen #hallAnsweredGrid > *,
+  html body #hallScreen #hallWinnersList > * {
+    height: 94px !important;
+    min-height: 94px !important;
+  }
+  html body #hallScreen #hallLobbyView #hallPlayersGrid {
+    height: 44vh !important;
+    min-height: 44vh !important;
+    max-height: 44vh !important;
+  }
+  html body #hallScreen #hallQuestionView #hallAnsweredGrid {
+    height: 52vh !important;
+    min-height: 52vh !important;
+    max-height: 52vh !important;
+  }
+}
+
+/* Горизонтальный экран (1920x1080): высота плашки 74px под шрифт 34px */
+@media (orientation: landscape) {
+  html body #hallScreen #hallPlayersGrid .player-chip,
+  html body #hallScreen #hallPlayersGrid > div,
+  html body #hallScreen #hallAnsweredGrid > *,
+  html body #hallScreen #hallWinnersList > * {
+    height: 74px !important;
+    min-height: 74px !important;
+  }
+  html body #hallScreen #hallLobbyView #hallPlayersGrid {
+    height: 52vh !important;
+    min-height: 52vh !important;
+    max-height: 52vh !important;
+  }
+  html body #hallScreen #hallQuestionView #hallAnsweredGrid {
+    height: 54vh !important;
+    min-height: 54vh !important;
+    max-height: 54vh !important;
+  }
 }
