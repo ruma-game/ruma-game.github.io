@@ -432,3 +432,20 @@ html body #hallScreen #hallQuestionView #hallAnsweredGrid {
   min-height: 52vh !important;
   max-height: 52vh !important;
 }
+
+/* Финальный штрих лобби: крупный текст в плашке игрока и чистый QR-блок */
+html body #hallScreen #hallLobbyView #hallPlayersGrid > *,
+html body #hallScreen #hallLobbyView .player-chip {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  height: 76px !important;
+  padding: 0 28px !important;
+  justify-content: center !important;
+  color: var(--ruma-ivory) !important;
+}
+html body #hallScreen #hallLobbyView > div > div {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
