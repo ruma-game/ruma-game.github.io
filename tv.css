@@ -730,3 +730,23 @@ html body #hallScreen #hallWinnersList > * {
   transition: none !important;
   transform: none !important;
 }
+
+/* истые CSS-шрифты для списков без JS-перерисовок и скачков */
+@media (orientation: portrait) {
+  html body #hallScreen #hallPlayersGrid > *,
+  html body #hallScreen #hallPlayersGrid .player-chip,
+  html body #hallScreen #hallAnsweredGrid > * {
+    font-size: 38px !important;
+    font-weight: 800 !important;
+    line-height: 1.22 !important;
+  }
+}
+@media (orientation: landscape) {
+  html body #hallScreen #hallPlayersGrid > *,
+  html body #hallScreen #hallPlayersGrid .player-chip,
+  html body #hallScreen #hallAnsweredGrid > * {
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.22 !important;
+  }
+}
