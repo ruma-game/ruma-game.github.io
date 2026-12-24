@@ -633,3 +633,49 @@ html body #hallScreen #hallWinnersView #hallWinnersList > * * {
     margin-bottom: 12px !important;
   }
 }
+
+/* ЖЕСТКИЙ МОБИЛЬНЫЙ ФИКС (В САМОМ КОНЦЕ ФАЙЛА, ПЕРЕКРЫВАЕТ ВСЁ) */
+@media (max-width: 899px) {
+  html, body {
+    display: block !important;
+    position: static !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+  }
+  html body #playerScreen,
+  html body #playerScreen > div,
+  html body .container:not(#hallScreen) {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+  html body #playerScreen.hidden {
+    display: none !important;
+  }
+  html body #playerScreen {
+    padding: 18px 14px 80px 14px !important;
+  }
+  /* Убираем черные полосы по бокам у фото героев на телефоне */
+  html body #playerScreen .card img,
+  html body #playerScreen [class*="card"] img {
+    width: 100% !important;
+    height: 118px !important;
+    max-height: 118px !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    transform: scale(1.36) !important;
+    transform-origin: center 22% !important;
+  }
+}
