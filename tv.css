@@ -779,3 +779,63 @@ html body #hallScreen #hallWinnersView #hallWinnersList {
   margin-right: 0 !important;
   overflow-x: hidden !important;
 }
+
+/* Строгий премиальный пьедестал без эмодзи (золото / серебро / бронза) */
+html body #hallScreen #hallWinnersView #hallWinnersList > *:first-child {
+  background: linear-gradient(135deg, rgba(245, 200, 75, 0.22) 0%, rgba(16, 56, 41, 0.96) 48%, rgba(6, 24, 18, 0.99) 100%) !important;
+  border: 2px solid #f7dc94 !important;
+  border-left: 8px solid #f7dc94 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 26px rgba(245, 200, 75, 0.28), inset 0 1px 0 rgba(255, 244, 200, 0.5) !important;
+  padding: 20px 28px !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > *:first-child > *:last-child {
+  color: #f7dc94 !important;
+  text-shadow: 0 2px 12px rgba(245, 200, 75, 0.35) !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(2) {
+  border: 1.5px solid rgba(226, 232, 240, 0.65) !important;
+  border-left: 6px solid rgba(226, 232, 240, 0.85) !important;
+  background: linear-gradient(135deg, rgba(203, 213, 225, 0.14) 0%, rgba(15, 52, 38, 0.96) 50%, rgba(6, 24, 18, 0.99) 100%) !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > *:nth-child(3) {
+  border: 1.5px solid rgba(217, 119, 6, 0.65) !important;
+  border-left: 6px solid rgba(217, 119, 6, 0.85) !important;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.14) 0%, rgba(15, 52, 38, 0.96) 50%, rgba(6, 24, 18, 0.99) 100%) !important;
+}
+
+/* Фикс размера и центровки текста внутри плашек игроков (лобби и ответившие) */
+html body #hallScreen #hallPlayersGrid > *,
+html body #hallScreen #hallPlayersGrid .player-chip,
+html body #hallScreen #hallAnsweredGrid > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 86px !important;
+  height: auto !important;
+  padding: 14px 24px !important;
+}
+@media (orientation: portrait) {
+  html body #hallScreen #hallPlayersGrid > *,
+  html body #hallScreen #hallPlayersGrid > * *,
+  html body #hallScreen #hallPlayersGrid .player-chip,
+  html body #hallScreen #hallPlayersGrid .player-chip *,
+  html body #hallScreen #hallAnsweredGrid > *,
+  html body #hallScreen #hallAnsweredGrid > * * {
+    font-size: 38px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+  }
+}
+@media (orientation: landscape) {
+  html body #hallScreen #hallPlayersGrid > *,
+  html body #hallScreen #hallPlayersGrid > * *,
+  html body #hallScreen #hallPlayersGrid .player-chip,
+  html body #hallScreen #hallPlayersGrid .player-chip *,
+  html body #hallScreen #hallAnsweredGrid > *,
+  html body #hallScreen #hallAnsweredGrid > * * {
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+  }
+}
