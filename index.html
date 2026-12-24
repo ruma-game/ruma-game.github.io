@@ -15,8 +15,8 @@
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNDIxMWIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhiODZhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2Y1ZTBhMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="
     />
     <meta name="app-build" content="ruma-build-20261223-233616" />
-    <link rel="stylesheet" href="style.css?v=137" />
-    <link rel="stylesheet" href="tv.css?v=140" />
+    <link rel="stylesheet" href="style.css?v=145" />
+    <link rel="stylesheet" href="tv.css?v=145" />
     <style id="hall-adaptive-v139">
       /* Размеры задаются по видимой ширине и высоте зала после поворота. */
       html#rumaPage body#rumaBody #hallScreen.join-open:not(.hidden) {
@@ -897,7 +897,7 @@
         alignRanks();
       })();
     </script>
-    <script src="app.js?v=137"></script>
+    <script src="app.js?v=145"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -983,7 +983,7 @@ window.addEventListener("DOMContentLoaded", function() {
     Object.defineProperty(el, "innerHTML", {
       set: function(val) {
         var clean = String(val).replace(/«+/g, "«").replace(/»+/g, "»");
-        if (clean === last) return;
+        if (clean !== "" && clean === last) return;
         last = clean;
         desc.set.call(this, clean);
       },
