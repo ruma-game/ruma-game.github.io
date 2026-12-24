@@ -862,3 +862,50 @@ html body #hallScreen #hallWinnersView #hallWinnersList {
   max-height: 100% !important;
   overflow-y: auto !important;
 }
+
+/* елезобетонный адаптивный размер QR-кода для любого разрешения (не слетает при ресайзе) */
+html body #hallScreen #hallLobbyView [id*="qr" i],
+html body #hallScreen #hallLobbyView [class*="qr" i],
+html body #hallScreen #hallLobbyView *:has(> img[src*="qr" i]),
+html body #hallScreen #hallLobbyView *:has(> canvas) {
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex-shrink: 0 !important;
+}
+html body #hallScreen #hallLobbyView img[src*="qr" i],
+html body #hallScreen #hallLobbyView canvas,
+html body #hallScreen #hallLobbyView [id*="qr" i] img,
+html body #hallScreen #hallLobbyView [class*="qr" i] img {
+  width: clamp(260px, 28vmin, 420px) !important;
+  height: clamp(260px, 28vmin, 420px) !important;
+  min-width: clamp(260px, 28vmin, 420px) !important;
+  min-height: clamp(260px, 28vmin, 420px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 16px !important;
+  border-radius: 18px !important;
+  box-sizing: border-box !important;
+}
+
+/* Крупный шрифт капитана и команды в победителях для чтения из зала */
+html body #hallScreen #hallWinnersView #hallWinnersList > * {
+  font-size: clamp(48px, 6.2vmin, 72px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  padding: 24px 36px !important;
+  gap: 22px !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList > * * {
+  font-size: clamp(48px, 6.2vmin, 72px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+html body #hallScreen #hallWinnersView #hallWinnersList [class*="rank"],
+html body #hallScreen #hallWinnersView #hallWinnersList [class*="place"],
+html body #hallScreen #hallWinnersView #hallWinnersList > * > *:first-child {
+  min-width: 56px !important;
+  min-height: 56px !important;
+}
