@@ -718,3 +718,15 @@ html body #hallScreen *::after {
     justify-content: flex-start !important;
   }
 }
+
+/* Стабилизация победителей и удаление уголков .corner на экране зала */
+html body #hallScreen [class*="corner"] {
+  display: none !important;
+}
+html body #hallScreen #hallWinnersView,
+html body #hallScreen #hallWinnersList,
+html body #hallScreen #hallWinnersList > * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}

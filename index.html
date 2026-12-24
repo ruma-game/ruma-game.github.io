@@ -32,9 +32,9 @@
           }
         };
     </script>
-    <link rel="stylesheet" href="style.css?v=104" />
-    <link rel="stylesheet" href="style.css?v=104" />
-    <link rel="stylesheet" href="tv.css?v=104" />
+    <link rel="stylesheet" href="style.css?v=107" />
+    <link rel="stylesheet" href="style.css?v=107" />
+    <link rel="stylesheet" href="tv.css?v=107" />
   </head>
   <body>
     <div class="center-aura"></div>
@@ -489,7 +489,7 @@
         </button>
       </div>
     </div>
-    <script src="app.js?v=104"></script>
+    <script src="app.js?v=107"></script>
     <div
       id="imgModal"
       class="hidden"
@@ -568,33 +568,35 @@
     <script id="ruma-font-fix">
 setInterval(function() {
   var isPort = window.innerHeight > window.innerWidth;
-  var items = document.querySelectorAll("#hallPlayersGrid > *, #hallPlayersGrid .player-chip, #hallAnsweredGrid > *, #hallWinnersList > *");
+  var items = document.querySelectorAll("#hallPlayersGrid > *, #hallPlayersGrid .player-chip, #hallAnsweredGrid > *");
   for (var i = 0; i < items.length; i++) {
     var el = items[i];
-    
     var len = el.textContent.trim().length;
     var sz = isPort ? (len > 30 ? "32px" : (len > 20 ? "38px" : "46px")) : (len > 30 ? "25px" : (len > 20 ? "29px" : "34px"));
-    if (el.dataset.rumaSz === sz) continue;
-    el.dataset.rumaSz = sz;
-    el.style.setProperty("font-size", sz, "important");
-    el.style.setProperty("font-weight", "800", "important");
-    el.style.setProperty("line-height", "1.22", "important");
-    el.style.setProperty("white-space", "normal", "important");
-    el.style.setProperty("text-overflow", "clip", "important");
-    el.style.setProperty("overflow", "visible", "important");
-    el.style.setProperty("height", "auto", "important");
-    el.style.setProperty("text-align", "center", "important");
-    var children = el.querySelectorAll("*");
-    for (var j = 0; j < children.length; j++) {
-      children[j].style.setProperty("font-size", sz, "important");
-      children[j].style.setProperty("font-weight", "800", "important");
-      children[j].style.setProperty("line-height", "1.22", "important");
-      children[j].style.setProperty("white-space", "normal", "important");
-      children[j].style.setProperty("text-overflow", "clip", "important");
-      children[j].style.setProperty("overflow", "visible", "important");
+    if (el.dataset.rumaSz !== sz) {
+      el.dataset.rumaSz = sz;
+      el.style.setProperty("font-size", sz, "important");
+      el.style.setProperty("font-weight", "800", "important");
+      el.style.setProperty("line-height", "1.22", "important");
+      el.style.setProperty("white-space", "normal", "important");
+      el.style.setProperty("height", "auto", "important");
+      el.style.setProperty("text-align", "center", "important");
+      var children = el.querySelectorAll("*");
+      for (var j = 0; j < children.length; j++) {
+        children[j].style.setProperty("font-size", sz, "important");
+        children[j].style.setProperty("font-weight", "800", "important");
+      }
     }
   }
-}, 400);
+  // Чистим двойные/тройные кавычки только в конечных текстовых узлах, не ломая верстку
+  var walker = document.createTreeWalker(document.getElementById("hallScreen") || document.body, NodeFilter.SHOW_TEXT, null, false);
+  var node;
+  while ((node = walker.nextNode())) {
+    if (node.nodeValue && (node.nodeValue.indexOf("««") !== -1 || node.nodeValue.indexOf("»»") !== -1)) {
+      node.nodeValue = node.nodeValue.replace(/«+/g, "«").replace(/»+/g, "»");
+    }
+  }
+}, 350);
 </script>
 </body>
 </html>
